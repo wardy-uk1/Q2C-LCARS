@@ -947,7 +947,7 @@ stop_competing_uis() {
         # share the display, and nothing downstream reports a problem.
         log_warn "No competing UIs found, but this device normally ships one."
         log_warn "If the stock screen is still running after install, please report it:"
-        log_warn "  https://github.com/prestonbrown/helixscreen/issues"
+        log_warn "  https://github.com/${GITHUB_REPO}/issues"
     else
         log_info "No competing UIs found"
     fi

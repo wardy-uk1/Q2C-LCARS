@@ -1,3 +1,33 @@
+# Q2C-LCARS
+
+**An LCARS (Star Trek) touchscreen for the QIDI Q2 and Q2C**, built on [HelixScreen](https://github.com/prestonbrown/helixscreen). LCARS chirps are coming soon.
+
+> **Status:** early work. The installer and release pipeline are in place; the LCARS screens (24th Century and 25th Century styles) are being built now.
+
+### Install (on the printer, over SSH)
+
+```sh
+curl -sSL https://github.com/wardy-uk1/Q2C-LCARS/releases/latest/download/install.sh | sh
+```
+
+The installer finds the Q2/Q2C, stops QIDI's stock screen (`makerbase-client` on firmware 1.1.x, `qidi-client` on 01.01.02+) and starts LCARS in its place. Klipper, Moonraker and your printer config are not touched.
+
+### Go back to the stock QIDI screen
+
+```sh
+curl -sSL https://github.com/wardy-uk1/Q2C-LCARS/releases/latest/download/install.sh | sh -s -- --uninstall
+```
+
+### If the printer will not boot
+
+Reflash QIDI's stock eMMC image with RKDevTool over the mainboard's USB-C port: [Flashing Stock Firmware on the Qidi Q2](https://github.com/qidi-community/q2-wiki/tree/main/content/stock-firmware-flash). Back up `~/printer_data/config` first, because a reflash wipes it.
+
+Not tested with the QIDI Box yet.
+
+---
+
+*The rest of this README is upstream HelixScreen's.*
+
 <p align="center">
   <img src="assets/images/helix-icon-256.png" alt="HelixScreen" width="128"/>
   <br>

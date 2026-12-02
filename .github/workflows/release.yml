@@ -1,9 +1,11 @@
 name: Release
 
 on:
+  # Q2C-LCARS publishes from lcars-release.yml; this upstream pipeline needs
+  # upstream's CDN and store secrets, so a fork tag must not start it.
   push:
     tags:
-      - 'v*'  # Triggers on v1.0.0, v1.2.3-beta, etc.
+      - 'upstream-v*'
   # Always a dry run: exercises the whole pipeline on any ref without releasing
   # anything. See RELEASE_MODE below for what it does instead of publishing.
   workflow_dispatch:

@@ -96,11 +96,11 @@ using json = nlohmann::json;
 namespace {
 
 constexpr const char* kGithubApiUrl =
-    "https://api.github.com/repos/prestonbrown/helixscreen/releases/latest";
+    "https://api.github.com/repos/wardy-uk1/Q2C-LCARS/releases/latest";
 
 /// GitHub API URL for all releases (beta channel uses this)
 constexpr const char* kGithubReleasesUrl =
-    "https://api.github.com/repos/prestonbrown/helixscreen/releases";
+    "https://api.github.com/repos/wardy-uk1/Q2C-LCARS/releases";
 
 constexpr int kHttpTimeoutSeconds = 30;
 
@@ -312,7 +312,7 @@ std::string fetch_changelog_for_version(const std::string& version) {
         return "";
 
     std::string url =
-        "https://raw.githubusercontent.com/prestonbrown/helixscreen/main/CHANGELOG.md";
+        "https://raw.githubusercontent.com/wardy-uk1/Q2C-LCARS/main/CHANGELOG.md";
 
     spdlog::debug("[UpdateChecker] Fetching CHANGELOG.md for v{}", version);
     auto [status, body] = do_http_get(url);
@@ -1462,8 +1462,8 @@ UpdateChecker::repair_release_info(const std::string& install_root) {
         return v.empty() ? fallback : v;
     };
     json repaired = existing;
-    repaired["project_name"] = sane_field("project_name", "helixscreen");
-    repaired["project_owner"] = sane_field("project_owner", "prestonbrown");
+    repaired["project_name"] = sane_field("project_name", "Q2C-LCARS");
+    repaired["project_owner"] = sane_field("project_owner", "wardy-uk1");
     repaired["version"] = sane_field("version", std::string("v") + HELIX_VERSION);
     repaired["asset_name"] = want;
 

@@ -529,7 +529,7 @@ generate_update_manager_config() {
 [update_manager helixscreen]
 type: web
 channel: ${web_channel}
-repo: prestonbrown/helixscreen
+repo: ${GITHUB_REPO}
 path: $(update_manager_path)
 EOF
 }
@@ -924,7 +924,7 @@ write_release_info() {
 
     log_info "Writing release_info.json (${version})..."
     cat > "${release_info}.tmp" << EOF
-{"project_name":"helixscreen","project_owner":"prestonbrown","version":"${version}","asset_name":"${asset_name}"}
+{"project_name":"${GITHUB_REPO#*/}","project_owner":"${GITHUB_REPO%%/*}","version":"${version}","asset_name":"${asset_name}"}
 EOF
     # Try without sudo first (self-update: INSTALL_DIR is user-owned under NoNewPrivileges).
     # Fall back to sudo for fresh installs where the directory may be root-owned.

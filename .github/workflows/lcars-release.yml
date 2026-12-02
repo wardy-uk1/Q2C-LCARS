@@ -1,0 +1,128 @@
+name: Q2C-LCARS Release
+
+# Builds the one platform a QIDI Q2 / Q2C runs (aarch64, "pi") and publishes it
+# to this fork's GitHub Releases together with the bundled installer, which is
+# where the one-line install and every update look:
+#
+#   curl -sSL https://github.com/wardy-uk1/Q2C-LCARS/releases/latest/download/install.sh | sh
+#
+# A v* tag push publishes; a manual run builds and keeps the files as workflow
+# artifacts only.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: lcars-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  HELIX_PATCHES_FROM_CLEAN: "1"
+
+jobs:
+  build-q2:
+    name: Build for QIDI Q2 / Q2C (aarch64)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+      with:
+        submodules: false
+
+    - name: Initialize submodules
+      uses: ./.github/actions/init-submodules
+
+    - name: Free up disk space
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+        df -h /
+
+    - name: Add swap for the link peak
+      run: |
+        sudo fallocate -l 16G /swapfile-helix || sudo dd if=/dev/zero of=/swapfile-helix bs=1M count=16384
+        sudo chmod 600 /swapfile-helix
+        sudo mkswap /swapfile-helix
+        sudo swapon /swapfile-helix
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+
+    - name: Restore ccache
+      uses: actions/cache@v5
+      with:
+        path: /tmp/.ccache-pi
+        key: ccache-lcars-pi-${{ github.sha }}
+        restore-keys: |
+          ccache-lcars-pi-
+
+    - name: Configure ccache
+      run: |
+        mkdir -p /tmp/.ccache-pi
+        printf 'max_size = 2G\ncompression = true\n' > /tmp/.ccache-pi/ccache.conf
+
+    - name: Build the aarch64 toolchain image
+      run: |
+        docker buildx build \
+          --cache-from type=gha,scope=toolchain-pi \
+          --cache-to type=gha,mode=max,scope=toolchain-pi \
+          --load \
+          -t helixscreen/toolchain-pi \
+          -f docker/Dockerfile.pi \
+          docker/
+
+    - name: Cross-compile
+      run: |
+        docker run --rm \
+          -v "${{ github.workspace }}":/src \
+          -v /tmp/.ccache-pi:/root/.cache/ccache \
+          -e CCACHE_DIR=/root/.cache/ccache \
+          -e HELIX_PATCHES_FROM_CLEAN \
+          -w /src \
+          helixscreen/toolchain-pi \
+          make PLATFORM_TARGET=pi-both HELIX_PACKAGING=1 SKIP_OPTIONAL_DEPS=1 -j$(nproc)
+
+    - name: Fix build directory ownership
+      run: sudo chown -R $(id -u):$(id -g) build/
+
+    - name: Generate pre-rendered images
+      run: make venv-setup && make gen-all-images
+
+    - name: Package the release and installer
+      run: |
+        make release-pi
+        make installer
+        ls -lh releases/helixscreen-pi.zip build/installer/
+
+    - name: Keep the build as an artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: q2c-lcars-pi
+        path: |
+          releases/helixscreen-pi.zip
+          build/installer/install.sh
+          build/installer/uninstall.sh
+        retention-days: 14
+
+    - name: Publish GitHub release
+      if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        tag="${GITHUB_REF_NAME}"
+        notes=$(scripts/changelog-section.sh "${tag#v}" 2>/dev/null || true)
+        [ -n "$notes" ] || notes="Q2C-LCARS ${tag} for QIDI Q2 / Q2C."
+        prerelease=""
+        case "$tag" in *-*) prerelease="--prerelease" ;; esac
+        gh release create "$tag" $prerelease \
+          --title "Q2C-LCARS ${tag}" \
+          --notes "$notes" \
+          releases/helixscreen-pi.zip \
+          build/installer/install.sh \
+          build/installer/uninstall.sh

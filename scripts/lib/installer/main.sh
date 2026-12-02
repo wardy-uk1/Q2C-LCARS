@@ -845,7 +845,7 @@ print_k2_stock_ai_notice() {
     log_warn "  choices start from those settings (switch / pausePrint) and then live in"
     log_warn "  Settings > Safety & Alerts."
     log_warn "  To get the stock detector back, uninstall HelixScreen:"
-    log_warn "    curl -sSL https://releases.helixscreen.org/install.sh | sh -s -- --uninstall"
+    log_warn "    curl -sSL ${HELIX_INSTALLER_URL} | sh -s -- --uninstall"
     log_warn "  Uninstalling re-enables both the stock UI service and the stock camera."
 }
 
@@ -1030,7 +1030,7 @@ main() {
     # path, which REINSTALLS HelixScreen in answer to --uninstall.
     if [ "$uninstall_mode" = true ]; then
         log_error "internal error: install path entered with uninstall_mode=true"
-        log_error "please report at https://github.com/prestonbrown/helixscreen/issues"
+        log_error "please report at https://github.com/${GITHUB_REPO}/issues"
         exit 99
     fi
 

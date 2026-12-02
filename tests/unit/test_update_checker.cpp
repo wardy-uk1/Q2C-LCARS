@@ -2566,8 +2566,8 @@ TEST_CASE("repair_release_info: missing file in a deployed install is created",
     auto j = read_json(tmp + "/release_info.json");
     REQUIRE(j.is_object());
     CHECK(j["asset_name"].get<std::string>() == expected_asset_name());
-    CHECK(j["project_name"].get<std::string>() == "helixscreen");
-    CHECK(j["project_owner"].get<std::string>() == "prestonbrown");
+    CHECK(j["project_name"].get<std::string>() == "Q2C-LCARS");
+    CHECK(j["project_owner"].get<std::string>() == "wardy-uk1");
     // No prior version to preserve -- reconstructed from the running build.
     REQUIRE(j.contains("version"));
     CHECK(j["version"].get<std::string>().rfind("v", 0) == 0);

@@ -922,7 +922,7 @@ confirm_clean_install() {
     log_error "There is no terminal to answer the y/N prompt (a piped"
     log_error "'curl ... | sh' with no controlling terminal)."
     log_error "Re-run with --yes to confirm the deletions listed above:"
-    log_error "  curl -sSL https://releases.helixscreen.org/install.sh | sh -s -- --clean --yes"
+    log_error "  curl -sSL ${HELIX_INSTALLER_URL} | sh -s -- --clean --yes"
     exit 1
 }
 

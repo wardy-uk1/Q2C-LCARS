@@ -11,7 +11,11 @@
 _HELIX_COMMON_SOURCED=1
 
 # Default configuration (can be overridden before sourcing)
-: "${GITHUB_REPO:=prestonbrown/helixscreen}"
+# Q2C-LCARS: releases, the installer and Moonraker updates all come from this
+# fork's GitHub Releases, never upstream HelixScreen's CDN, so an update can
+# never swap the LCARS build for stock HelixScreen.
+: "${GITHUB_REPO:=wardy-uk1/Q2C-LCARS}"
+: "${HELIX_INSTALLER_URL:=https://github.com/${GITHUB_REPO}/releases/latest/download/install.sh}"
 : "${INSTALL_DIR:=/opt/helixscreen}"
 : "${SERVICE_NAME:=helixscreen}"
 
