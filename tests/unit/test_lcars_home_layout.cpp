@@ -72,8 +72,8 @@ TEST_CASE_METHOD(LcarsLayoutFixture, "LCARS Home fits 480x272 with tappable cont
         }
         // STATUS names the current screen inside the top elbow and is not a button.
         REQUIRE(lv_obj_find_by_name(root, "lcars_menu_status") != nullptr);
-        for (const char* n : {"lcars_menu_motion", "lcars_menu_temps",
-                              "lcars_menu_filament", "lcars_menu_config", "lcars_print_btn"}) {
+        for (const char* n : {"lcars_menu_motion", "lcars_menu_temps", "lcars_menu_filament",
+                              "lcars_menu_config", "lcars_print_btn"}) {
             INFO(n);
             REQUIRE(lv_obj_get_height(find(root, n)) >= 40);
         }

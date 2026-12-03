@@ -1,19 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "klippy_state.h"
 #include "lcars/lcars_format.h"
-#include "printer_state.h"
+#include "print_lifecycle_state.h"
 
 #include "../catch_amalgamated.hpp"
 
 using namespace helix::lcars;
-using helix::PrintJobState;
 
 namespace {
-constexpr int kStandby = static_cast<int>(PrintJobState::STANDBY);
-constexpr int kPrinting = static_cast<int>(PrintJobState::PRINTING);
-constexpr int kPaused = static_cast<int>(PrintJobState::PAUSED);
-constexpr int kComplete = static_cast<int>(PrintJobState::COMPLETE);
-constexpr int kError = static_cast<int>(PrintJobState::ERROR);
+constexpr int kReady = static_cast<int>(helix::KlippyState::READY);
+constexpr int kStartup = static_cast<int>(helix::KlippyState::STARTUP);
+constexpr int kShutdown = static_cast<int>(helix::KlippyState::SHUTDOWN);
+constexpr int kKlippyError = static_cast<int>(helix::KlippyState::ERROR);
 } // namespace
 
 TEST_CASE("LCARS stardate is year, two-digit day, dot, two-digit month", "[lcars]") {
@@ -32,14 +31,23 @@ TEST_CASE("LCARS temp callout shows current, target while heating, dashes when u
 }
 
 TEST_CASE("LCARS state derivation", "[lcars]") {
-    REQUIRE(derive_state(false, false, kStandby, false) == LcarsState::Offline);
-    REQUIRE(derive_state(true, false, kStandby, false) == LcarsState::Offline);
-    REQUIRE(derive_state(true, true, kStandby, false) == LcarsState::Ready);
-    REQUIRE(derive_state(true, true, kComplete, false) == LcarsState::Ready);
-    REQUIRE(derive_state(true, true, kStandby, true) == LcarsState::Heating);
-    REQUIRE(derive_state(true, true, kPrinting, true) == LcarsState::Printing);
-    REQUIRE(derive_state(true, true, kPaused, true) == LcarsState::Paused);
-    REQUIRE(derive_state(true, true, kError, false) == LcarsState::Error);
+    REQUIRE(derive_state(false, kReady, PrintState::Idle, false) == LcarsState::Offline);
+    REQUIRE(derive_state(true, kStartup, PrintState::Idle, false) == LcarsState::Offline);
+    REQUIRE(derive_state(true, kReady, PrintState::Idle, false) == LcarsState::Ready);
+    REQUIRE(derive_state(true, kReady, PrintState::Complete, false) == LcarsState::Ready);
+    REQUIRE(derive_state(true, kReady, PrintState::Cancelled, false) == LcarsState::Ready);
+    REQUIRE(derive_state(true, kReady, PrintState::Idle, true) == LcarsState::Heating);
+    REQUIRE(derive_state(true, kReady, PrintState::Preparing, true) == LcarsState::Printing);
+    REQUIRE(derive_state(true, kReady, PrintState::Printing, true) == LcarsState::Printing);
+    REQUIRE(derive_state(true, kReady, PrintState::Paused, true) == LcarsState::Paused);
+    REQUIRE(derive_state(true, kReady, PrintState::Error, false) == LcarsState::Error);
+}
+
+TEST_CASE("LCARS shows ERROR, not OFFLINE, for a Klipper shutdown or error", "[lcars]") {
+    REQUIRE(derive_state(true, kShutdown, PrintState::Idle, false) == LcarsState::Error);
+    REQUIRE(derive_state(true, kKlippyError, PrintState::Idle, false) == LcarsState::Error);
+    // Disconnected still wins: nothing is known about Klipper then.
+    REQUIRE(derive_state(false, kShutdown, PrintState::Idle, false) == LcarsState::Offline);
 }
 
 TEST_CASE("LCARS state labels", "[lcars]") {

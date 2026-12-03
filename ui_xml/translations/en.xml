@@ -87,6 +87,11 @@
   <translation tag="0 events queued" en="0 events queued"/>
   <translation tag="0 slots" en="0 slots"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" en="0.4-2mm direct drive, 4-6mm bowden"/>
+  <translation tag="01 STATUS" en="01 STATUS"/>
+  <translation tag="02 MOTION" en="02 MOTION"/>
+  <translation tag="03 TEMPS" en="03 TEMPS"/>
+  <translation tag="04 FILAMENT" en="04 FILAMENT"/>
+  <translation tag="05 CONFIG" en="05 CONFIG"/>
   <translation tag="0°" en="0°"/>
   <translation tag="1 Hardware Issue" en="1 Hardware Issue"/>
   <translation tag="1 Issue Detected" en="1 Issue Detected"/>
@@ -128,6 +133,8 @@
   <translation tag="20 minutes" en="20 minutes"/>
   <translation tag="24 Hour" en="24 Hour"/>
   <translation tag="24-hour" en="24-hour"/>
+  <translation tag="24th Century" en="24th Century"/>
+  <translation tag="25th Century" en="25th Century"/>
   <translation tag="270°" en="270°"/>
   <translation tag="270° Clockwise" en="270° Clockwise"/>
   <translation tag="2D Heatmap" en="2D Heatmap"/>
@@ -461,6 +468,7 @@
   <translation tag="Axis limits unknown" en="Axis limits unknown"/>
   <translation tag="BACK" en="BACK"/>
   <translation tag="BEACON" en="BEACON"/>
+  <translation tag="BED" en="BED"/>
   <translation tag="BETA" en="BETA"/>
   <translation tag="BLE connect failed: {}" en="BLE connect failed: {}"/>
   <translation tag="BLE write failed at packet {}: {}" en="BLE write failed at packet {}: {}"/>
@@ -624,6 +632,7 @@
   <translation tag="CFS system error" en="CFS system error"/>
   <translation tag="CHAMBER AIR" en="CHAMBER AIR"/>
   <translation tag="CHANGED FROM LAST SESSION" en="CHANGED FROM LAST SESSION"/>
+  <translation tag="CHM" en="CHM"/>
   <translation tag="CLOG" en="CLOG"/>
   <translation tag="COLOR SENSORS" en="COLOR SENSORS"/>
   <translation tag="CONFIGURATION" en="CONFIGURATION"/>
@@ -2282,6 +2291,7 @@
   <translation tag="Klipper: {}" en="Klipper: {}"/>
   <translation tag="Klippy Errors" en="Klippy Errors"/>
   <translation tag="Klippy Shutdowns" en="Klippy Shutdowns"/>
+  <translation tag="LCARS System" en="LCARS System"/>
   <translation tag="LED Controls" en="LED Controls"/>
   <translation tag="LED Effects" en="LED Effects"/>
   <translation tag="LED Light" en="LED Light"/>
@@ -2662,6 +2672,7 @@
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" en="NEW HIGH SCORE!&#10;{}&#10;Tap to play again"/>
   <translation tag="NEWLY DISCOVERED" en="NEWLY DISCOVERED"/>
   <translation tag="NOT AVAILABLE HERE" en="NOT AVAILABLE HERE"/>
+  <translation tag="NOZ" en="NOZ"/>
   <translation tag="Name" en="Name"/>
   <translation tag="Name (optional)" en="Name (optional)"/>
   <translation tag="Name, image and model" en="Name, image and model"/>
@@ -3014,6 +3025,7 @@
   <translation tag="PLA" en="PLA"/>
   <translation tag="PLA - Black" en="PLA - Black"/>
   <translation tag="POWER" en="POWER"/>
+  <translation tag="PRINT" en="PRINT"/>
   <translation tag="PRINT OPTIONS" en="PRINT OPTIONS"/>
   <translation tag="PRINTER" en="PRINTER"/>
   <translation tag="PRINTER FIRMWARE" en="PRINTER FIRMWARE"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Stall detection setup failed for the extruder — power-cycle to retry" en="Stall detection setup failed for the extruder — power-cycle to retry"/>
   <translation tag="Standard" en="Standard"/>
   <translation tag="Standby" en="Standby"/>
+  <translation tag="Star Trek style for the Home screen and colors" en="Star Trek style for the Home screen and colors"/>
   <translation tag="Starfield" en="Starfield"/>
   <translation tag="Start" en="Start"/>
   <translation tag="Start Anyway" en="Start Anyway"/>

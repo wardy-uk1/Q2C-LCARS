@@ -311,8 +311,7 @@ std::string fetch_changelog_for_version(const std::string& version) {
     if (version.empty())
         return "";
 
-    std::string url =
-        "https://raw.githubusercontent.com/wardy-uk1/Q2C-LCARS/main/CHANGELOG.md";
+    std::string url = "https://raw.githubusercontent.com/wardy-uk1/Q2C-LCARS/main/CHANGELOG.md";
 
     spdlog::debug("[UpdateChecker] Fetching CHANGELOG.md for v{}", version);
     auto [status, body] = do_http_get(url);

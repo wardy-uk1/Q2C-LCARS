@@ -98,6 +98,11 @@ translations:
   0 events queued: 0 个事件已排队
   0 slots: '{0} 个槽位'
   '0.4-2mm direct drive, 4-6mm bowden': '直驱 0.4-2mm，远程挤出 4-6mm'
+  01 STATUS: ''
+  02 MOTION: ''
+  03 TEMPS: ''
+  04 FILAMENT: ''
+  05 CONFIG: ''
   '0°': '0°'
   1 Hardware Issue: '1 个硬件问题'
   1 Issue Detected: '检测到 1 个问题'
@@ -140,6 +145,8 @@ translations:
   20 minutes: 20分钟
   24 Hour: 24 小时
   24-hour: 24小时制
+  24th Century: ''
+  25th Century: ''
   270°: 270°
   270° Clockwise: 顺时针 270°
   2D Heatmap: 2D 热图
@@ -477,6 +484,7 @@ translations:
   Axis limits unknown: 轴限位未知
   BACK: 后侧
   BEACON: BEACON
+  BED: ''
   BETA: 测试版
   'BLE connect failed: {}': 'BLE 连接失败: {}'
   'BLE write failed at packet {}: {}': 'BLE 在数据包 {} 处写入失败: {}'
@@ -639,6 +647,7 @@ translations:
   CFS system error: CFS 系统错误
   CHAMBER AIR: '腔体空气'
   CHANGED FROM LAST SESSION: 与上次会话相比有更改
+  CHM: ''
   CLOG: 堵料
   COLOR SENSORS: 颜色传感器
   Clipboard: "剪贴板"
@@ -2365,6 +2374,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Klippy 错误
   Klippy Shutdowns: Klippy 关闭次数
+  LCARS System: ''
   LED Controls: 'LED 控制'
   LED Effects: 'LED 灯效'
   LED Light: 'LED 灯'
@@ -2742,6 +2752,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "新纪录！\n{}\n点按再玩一次"
   NEWLY DISCOVERED: 新发现
+  NOZ: ''
   Name: 名称
   Name (optional): 名称（可选）
   Name, image and model: 名称、图片和型号
@@ -3103,6 +3114,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - 黑色
   POWER: 电源
+  PRINT: ''
   PRINT OPTIONS: 打印选项
   PRINTER: 打印机
   PRINTER FIRMWARE: '打印机固件'
@@ -4212,6 +4224,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: 挤出机堵转检测设置失败。请重新上电后重试
   Standard: 标准
   Standby: 待机
+  Star Trek style for the Home screen and colors: ''
   Starfield: 星空
   Start: 开始
   Start Anyway: 仍然开始

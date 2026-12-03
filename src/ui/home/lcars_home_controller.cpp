@@ -2,26 +2,28 @@
 
 #include "lcars/lcars_home_controller.h"
 
+#include "ui_nav.h"
+#include "ui_overlay_temp_graph.h"
+
 #include "ams_backend.h"
 #include "ams_state.h"
 #include "core/observer_factory.h"
+#include "display_numbering.h"
 #include "printer_state.h"
 #include "src/ui/panel_widgets/motion_widget.h"
 #include "state/subject_macros.h"
-#include "ui_nav.h"
-#include "ui_nav_manager.h"
-#include "ui_overlay_temp_graph.h"
+
+#include <spdlog/spdlog.h>
 
 #include <cctype>
 #include <ctime>
 #include <helix-xml/src/xml/lv_xml.h>
-#include <spdlog/spdlog.h>
 
 namespace helix::lcars {
 
 namespace {
-constexpr int kKlippyReady = 0;  // KlippyState::READY
-constexpr int kConnected = 2;    // ConnectionState::CONNECTED
+constexpr int kKlippyReady = 0; // KlippyState::READY
+constexpr int kConnected = 2;   // ConnectionState::CONNECTED
 constexpr size_t kMaterialChars = 6;
 constexpr uint32_t kClockPeriodMs = 60 * 1000;
 } // namespace
@@ -53,7 +55,7 @@ std::string slot_label(int slot_index, const SlotInfo& slot) {
     } else {
         material = slot.material.substr(0, kMaterialChars);
     }
-    return std::to_string(slot_index + 1) + " " + material;
+    return std::to_string(ui::lane_number(slot_index)) + " " + material;
 }
 
 std::string header_text(const std::string& printer_name) {
@@ -121,14 +123,13 @@ void LcarsHomeController::attach() {
     auto refresh = [](LcarsHomeController* self, int) { self->refresh_temps_and_state(); };
 
     size_t i = 0;
-    for (lv_subject_t* s : {temps.get_active_extruder_temp_subject(),
-                            temps.get_active_extruder_target_subject(),
-                            temps.get_bed_temp_subject(), temps.get_bed_target_subject(),
-                            temps.get_chamber_temp_subject(), temps.get_chamber_target_subject(),
-                            net.get_printer_connection_state_subject(),
-                            net.get_klippy_state_subject(),
-                            printer_.print_state().get_print_state_enum_subject(),
-                            printer_.capabilities_state().subject(Capability::HasChamberSensor)}) {
+    for (lv_subject_t* s :
+         {temps.get_active_extruder_temp_subject(), temps.get_active_extruder_target_subject(),
+          temps.get_bed_temp_subject(), temps.get_bed_target_subject(),
+          temps.get_chamber_temp_subject(), temps.get_chamber_target_subject(),
+          net.get_printer_connection_state_subject(), net.get_klippy_state_subject(),
+          printer_.print_state().get_print_lifecycle_subject(),
+          printer_.capabilities_state().subject(Capability::HasChamberSensor)}) {
         observers_[i++] = ui::observe<int>(s, this, refresh, printer_life, ui::Dispatch::Immediate);
     }
 
@@ -151,8 +152,7 @@ void LcarsHomeController::attach() {
     refresh_date_from_clock();
     clock_timer_.reset(lv_timer_create(
         [](lv_timer_t* t) {
-            static_cast<LcarsHomeController*>(lv_timer_get_user_data(t))
-                ->refresh_date_from_clock();
+            static_cast<LcarsHomeController*>(lv_timer_get_user_data(t))->refresh_date_from_clock();
         },
         kClockPeriodMs, this));
 }
@@ -181,8 +181,8 @@ void LcarsHomeController::refresh_temps_and_state() {
     auto& net = printer_.network_state();
     const bool connected =
         lv_subject_get_int(net.get_printer_connection_state_subject()) == kConnected;
-    const bool ready = lv_subject_get_int(net.get_klippy_state_subject()) == kKlippyReady;
-    const bool online = connected && ready;
+    const int klippy = lv_subject_get_int(net.get_klippy_state_subject());
+    const bool online = connected && klippy == kKlippyReady;
     const bool has_chamber =
         lv_subject_get_int(printer_.capabilities_state().subject(Capability::HasChamberSensor)) !=
         0;
@@ -200,16 +200,14 @@ void LcarsHomeController::refresh_temps_and_state() {
         &lcars_bed_text_,
         format_temp_callout(lv_subject_get_int(temps.get_bed_temp_subject()), bed_t, online)
             .c_str());
-    lv_subject_set_string(
-        &lcars_chm_text_,
-        format_temp_callout(lv_subject_get_int(temps.get_chamber_temp_subject()), chm_t,
-                            online && has_chamber)
-            .c_str());
+    lv_subject_set_string(&lcars_chm_text_,
+                          format_temp_callout(lv_subject_get_int(temps.get_chamber_temp_subject()),
+                                              chm_t, online && has_chamber)
+                              .c_str());
     lv_subject_set_int(&lcars_has_chamber_, has_chamber ? 1 : 0);
 
     const LcarsState st =
-        derive_state(connected, ready,
-                     lv_subject_get_int(printer_.print_state().get_print_state_enum_subject()),
+        derive_state(connected, klippy, printer_.print_state().get_print_lifecycle(),
                      noz_t > 0 || bed_t > 0 || chm_t > 0);
     lv_subject_set_int(&lcars_state_, static_cast<int>(st));
     lv_subject_set_string(&lcars_state_text_, state_label(st));
@@ -223,14 +221,13 @@ void LcarsHomeController::refresh_slots() {
     lv_subject_set_string(&lcars_box_more_text_, box_more_text(count).c_str());
 
     std::array<lv_subject_t*, kVisibleSlots> texts{&lcars_slot_0_text_, &lcars_slot_1_text_,
-                                                     &lcars_slot_2_text_, &lcars_slot_3_text_};
+                                                   &lcars_slot_2_text_, &lcars_slot_3_text_};
     std::array<lv_subject_t*, kVisibleSlots> colors{&lcars_slot_0_color_, &lcars_slot_1_color_,
-                                                      &lcars_slot_2_color_, &lcars_slot_3_color_};
+                                                    &lcars_slot_2_color_, &lcars_slot_3_color_};
     std::array<lv_subject_t*, kVisibleSlots> empties{&lcars_slot_0_empty_, &lcars_slot_1_empty_,
-                                                       &lcars_slot_2_empty_, &lcars_slot_3_empty_};
-    std::array<lv_subject_t*, kVisibleSlots> actives{
-        &lcars_slot_0_active_, &lcars_slot_1_active_, &lcars_slot_2_active_,
-        &lcars_slot_3_active_};
+                                                     &lcars_slot_2_empty_, &lcars_slot_3_empty_};
+    std::array<lv_subject_t*, kVisibleSlots> actives{&lcars_slot_0_active_, &lcars_slot_1_active_,
+                                                     &lcars_slot_2_active_, &lcars_slot_3_active_};
 
     AmsBackend* backend = ams.get_backend();
     const int first = first_visible_slot(count, current);
@@ -255,21 +252,17 @@ void LcarsHomeController::refresh_header() {
 }
 
 void LcarsHomeController::register_callbacks() {
-    lv_xml_register_event_cb(nullptr, "lcars_open_motion_cb", [](lv_event_t*) {
-        open_motion_controls(lv_screen_active());
-    });
+    lv_xml_register_event_cb(nullptr, "lcars_open_motion_cb",
+                             [](lv_event_t*) { open_motion_controls(lv_screen_active()); });
     lv_xml_register_event_cb(nullptr, "lcars_open_temps_cb", [](lv_event_t*) {
         get_global_temp_graph_overlay().open(TempGraphOverlay::Mode::Nozzle, lv_screen_active());
     });
-    lv_xml_register_event_cb(nullptr, "lcars_open_filament_cb", [](lv_event_t*) {
-        NavigationManager::instance().set_active(PanelId::Filament);
-    });
-    lv_xml_register_event_cb(nullptr, "lcars_open_settings_cb", [](lv_event_t*) {
-        NavigationManager::instance().set_active(PanelId::Settings);
-    });
-    lv_xml_register_event_cb(nullptr, "lcars_open_print_cb", [](lv_event_t*) {
-        NavigationManager::instance().set_active(PanelId::PrintSelect);
-    });
+    lv_xml_register_event_cb(nullptr, "lcars_open_filament_cb",
+                             [](lv_event_t*) { nav::request_panel(PanelId::Filament); });
+    lv_xml_register_event_cb(nullptr, "lcars_open_settings_cb",
+                             [](lv_event_t*) { nav::request_panel(PanelId::Settings); });
+    lv_xml_register_event_cb(nullptr, "lcars_open_print_cb",
+                             [](lv_event_t*) { nav::request_panel(PanelId::PrintSelect); });
 }
 
 } // namespace helix::lcars

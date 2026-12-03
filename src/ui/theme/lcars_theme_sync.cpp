@@ -14,7 +14,8 @@ namespace helix::lcars {
 
 namespace {
 constexpr const char* kPrevThemeKey = "/display/lcars_prev_theme";
-}
+constexpr const char* kAppliedStyleKey = "/display/lcars_applied_style";
+} // namespace
 
 bool is_lcars_theme(const std::string& name) {
     return name.rfind("lcars-", 0) == 0;
@@ -48,7 +49,7 @@ void LcarsThemeSync::attach() {
     auto& dsm = DisplaySettingsManager::instance();
     style_observer_ = helix::ui::observe<int>(
         dsm.subject_lcars_style(), this,
-        [](LcarsThemeSync* self, int v) { self->apply(static_cast<LcarsStyle>(v)); },
+        [](LcarsThemeSync* self, int v) { self->apply_style(static_cast<LcarsStyle>(v)); },
         dsm.get_subjects_lifetime());
 }
 
@@ -56,20 +57,25 @@ void LcarsThemeSync::detach() {
     style_observer_.reset();
 }
 
-void LcarsThemeSync::apply(LcarsStyle style) {
+void LcarsThemeSync::apply_style(LcarsStyle style) {
     auto& dsm = DisplaySettingsManager::instance();
     Config* config = Config::get_instance();
+    if (config->get<int>(kAppliedStyleKey, -1) == static_cast<int>(style)) {
+        return;
+    }
     const std::string current = dsm.get_theme_name();
     const std::string saved = config->get<std::string>(kPrevThemeKey, "");
 
-    if (style != LcarsStyle::Off) {
-        const std::string remember = theme_to_remember(current, saved);
-        if (remember != saved) {
-            config->set<std::string>(kPrevThemeKey, remember);
-        }
+    std::string target;
+    if (style == LcarsStyle::Off) {
+        target = theme_for_style(style, saved.empty() ? current : saved);
+        config->set<std::string>(kPrevThemeKey, "");
+    } else {
+        config->set<std::string>(kPrevThemeKey, theme_to_remember(current, saved));
+        target = theme_for_style(style, saved);
     }
+    config->set<int>(kAppliedStyleKey, static_cast<int>(style));
 
-    const std::string target = theme_for_style(style, saved.empty() ? current : saved);
     if (target == current) {
         return;
     }

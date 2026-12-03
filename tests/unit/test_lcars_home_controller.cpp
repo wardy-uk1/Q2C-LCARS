@@ -58,12 +58,12 @@ TEST_CASE("LCARS header text", "[lcars]") {
 }
 
 namespace {
-std::string text_of(const char* name) {
+std::string subject_text(const char* name) {
     lv_subject_t* s = lv_xml_get_subject(nullptr, name);
     REQUIRE(s != nullptr);
     return lv_subject_get_string(s);
 }
-int int_of(const char* name) {
+int subject_int(const char* name) {
     lv_subject_t* s = lv_xml_get_subject(nullptr, name);
     REQUIRE(s != nullptr);
     return lv_subject_get_int(s);
@@ -86,10 +86,10 @@ TEST_CASE_METHOD(XMLTestFixture, "LCARS controller formats live temperatures", "
     lv_subject_set_int(state().temperature_state().get_bed_target_subject(), 600);
     helix::ui::UpdateQueue::instance().drain();
 
-    REQUIRE(text_of("lcars_noz_text") == "215°");
-    REQUIRE(text_of("lcars_bed_text") == "55/60°");
-    REQUIRE(int_of("lcars_state") == static_cast<int>(LcarsState::Heating));
-    REQUIRE(text_of("lcars_state_text") == "HEATING");
+    REQUIRE(subject_text("lcars_noz_text") == "215°");
+    REQUIRE(subject_text("lcars_bed_text") == "55/60°");
+    REQUIRE(subject_int("lcars_state") == static_cast<int>(LcarsState::Heating));
+    REQUIRE(subject_text("lcars_state_text") == "HEATING");
 
     c.detach();
     c.deinit_subjects();
@@ -104,11 +104,11 @@ TEST_CASE_METHOD(XMLTestFixture, "LCARS controller shows OFFLINE and dashes when
     set_online(state(), false);
     helix::ui::UpdateQueue::instance().drain();
 
-    REQUIRE(text_of("lcars_noz_text") == "---");
-    REQUIRE(text_of("lcars_bed_text") == "---");
-    REQUIRE(text_of("lcars_chm_text") == "---");
-    REQUIRE(int_of("lcars_state") == static_cast<int>(LcarsState::Offline));
-    REQUIRE(text_of("lcars_state_text") == "OFFLINE");
+    REQUIRE(subject_text("lcars_noz_text") == "---");
+    REQUIRE(subject_text("lcars_bed_text") == "---");
+    REQUIRE(subject_text("lcars_chm_text") == "---");
+    REQUIRE(subject_int("lcars_state") == static_cast<int>(LcarsState::Offline));
+    REQUIRE(subject_text("lcars_state_text") == "OFFLINE");
 
     c.detach();
     c.deinit_subjects();
@@ -122,13 +122,13 @@ TEST_CASE_METHOD(XMLTestFixture, "LCARS controller box and chamber visibility", 
 
     lv_subject_set_int(AmsState::instance().get_slot_count_subject(), 0);
     helix::ui::UpdateQueue::instance().drain();
-    REQUIRE(int_of("lcars_has_box") == 0);
+    REQUIRE(subject_int("lcars_has_box") == 0);
 
     lv_subject_set_int(AmsState::instance().get_slot_count_subject(), 4);
     helix::ui::UpdateQueue::instance().drain();
-    REQUIRE(int_of("lcars_has_box") == 1);
+    REQUIRE(subject_int("lcars_has_box") == 1);
 
-    REQUIRE(int_of("lcars_has_chamber") ==
+    REQUIRE(subject_int("lcars_has_chamber") ==
             lv_subject_get_int(lv_xml_get_subject(nullptr, "printer_has_chamber_sensor")));
 
     c.detach();
@@ -140,12 +140,12 @@ TEST_CASE_METHOD(XMLTestFixture, "LCARS controller stardate and header", "[lcars
     LcarsHomeController c(state());
     c.init_subjects();
     c.set_date(2026, 12, 2);
-    REQUIRE(text_of("lcars_stardate_text") == "202602.12");
+    REQUIRE(subject_text("lcars_stardate_text") == "202602.12");
 
     lv_subject_set_string(state().get_active_printer_name_subject(), "Qidi Q2");
     c.attach();
     helix::ui::UpdateQueue::instance().drain();
-    REQUIRE(text_of("lcars_header_text") == "QIDI Q2 - OPS STATUS");
+    REQUIRE(subject_text("lcars_header_text") == "QIDI Q2 - OPS STATUS");
 
     c.detach();
     c.deinit_subjects();

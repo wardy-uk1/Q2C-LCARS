@@ -98,6 +98,11 @@ translations:
   0 events queued: 0 events queued
   0 slots: 0 slots
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm direct drive, 4-6mm bowden'
+  01 STATUS: 01 STATUS
+  02 MOTION: 02 MOTION
+  03 TEMPS: 03 TEMPS
+  04 FILAMENT: 04 FILAMENT
+  05 CONFIG: 05 CONFIG
   '0°': '0°'
   1 Hardware Issue: 1 Hardware Issue
   1 Issue Detected: 1 Issue Detected
@@ -139,6 +144,8 @@ translations:
   20 minutes: 20 minutes
   24 Hour: 24 Hour
   24-hour: 24-hour
+  24th Century: 24th Century
+  25th Century: 25th Century
   270°: 270°
   270° Clockwise: 270° Clockwise
   2D Heatmap: 2D Heatmap
@@ -479,6 +486,7 @@ translations:
   Axis limits unknown: Axis limits unknown
   BACK: BACK
   BEACON: BEACON
+  BED: BED
   BETA: BETA
   'BLE connect failed: {}': 'BLE connect failed: {}'
   'BLE write failed at packet {}: {}': 'BLE write failed at packet {}: {}'
@@ -641,6 +649,7 @@ translations:
   CFS system error: CFS system error
   CHAMBER AIR: CHAMBER AIR
   CHANGED FROM LAST SESSION: CHANGED FROM LAST SESSION
+  CHM: CHM
   CLOG: CLOG
   COLOR SENSORS: COLOR SENSORS
   Clipboard: Clipboard
@@ -2349,6 +2358,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Klippy Errors
   Klippy Shutdowns: Klippy Shutdowns
+  LCARS System: LCARS System
   LED Controls: LED Controls
   LED Effects: LED Effects
   LED Light: LED Light
@@ -2727,6 +2737,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "NEW HIGH SCORE!\n{}\nTap to play again"
   NEWLY DISCOVERED: NEWLY DISCOVERED
+  NOZ: NOZ
   Name: Name
   Name (optional): Name (optional)
   Name, image and model: Name, image and model
@@ -3085,6 +3096,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Black
   POWER: POWER
+  PRINT: PRINT
   PRINT OPTIONS: PRINT OPTIONS
   PRINTER: PRINTER
   PRINTER FIRMWARE: PRINTER FIRMWARE
@@ -4190,6 +4202,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Stall detection setup failed for the extruder — power-cycle to retry
   Standard: Standard
   Standby: Standby
+  Star Trek style for the Home screen and colors: Star Trek style for the Home screen and colors
   Starfield: Starfield
   Start: Start
   Start Anyway: Start Anyway

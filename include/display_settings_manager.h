@@ -5,8 +5,8 @@
 
 #include "core/observer_guard.h" // SubjectLifetime
 #include "core/subject.h"
-#include "lvgl/lvgl.h"
 #include "lcars/lcars_format.h"
+#include "lvgl/lvgl.h"
 #include "persisted_setting.h"
 #include "region_defaults.h"
 #include "subject_managed_panel.h"

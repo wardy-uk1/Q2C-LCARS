@@ -87,6 +87,11 @@
   <translation tag="0 events queued" es="0 eventos en cola"/>
   <translation tag="0 slots" es="0 ranuras"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" es="0.4-2mm extrusión directa, 4-6mm bowden"/>
+  <translation tag="01 STATUS"/>
+  <translation tag="02 MOTION"/>
+  <translation tag="03 TEMPS"/>
+  <translation tag="04 FILAMENT"/>
+  <translation tag="05 CONFIG"/>
   <translation tag="0°" es="0°"/>
   <translation tag="1 Hardware Issue" es="1 problema de hardware"/>
   <translation tag="1 Issue Detected" es="1 problema detectado"/>
@@ -128,6 +133,8 @@
   <translation tag="20 minutes" es="20 minutos"/>
   <translation tag="24 Hour" es="24 horas"/>
   <translation tag="24-hour" es="24 horas"/>
+  <translation tag="24th Century"/>
+  <translation tag="25th Century"/>
   <translation tag="270°" es="270°"/>
   <translation tag="270° Clockwise" es="270° en sentido horario"/>
   <translation tag="2D Heatmap" es="Mapa de calor 2D"/>
@@ -461,6 +468,7 @@
   <translation tag="Axis limits unknown" es="Límites del eje desconocidos"/>
   <translation tag="BACK" es="ATRÁS"/>
   <translation tag="BEACON" es="BEACON"/>
+  <translation tag="BED"/>
   <translation tag="BETA" es="BETA"/>
   <translation tag="BLE connect failed: {}" es="Error al conectar BLE: {}"/>
   <translation tag="BLE write failed at packet {}: {}" es="Error de escritura BLE en el paquete {}: {}"/>
@@ -624,6 +632,7 @@
   <translation tag="CFS system error" es="Error del sistema CFS"/>
   <translation tag="CHAMBER AIR" es="AIRE DE LA CÁMARA"/>
   <translation tag="CHANGED FROM LAST SESSION" es="CAMBIADO DESDE LA ÚLTIMA SESIÓN"/>
+  <translation tag="CHM"/>
   <translation tag="CLOG" es="OBSTRUCCIÓN"/>
   <translation tag="COLOR SENSORS" es="SENSORES DE COLOR"/>
   <translation tag="CONFIGURATION" es="CONFIGURACIÓN"/>
@@ -2282,6 +2291,7 @@
   <translation tag="Klipper: {}" es="Klipper: {}"/>
   <translation tag="Klippy Errors" es="Errores de Klippy"/>
   <translation tag="Klippy Shutdowns" es="Apagados de Klippy"/>
+  <translation tag="LCARS System"/>
   <translation tag="LED Controls" es="Controles LED"/>
   <translation tag="LED Effects" es="Efectos LED"/>
   <translation tag="LED Light" es="Luz LED"/>
@@ -2662,6 +2672,7 @@
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" es="¡NUEVO RÉCORD!&#10;{}&#10;Toca para jugar de nuevo"/>
   <translation tag="NEWLY DISCOVERED" es="RECIÉN DESCUBIERTO"/>
   <translation tag="NOT AVAILABLE HERE" es="NO DISPONIBLE AQUÍ"/>
+  <translation tag="NOZ"/>
   <translation tag="Name" es="Nombre"/>
   <translation tag="Name (optional)" es="Nombre (opcional)"/>
   <translation tag="Name, image and model" es="Nombre, imagen y modelo"/>
@@ -3014,6 +3025,7 @@
   <translation tag="PLA" es="PLA"/>
   <translation tag="PLA - Black" es="PLA - Negro"/>
   <translation tag="POWER" es="ENERGÍA"/>
+  <translation tag="PRINT"/>
   <translation tag="PRINT OPTIONS" es="OPCIONES DE IMPRESIÓN"/>
   <translation tag="PRINTER" es="IMPRESORA"/>
   <translation tag="PRINTER FIRMWARE" es="FIRMWARE DE LA IMPRESORA"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Stall detection setup failed for the extruder — power-cycle to retry" es="Falló la configuración de la detección de bloqueo del extrusor. Apague y encienda para reintentar"/>
   <translation tag="Standard" es="Estándar"/>
   <translation tag="Standby" es="En espera"/>
+  <translation tag="Star Trek style for the Home screen and colors"/>
   <translation tag="Starfield" es="Starfield"/>
   <translation tag="Start" es="Iniciar"/>
   <translation tag="Start Anyway" es="Iniciar de Todos Modos"/>

@@ -31,8 +31,13 @@ class LcarsThemeSync {
     void attach();
     void detach();
 
+    /// Apply @p style's theme, but only when it differs from the style last
+    /// applied (`/display/lcars_applied_style`): a restart re-applying the same
+    /// style leaves the owner's own theme pick alone. Off restores the theme
+    /// remembered when LCARS turned on, then forgets it.
+    void apply_style(LcarsStyle style);
+
   private:
-    void apply(LcarsStyle style);
     ObserverGuard style_observer_;
 };
 

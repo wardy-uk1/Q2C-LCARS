@@ -3,9 +3,6 @@
 
 #include "ui_panel_home.h"
 
-#include "lcars/lcars_home_controller.h"
-#include "lcars/lcars_theme_sync.h"
-
 #include "ui_callback_helpers.h"
 #include "ui_carousel.h"
 #include "ui_drag_surface.h"
@@ -27,6 +24,8 @@
 #include "display_manager.h"
 #include "first_run_tour.h"
 #include "input_settings_manager.h"
+#include "lcars/lcars_home_controller.h"
+#include "lcars/lcars_theme_sync.h"
 #include "lock_manager.h"
 #include "panel_widget_config.h"
 #include "panel_widget_manager.h"

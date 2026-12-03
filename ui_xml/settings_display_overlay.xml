@@ -31,8 +31,9 @@
         <!-- Q2C-LCARS: the LCARS look for Home and the colour theme; Off is stock -->
         <setting_dropdown_row name="row_lcars_style"
                               label="LCARS System" icon="view_dashboard"
-                              description="Star Trek style for the Home screen and colours"
-                              options="24th Century&#10;25th Century&#10;Off" bind_selected="settings_lcars_style"
+                              description="Star Trek style for the Home screen and colors"
+                              options="24th Century&#10;25th Century&#10;Off"
+                              options_tag="24th Century&#10;25th Century&#10;Off" bind_selected="settings_lcars_style"
                               callback="on_lcars_style_changed"/>
         <!-- UI Scale (options populated dynamically in C++ — the Automatic row
              carries the DPI-resolved percentage) -->

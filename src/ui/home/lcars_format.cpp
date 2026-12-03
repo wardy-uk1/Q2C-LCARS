@@ -2,7 +2,7 @@
 
 #include "lcars/lcars_format.h"
 
-#include "printer_state.h"
+#include "klippy_state.h"
 
 #include <cmath>
 #include <cstdio>
@@ -30,17 +30,27 @@ std::string format_temp_callout(int temp_deci, int target_deci, bool available) 
     return buf;
 }
 
-LcarsState derive_state(bool connected, bool klippy_ready, int print_state,
+LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
                         bool any_heater_targeted) {
-    if (!connected || !klippy_ready) {
+    if (!connected) {
         return LcarsState::Offline;
     }
-    switch (static_cast<PrintJobState>(print_state)) {
-    case PrintJobState::PRINTING:
+    switch (static_cast<KlippyState>(klippy_state)) {
+    case KlippyState::READY:
+        break;
+    case KlippyState::SHUTDOWN:
+    case KlippyState::ERROR:
+        return LcarsState::Error;
+    default:
+        return LcarsState::Offline;
+    }
+    switch (lifecycle) {
+    case PrintState::Preparing:
+    case PrintState::Printing:
         return LcarsState::Printing;
-    case PrintJobState::PAUSED:
+    case PrintState::Paused:
         return LcarsState::Paused;
-    case PrintJobState::ERROR:
+    case PrintState::Error:
         return LcarsState::Error;
     default:
         return any_heater_targeted ? LcarsState::Heating : LcarsState::Ready;

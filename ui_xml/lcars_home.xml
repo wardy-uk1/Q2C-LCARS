@@ -44,7 +44,7 @@
 
       <lv_obj name="lcars_menu_blocks"
               width="104" height="172" x="0" y="50" style_pad_all="0" style_pad_row="#space_xs" style_border_width="0"
-              style_bg_opa="0" layout="flex" flex_flow="column" scrollable="false">
+              style_bg_opa="0" style_layout="flex" flex_flow="column" scrollable="false">
         <lv_obj name="lcars_menu_motion"
                 width="100%" height="40" style_bg_opa="255" style_bg_color="#secondary" style_border_width="0"
                 style_pad_all="#space_xs" clickable="true" scrollable="false">
@@ -90,7 +90,7 @@
     <!-- ===== Header: bar, title, bar, stardate, end cap ===== -->
     <lv_obj name="lcars_header"
             width="338" height="28" x="142" y="0" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0"
-            style_bg_opa="0" layout="flex" flex_flow="row" style_flex_cross_place="start" scrollable="false">
+            style_bg_opa="0" style_layout="flex" flex_flow="row" style_flex_cross_place="start" scrollable="false">
       <lv_obj width="16" style_bg_opa="255" style_bg_color="#primary" style_border_width="0" style_radius="0">
         <bind_style_if_eq name="bar_24" subject="settings_lcars_style" ref_value="0"/>
         <bind_style_if_eq name="bar_25" subject="settings_lcars_style" ref_value="1"/>
@@ -111,7 +111,7 @@
     <!-- ===== Body: printer drawing and filament slots ===== -->
     <lv_obj name="lcars_body"
             width="338" height="188" x="142" y="32" style_pad_all="0" style_border_width="0" style_bg_opa="0"
-            layout="flex" flex_flow="row" style_flex_main_place="space_evenly" style_flex_cross_place="center"
+            style_layout="flex" flex_flow="row" style_flex_main_place="space_evenly" style_flex_cross_place="center"
             scrollable="false">
       <lv_obj name="lcars_drawing"
               width="180" height="150" style_pad_all="0" style_border_width="0" style_bg_opa="0" scrollable="false">
@@ -124,7 +124,7 @@
         <!-- Callouts sit on the drawing's leader lines (y 32 / 62 / 103) -->
         <lv_obj name="lcars_chm"
                 width="52" height="content" x="128" y="14" style_pad_all="0" style_border_width="0" style_bg_opa="0"
-                layout="flex" flex_flow="column">
+                style_layout="flex" flex_flow="column">
           <bind_flag_if_eq subject="lcars_has_chamber" flag="hidden" ref_value="0"/>
           <text_small text="CHM" style_text_color="#text_muted"/>
         </lv_obj>
@@ -139,12 +139,12 @@
 
       <lv_obj name="lcars_box"
               width="132" height="content" style_pad_all="0" style_pad_row="#space_xs" style_border_width="0"
-              style_bg_opa="0" layout="flex" flex_flow="column" scrollable="false">
+              style_bg_opa="0" style_layout="flex" flex_flow="column" scrollable="false">
         <bind_flag_if_eq subject="lcars_has_box" flag="hidden" ref_value="0"/>
         <text_small text="FILAMENT" style_text_color="#secondary"/>
         <lv_obj width="100%"
                 height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
-                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+                style_layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
           <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_0_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_0_active" ref_value="1"/>
@@ -154,7 +154,7 @@
         </lv_obj>
         <lv_obj width="100%"
                 height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
-                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+                style_layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
           <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_1_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_1_active" ref_value="1"/>
@@ -164,7 +164,7 @@
         </lv_obj>
         <lv_obj width="100%"
                 height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
-                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+                style_layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
           <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_2_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_2_active" ref_value="1"/>
@@ -174,7 +174,7 @@
         </lv_obj>
         <lv_obj width="100%"
                 height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
-                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+                style_layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
           <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_3_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_3_active" ref_value="1"/>
@@ -189,7 +189,7 @@
     <!-- ===== Footer: status light, state, bar, PRINT ===== -->
     <lv_obj name="lcars_footer"
             width="338" height="48" x="142" y="224" style_pad_all="0" style_pad_column="#space_xs"
-            style_border_width="0" style_bg_opa="0" layout="flex" flex_flow="row" style_flex_cross_place="end"
+            style_border_width="0" style_bg_opa="0" style_layout="flex" flex_flow="row" style_flex_cross_place="end"
             scrollable="false">
       <lv_obj name="lcars_state_light"
               width="14" height="14" style_bg_opa="255" style_radius="7" style_border_width="0"

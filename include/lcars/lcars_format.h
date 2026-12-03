@@ -4,6 +4,8 @@
 /// Pure formatting for the LCARS Home screen: stardate, temperature callouts and
 /// the one-word printer state. No LVGL, so every rule here is testable on its own.
 
+#include "print_lifecycle_state.h"
+
 #include <string>
 
 namespace helix::lcars {
@@ -22,8 +24,10 @@ std::string format_stardate(int year, int month, int day);
 /// when the reading is unavailable. Temperatures are decidegrees Celsius.
 std::string format_temp_callout(int temp_deci, int target_deci, bool available);
 
-/// @param print_state a PrintJobState value (printer_state.h)
-LcarsState derive_state(bool connected, bool klippy_ready, int print_state,
+/// @param klippy_state a KlippyState value (klippy_state.h); SHUTDOWN and ERROR
+///        read as Error, STARTUP as Offline
+/// @param lifecycle the print lifecycle; Preparing counts as Printing
+LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
                         bool any_heater_targeted);
 
 /// The footer word for @p s: "READY", "HEATING", ... (a translation key).
