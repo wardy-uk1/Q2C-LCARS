@@ -77,6 +77,10 @@ _TEST_SEED_SETTINGS: dict = {
         # pixel in every golden, and a future default change shouldn't be
         # able to silently take these goldens with it.
         "theme": "helixscreen",
+        # Q2C-LCARS: a fresh install shows the LCARS Home screen, but these
+        # suites and goldens drive stock HelixScreen's tile grid, so they run
+        # with LCARS System Off (2).
+        "lcars_style": 2,
     },
     # Matches the compiled-in default (config.cpp's get_default_config():
     # {"dark_mode": true}) — explicit for the same reason as theme above.
