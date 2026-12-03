@@ -61,7 +61,7 @@ std::string header_text(const std::string& printer_name) {
     for (char& ch : name) {
         ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
     }
-    return name + " \xE2\x96\xB8 OPS STATUS";
+    return name + " - OPS STATUS";
 }
 
 LcarsHomeController::LcarsHomeController(PrinterState& printer) : printer_(printer) {}

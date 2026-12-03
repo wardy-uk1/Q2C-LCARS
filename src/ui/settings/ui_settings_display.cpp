@@ -94,6 +94,11 @@ void DisplaySettingsOverlay::register_callbacks() {
                  lv_slider_get_value(lv_event_get_current_target_obj(e)));
          }},
         {"on_ui_scale_changed", [](lv_event_t* e) { apply_ui_scale_pick(event_selected(e)); }},
+        {"on_lcars_style_changed",
+         [](lv_event_t* e) {
+             DisplaySettingsManager::instance().set_lcars_style(
+                 static_cast<helix::lcars::LcarsStyle>(event_selected(e)));
+         }},
         {"on_dim_changed",
          [](lv_event_t* e) {
              DisplaySettingsManager::instance().set_display_dim_sec(

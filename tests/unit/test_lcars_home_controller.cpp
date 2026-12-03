@@ -53,8 +53,8 @@ TEST_CASE("LCARS slot label", "[lcars]") {
 }
 
 TEST_CASE("LCARS header text", "[lcars]") {
-    REQUIRE(header_text("Qidi Q2") == "QIDI Q2 \xE2\x96\xB8 OPS STATUS");
-    REQUIRE(header_text("") == "PRINTER \xE2\x96\xB8 OPS STATUS");
+    REQUIRE(header_text("Qidi Q2") == "QIDI Q2 - OPS STATUS");
+    REQUIRE(header_text("") == "PRINTER - OPS STATUS");
 }
 
 namespace {
@@ -145,7 +145,7 @@ TEST_CASE_METHOD(XMLTestFixture, "LCARS controller stardate and header", "[lcars
     lv_subject_set_string(state().get_active_printer_name_subject(), "Qidi Q2");
     c.attach();
     helix::ui::UpdateQueue::instance().drain();
-    REQUIRE(text_of("lcars_header_text") == "QIDI Q2 \xE2\x96\xB8 OPS STATUS");
+    REQUIRE(text_of("lcars_header_text") == "QIDI Q2 - OPS STATUS");
 
     c.detach();
     c.deinit_subjects();

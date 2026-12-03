@@ -30,6 +30,10 @@ struct HomePanelTestAccess; // test-only friend (tests/test_helpers/)
  * which self-register their own XML callbacks, observers, and lifecycle.
  */
 
+namespace helix::lcars {
+class LcarsHomeController;
+}
+
 class HomePanel : public PanelBase {
   public:
     HomePanel(helix::PrinterState& printer_state, helix::IMoonrakerAPI* api);
@@ -113,6 +117,9 @@ class HomePanel : public PanelBase {
     helix::GridDimensions page_grid(int page) const;
 
   private:
+    /// Q2C-LCARS Home data. Its subjects exist before home_panel.xml is built
+    /// (init_subjects) because the lcars_home child binds them.
+    std::unique_ptr<helix::lcars::LcarsHomeController> lcars_;
     SubjectManager subjects_;
     bool populating_widgets_ = false; // Reentrancy guard for populate_widgets()
     bool panel_active_ = false;       // Whether on_activate() has been called

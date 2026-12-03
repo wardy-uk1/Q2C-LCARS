@@ -33,47 +33,45 @@
     <lv_obj name="lcars_menu"
             width="140" height="100%" x="0" y="0" style_pad_all="0" style_border_width="0" style_bg_opa="0"
             scrollable="false">
-      <lv_image name="lcars_elbow_top_24" x="0" y="0" src="A:assets/images/lcars/24th/elbow_top.png">
+      <lv_image name="lcars_elbow_top_24" x="0" y="0" src="lcars_24th_elbow_top">
         <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="1"/>
       </lv_image>
-      <lv_image name="lcars_elbow_top_25" x="0" y="0" src="A:assets/images/lcars/25th/elbow_top.png">
+      <lv_image name="lcars_elbow_top_25" x="0" y="0" src="lcars_25th_elbow_top">
         <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
       </lv_image>
       <!-- The current screen's name, inside the top elbow; not a button -->
-      <text_small name="lcars_menu_status" x="8" y="30" text="01 STATUS" style_text_color="#screen_bg" clickable="false">
-        <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="1"/>
-      </text_small>
+      <text_small name="lcars_menu_status" x="8" y="30" text="01 STATUS" style_text_color="#screen_bg" clickable="false"/>
 
       <lv_obj name="lcars_menu_blocks"
               width="104" height="172" x="0" y="50" style_pad_all="0" style_pad_row="#space_xs" style_border_width="0"
               style_bg_opa="0" layout="flex" flex_flow="column" scrollable="false">
         <lv_obj name="lcars_menu_motion"
-                width="100%" height="40" style_bg_color="#secondary" style_border_width="0" style_pad_all="#space_xs"
-                clickable="true" scrollable="false">
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#secondary" style_border_width="0"
+                style_pad_all="#space_xs" clickable="true" scrollable="false">
           <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
           <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
           <text_small text="02 MOTION" align="bottom_right" style_text_color="#screen_bg"/>
           <event_cb trigger="clicked" callback="lcars_open_motion_cb"/>
         </lv_obj>
         <lv_obj name="lcars_menu_temps"
-                width="100%" height="40" style_bg_color="#tertiary" style_border_width="0" style_pad_all="#space_xs"
-                clickable="true" scrollable="false">
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#tertiary" style_border_width="0"
+                style_pad_all="#space_xs" clickable="true" scrollable="false">
           <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
           <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
           <text_small text="03 TEMPS" align="bottom_right" style_text_color="#screen_bg"/>
           <event_cb trigger="clicked" callback="lcars_open_temps_cb"/>
         </lv_obj>
         <lv_obj name="lcars_menu_filament"
-                width="100%" height="40" style_bg_color="#primary" style_border_width="0" style_pad_all="#space_xs"
-                clickable="true" scrollable="false">
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#primary" style_border_width="0"
+                style_pad_all="#space_xs" clickable="true" scrollable="false">
           <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
           <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
           <text_small text="04 FILAMENT" align="bottom_right" style_text_color="#screen_bg"/>
           <event_cb trigger="clicked" callback="lcars_open_filament_cb"/>
         </lv_obj>
         <lv_obj name="lcars_menu_config"
-                width="100%" height="40" style_bg_color="#info" style_border_width="0" style_pad_all="#space_xs"
-                clickable="true" scrollable="false">
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#info" style_border_width="0"
+                style_pad_all="#space_xs" clickable="true" scrollable="false">
           <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
           <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
           <text_small text="05 CONFIG" align="bottom_right" style_text_color="#screen_bg"/>
@@ -81,36 +79,30 @@
         </lv_obj>
       </lv_obj>
 
-      <lv_image name="lcars_elbow_bottom_24" x="0" y="224" src="A:assets/images/lcars/24th/elbow_bottom.png">
+      <lv_image name="lcars_elbow_bottom_24" x="0" y="224" src="lcars_24th_elbow_bottom">
         <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="1"/>
       </lv_image>
-      <lv_image name="lcars_elbow_bottom_25" x="0" y="224" src="A:assets/images/lcars/25th/elbow_bottom.png">
+      <lv_image name="lcars_elbow_bottom_25" x="0" y="224" src="lcars_25th_elbow_bottom">
         <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
       </lv_image>
     </lv_obj>
 
-    <!-- 25th Century: the status label sits under the thin top bar -->
-    <text_small name="lcars_menu_status_25"
-                x="8" y="18" text="01 STATUS" style_text_color="#text_muted" clickable="false">
-      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
-    </text_small>
-
     <!-- ===== Header: bar, title, bar, stardate, end cap ===== -->
     <lv_obj name="lcars_header"
             width="338" height="28" x="142" y="0" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0"
-            style_bg_opa="0" layout="flex" flex_flow="row" flex_cross_place="start" scrollable="false">
-      <lv_obj width="16" style_bg_color="#primary" style_border_width="0" style_radius="0">
+            style_bg_opa="0" layout="flex" flex_flow="row" style_flex_cross_place="start" scrollable="false">
+      <lv_obj width="16" style_bg_opa="255" style_bg_color="#primary" style_border_width="0" style_radius="0">
         <bind_style_if_eq name="bar_24" subject="settings_lcars_style" ref_value="0"/>
         <bind_style_if_eq name="bar_25" subject="settings_lcars_style" ref_value="1"/>
       </lv_obj>
       <text_small name="lcars_header_text"
                   bind_text="lcars_header_text" style_text_color="#primary" long_mode="clip" style_max_width="200"/>
-      <lv_obj flex_grow="1" style_bg_color="#secondary" style_border_width="0" style_radius="0">
+      <lv_obj style_bg_opa="255" flex_grow="1" style_bg_color="#secondary" style_border_width="0" style_radius="0">
         <bind_style_if_eq name="bar_24" subject="settings_lcars_style" ref_value="0"/>
         <bind_style_if_eq name="bar_25" subject="settings_lcars_style" ref_value="1"/>
       </lv_obj>
       <text_small name="lcars_stardate" bind_text="lcars_stardate_text" style_text_color="#warning"/>
-      <lv_obj width="20" style_bg_color="#primary" style_border_width="0">
+      <lv_obj width="20" style_bg_opa="255" style_bg_color="#primary" style_border_width="0">
         <bind_style_if_eq name="cap_24" subject="settings_lcars_style" ref_value="0"/>
         <bind_style_if_eq name="cap_25" subject="settings_lcars_style" ref_value="1"/>
       </lv_obj>
@@ -119,13 +111,14 @@
     <!-- ===== Body: printer drawing and filament slots ===== -->
     <lv_obj name="lcars_body"
             width="338" height="188" x="142" y="32" style_pad_all="0" style_border_width="0" style_bg_opa="0"
-            layout="flex" flex_flow="row" flex_main_place="space_evenly" flex_cross_place="center" scrollable="false">
+            layout="flex" flex_flow="row" style_flex_main_place="space_evenly" style_flex_cross_place="center"
+            scrollable="false">
       <lv_obj name="lcars_drawing"
               width="180" height="150" style_pad_all="0" style_border_width="0" style_bg_opa="0" scrollable="false">
-        <lv_image src="A:assets/images/lcars/24th/printer_q2.png" x="0" y="0">
+        <lv_image src="lcars_24th_printer_q2" x="0" y="0">
           <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="1"/>
         </lv_image>
-        <lv_image src="A:assets/images/lcars/25th/printer_q2.png" x="0" y="0">
+        <lv_image src="lcars_25th_printer_q2" x="0" y="0">
           <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
         </lv_image>
         <!-- Callouts sit on the drawing's leader lines (y 32 / 62 / 103) -->
@@ -145,14 +138,14 @@
       </lv_obj>
 
       <lv_obj name="lcars_box"
-              width="132" height="content" style_pad_all="0" style_pad_row="#space_xs" style_border_width="0" style_bg_opa="0"
-              layout="flex" flex_flow="column" scrollable="false">
+              width="132" height="content" style_pad_all="0" style_pad_row="#space_xs" style_border_width="0"
+              style_bg_opa="0" layout="flex" flex_flow="column" scrollable="false">
         <bind_flag_if_eq subject="lcars_has_box" flag="hidden" ref_value="0"/>
         <text_small text="FILAMENT" style_text_color="#secondary"/>
         <lv_obj width="100%"
-                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0" layout="flex"
-                flex_flow="row" flex_cross_place="center" scrollable="false">
-          <lv_obj width="14" height="22" style_radius="7" style_border_width="0">
+                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
+                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+          <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_0_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_0_active" ref_value="1"/>
             <bind_style_if_eq name="slot_empty" subject="lcars_slot_0_empty" ref_value="1"/>
@@ -160,9 +153,9 @@
           <text_small bind_text="lcars_slot_0_text" style_text_color="#text"/>
         </lv_obj>
         <lv_obj width="100%"
-                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0" layout="flex"
-                flex_flow="row" flex_cross_place="center" scrollable="false">
-          <lv_obj width="14" height="22" style_radius="7" style_border_width="0">
+                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
+                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+          <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_1_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_1_active" ref_value="1"/>
             <bind_style_if_eq name="slot_empty" subject="lcars_slot_1_empty" ref_value="1"/>
@@ -170,9 +163,9 @@
           <text_small bind_text="lcars_slot_1_text" style_text_color="#text"/>
         </lv_obj>
         <lv_obj width="100%"
-                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0" layout="flex"
-                flex_flow="row" flex_cross_place="center" scrollable="false">
-          <lv_obj width="14" height="22" style_radius="7" style_border_width="0">
+                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
+                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+          <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_2_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_2_active" ref_value="1"/>
             <bind_style_if_eq name="slot_empty" subject="lcars_slot_2_empty" ref_value="1"/>
@@ -180,9 +173,9 @@
           <text_small bind_text="lcars_slot_2_text" style_text_color="#text"/>
         </lv_obj>
         <lv_obj width="100%"
-                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0" layout="flex"
-                flex_flow="row" flex_cross_place="center" scrollable="false">
-          <lv_obj width="14" height="22" style_radius="7" style_border_width="0">
+                height="26" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0" style_bg_opa="0"
+                layout="flex" flex_flow="row" style_flex_cross_place="center" scrollable="false">
+          <lv_obj width="14" height="22" style_bg_opa="255" style_radius="7" style_border_width="0">
             <bind_style_prop prop="bg_color" subject="lcars_slot_3_color"/>
             <bind_style_if_eq name="slot_active" subject="lcars_slot_3_active" ref_value="1"/>
             <bind_style_if_eq name="slot_empty" subject="lcars_slot_3_empty" ref_value="1"/>
@@ -195,10 +188,12 @@
 
     <!-- ===== Footer: status light, state, bar, PRINT ===== -->
     <lv_obj name="lcars_footer"
-            width="338" height="48" x="142" y="224" style_pad_all="0" style_pad_column="#space_xs" style_border_width="0"
-            style_bg_opa="0" layout="flex" flex_flow="row" flex_cross_place="end" scrollable="false">
+            width="338" height="48" x="142" y="224" style_pad_all="0" style_pad_column="#space_xs"
+            style_border_width="0" style_bg_opa="0" layout="flex" flex_flow="row" style_flex_cross_place="end"
+            scrollable="false">
       <lv_obj name="lcars_state_light"
-              width="14" height="14" style_radius="7" style_border_width="0" style_margin_bottom="#space_xs">
+              width="14" height="14" style_bg_opa="255" style_radius="7" style_border_width="0"
+              style_margin_bottom="#space_xs">
         <bind_style_if_eq name="light_ready" subject="lcars_state" ref_value="0"/>
         <bind_style_if_eq name="light_heating" subject="lcars_state" ref_value="1"/>
         <bind_style_if_eq name="light_printing" subject="lcars_state" ref_value="2"/>
@@ -206,14 +201,15 @@
         <bind_style_if_eq name="light_error" subject="lcars_state" ref_value="4"/>
         <bind_style_if_eq name="light_offline" subject="lcars_state" ref_value="5"/>
       </lv_obj>
-      <text_small name="lcars_state_text" bind_text="lcars_state_text" style_text_color="#text" style_margin_bottom="#space_xs"/>
-      <lv_obj flex_grow="1" style_bg_color="#tertiary" style_border_width="0" style_radius="0">
+      <text_small name="lcars_state_text"
+                  bind_text="lcars_state_text" style_text_color="#text" style_margin_bottom="#space_xs"/>
+      <lv_obj style_bg_opa="255" flex_grow="1" style_bg_color="#tertiary" style_border_width="0" style_radius="0">
         <bind_style_if_eq name="bar_24" subject="settings_lcars_style" ref_value="0"/>
         <bind_style_if_eq name="bar_25" subject="settings_lcars_style" ref_value="1"/>
       </lv_obj>
       <lv_obj name="lcars_print_btn"
-              width="104" height="40" style_radius="20" style_bg_color="#warning" style_border_width="0"
-              style_pad_all="0" clickable="true" scrollable="false">
+              width="104" height="40" style_bg_opa="255" style_radius="20" style_bg_color="#warning"
+              style_border_width="0" style_pad_all="0" clickable="true" scrollable="false">
         <text_body text="PRINT" align="center" style_text_color="#screen_bg"/>
         <event_cb trigger="clicked" callback="lcars_open_print_cb"/>
       </lv_obj>

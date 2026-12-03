@@ -35,7 +35,7 @@ std::string slot_label(int slot_index, const SlotInfo& slot);
 
 bool slot_is_empty(const SlotInfo& slot);
 
-/// Printer name uppercased + " ▸ OPS STATUS"; "PRINTER" when unnamed.
+/// Printer name uppercased + " - OPS STATUS"; "PRINTER" when unnamed.
 std::string header_text(const std::string& printer_name);
 
 class LcarsHomeController {

@@ -281,6 +281,16 @@ void AssetManager::register_images() {
     reg_img("flag_zh", "assets/images/flags/flag_zh.bin");
     reg_img("flag_ja", "assets/images/flags/flag_ja.bin");
 
+    // Q2C-LCARS Home art (original SVGs in assets/images/lcars/, rendered ARGB8888)
+    for (const char* style : {"24th", "25th"}) {
+        for (const char* part : {"elbow_top", "elbow_bottom", "printer_q2"}) {
+            const std::string name = std::string("lcars_") + style + "_" + part;
+            const std::string rel =
+                std::string("assets/images/lcars/") + style + "/" + part + ".bin";
+            reg_img(name.c_str(), rel.c_str());
+        }
+    }
+
     s_images_registered = true;
     spdlog::trace("[AssetManager] Images registered successfully");
 }

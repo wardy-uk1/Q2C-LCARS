@@ -3,6 +3,9 @@
 
 #include "ui_panel_home.h"
 
+#include "lcars/lcars_home_controller.h"
+#include "lcars/lcars_theme_sync.h"
+
 #include "ui_callback_helpers.h"
 #include "ui_carousel.h"
 #include "ui_drag_surface.h"
@@ -161,6 +164,10 @@ void HomePanel::init_subjects() {
 
     subjects_initialized_ = true;
 
+    lcars_ = std::make_unique<helix::lcars::LcarsHomeController>(printer_state_);
+    lcars_->init_subjects();
+    helix::lcars::LcarsHomeController::register_callbacks();
+
     // Self-register cleanup — ensures deinit runs before lv_deinit(). The hook
     // peeks: an absent panel has no subjects to deinit, and building one here
     // would construct a panel against a PrinterState and LVGL mid-teardown.
@@ -192,6 +199,9 @@ void HomePanel::deinit_subjects() {
     for (auto& page : pages_) {
         page.visible_ids.reset();
     }
+
+    helix::lcars::LcarsThemeSync::instance().detach();
+    lcars_.reset();
 
     // SubjectManager handles all reset() calls via RAII
     subjects_.deinit_all();
@@ -918,6 +928,11 @@ void HomePanel::setup(lv_obj_t* panel, lv_obj_t* parent_screen) {
         spdlog::error("[{}] NULL panel", get_name());
         return;
     }
+
+    if (lcars_) {
+        lcars_->attach();
+    }
+    helix::lcars::LcarsThemeSync::instance().attach();
 
     // Deliberately minimal: the carousel and widget-config-dependent wiring
     // are deferred to finalize_setup() so they run after the first-run wizard

@@ -33,6 +33,8 @@
 SCREENSHOT_RECIPES="
 # Base panels
 home               navigate home
+lcars-home-24th    set settings_lcars_style 0; navigate home
+lcars-home-25th    set settings_lcars_style 1; navigate home
 controls           navigate controls
 filament           navigate filament
 settings           navigate settings
