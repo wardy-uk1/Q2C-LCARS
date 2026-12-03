@@ -123,11 +123,11 @@
   <translation tag="0 events queued" de="0 Ereignisse in Warteschlange" en="0 events queued" es="0 eventos en cola" fr="0 événement en file" it="0 eventi in coda" ja="待機中のイベントなし" pt="0 eventos na fila" ru="0 событий в очереди" zh="0 个事件已排队"/>
   <translation tag="0 slots" de="0 Slots" en="0 slots" es="0 ranuras" fr="0 emplacements" it="{0} Slot" ja="{0} スロット" pt="{0} Slots" ru="{0} Слотов" zh="{0} 个槽位"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" de="0,4-2mm Direct Drive, 4-6mm Bowden" en="0.4-2mm direct drive, 4-6mm bowden" es="0.4-2mm extrusión directa, 4-6mm bowden" fr="0.4-2mm entraînement direct, 4-6mm bowden" it="0,4-2mm direct drive, 4-6mm bowden" ja="0.4-2mm ダイレクトドライブ、4-6mm ボーデン" pt="0.4-2mm direct drive, 4-6mm bowden" ru="0.4-2мм для директа, 4-6мм для боудена" zh="直驱 0.4-2mm，远程挤出 4-6mm"/>
-  <translation tag="01 STATUS" en="01 STATUS"/>
-  <translation tag="02 MOTION" en="02 MOTION"/>
-  <translation tag="03 TEMPS" en="03 TEMPS"/>
-  <translation tag="04 FILAMENT" en="04 FILAMENT"/>
-  <translation tag="05 CONFIG" en="05 CONFIG"/>
+  <translation tag="01 STATUS" de="01 STATUS" en="01 STATUS" es="01 ESTADO" fr="01 ÉTAT" it="01 STATO" ja="01 ステータス" pt="01 ESTADO" ru="01 СТАТУС" zh="01 状态"/>
+  <translation tag="02 MOTION" de="02 BEWEGUNG" en="02 MOTION" es="02 MOVIMIENTO" fr="02 MOUVEMENT" it="02 MOVIMENTO" ja="02 移動" pt="02 MOVIMENTO" ru="02 ДВИЖЕНИЕ" zh="02 运动"/>
+  <translation tag="03 TEMPS" de="03 TEMP" en="03 TEMPS" es="03 TEMP" fr="03 TEMP" it="03 TEMP" ja="03 温度" pt="03 TEMP" ru="03 ТЕМП" zh="03 温度"/>
+  <translation tag="04 FILAMENT" de="04 FILAMENT" en="04 FILAMENT" es="04 FILAMENTO" fr="04 FILAMENT" it="04 FILAMENTO" ja="04 フィラメント" pt="04 FILAMENTO" ru="04 ФИЛАМЕНТ" zh="04 耗材"/>
+  <translation tag="05 CONFIG" de="05 KONFIG" en="05 CONFIG" es="05 CONFIG" fr="05 CONFIG" it="05 CONFIG" ja="05 設定" pt="05 CONFIG" ru="05 НАСТР" zh="05 设置"/>
   <translation tag="0°" de="0°" en="0°" es="0°" fr="0°" it="0°" ja="0°" pt="0°" ru="0°" zh="0°"/>
   <translation tag="1 Hardware Issue" de="1 Hardware-Problem" en="1 Hardware Issue" es="1 problema de hardware" fr="1 problème matériel" it="1 problema hardware" ja="ハードウェアの問題 1 件" pt="1 problema de hardware" ru="1 проблема с оборудованием" zh="1 个硬件问题"/>
   <translation tag="1 Issue Detected" de="1 Problem erkannt" en="1 Issue Detected" es="1 problema detectado" fr="1 problème détecté" it="1 problema rilevato" ja="問題を 1 件検出" pt="1 problema detectado" ru="Обнаружена 1 проблема" zh="检测到 1 个问题"/>
@@ -169,8 +169,8 @@
   <translation tag="20 minutes" de="20 Minuten" en="20 minutes" es="20 minutos" fr="20 minutes" it="20 minuti" ja="20分" pt="20 minutos" ru="20 минут" zh="20分钟"/>
   <translation tag="24 Hour" de="24 Stunden" en="24 Hour" es="24 horas" fr="24 heures" it="24 ore" ja="24時間" pt="24 horas" ru="24 часа" zh="24 小时"/>
   <translation tag="24-hour" de="24-Stunden" en="24-hour" es="24 horas" fr="24 heures" it="24 ore" ja="24時間制" pt="24 horas" ru="24-часовой" zh="24小时制"/>
-  <translation tag="24th Century" en="24th Century"/>
-  <translation tag="25th Century" en="25th Century"/>
+  <translation tag="24th Century" de="24. Jahrhundert" en="24th Century" es="Siglo XXIV" fr="24e siècle" it="XXIV secolo" ja="24th Century" pt="Século XXIV" ru="XXIV век" zh="24th Century"/>
+  <translation tag="25th Century" de="25. Jahrhundert" en="25th Century" es="Siglo XXV" fr="25e siècle" it="XXV secolo" ja="25th Century" pt="Século XXV" ru="XXV век" zh="25th Century"/>
   <translation tag="270°" de="270°" en="270°" es="270°" fr="270°" it="270°" ja="270°" pt="270°" ru="270°" zh="270°"/>
   <translation tag="270° Clockwise" de="270° im Uhrzeigersinn" en="270° Clockwise" es="270° en sentido horario" fr="270° dans le sens horaire" it="270° in senso orario" ja="270° 時計回り" pt="270° no sentido horário" ru="270° по часовой стрелке" zh="顺时针 270°"/>
   <translation tag="2D Heatmap" de="2D-Heatmap" en="2D Heatmap" es="Mapa de calor 2D" fr="Carte thermique 2D" it="Mappa termica 2D" ja="2Dヒートマップ" pt="Mapa de calor 2D" ru="2D тепловая карта" zh="2D 热图"/>
@@ -507,7 +507,7 @@
   <translation tag="Axis limits unknown" de="Achsgrenzen unbekannt" en="Axis limits unknown" es="Límites del eje desconocidos" fr="Limites de l&apos;axe inconnues" it="Limiti dell&apos;asse sconosciuti" ja="軸の限界は不明です" pt="Limites do eixo desconhecidos" ru="Границы оси неизвестны" zh="轴限位未知"/>
   <translation tag="BACK" de="HINTEN" en="BACK" es="ATRÁS" fr="ARRIÈRE" it="RETRO" ja="背面" pt="TRÁS" ru="ЗАД" zh="后侧"/>
   <translation tag="BEACON" de="BEACON" en="BEACON" es="BEACON" fr="BEACON" it="BEACON" ja="BEACON" pt="BEACON" ru="BEACON" zh="BEACON"/>
-  <translation tag="BED" en="BED"/>
+  <translation tag="BED" de="BETT" en="BED" es="CAMA" fr="PLATEAU" it="PIATTO" ja="ベッド" pt="MESA" ru="СТОЛ" zh="热床"/>
   <translation tag="BETA" de="BETA" en="BETA" es="BETA" fr="BETA" it="BETA" ja="BETA" pt="BETA" ru="БЕТА" zh="测试版"/>
   <translation tag="BLE connect failed: {}" de="BLE-Verbindung fehlgeschlagen: {}" en="BLE connect failed: {}" es="Error al conectar BLE: {}" fr="Échec de la connexion BLE : {}" it="Connessione BLE fallita: {}" ja="BLE 接続に失敗しました: {}" pt="Falha ao conectar BLE: {}" ru="Не удалось подключиться по BLE: {}" zh="BLE 连接失败: {}"/>
   <translation tag="BLE write failed at packet {}: {}" de="BLE-Schreibvorgang bei Paket {} fehlgeschlagen: {}" en="BLE write failed at packet {}: {}" es="Error de escritura BLE en el paquete {}: {}" fr="Échec de l&apos;écriture BLE au paquet {} : {}" it="Scrittura BLE fallita al pacchetto {}: {}" ja="パケット {} で BLE 書き込みに失敗しました: {}" pt="Falha na escrita BLE no pacote {}: {}" ru="Не удалось записать по BLE в пакете {}: {}" zh="BLE 在数据包 {} 处写入失败: {}"/>
@@ -674,7 +674,7 @@
   <translation tag="CFS system error" de="CFS-Systemfehler" en="CFS system error" es="Error del sistema CFS" fr="Erreur système du CFS" it="Errore di sistema CFS" ja="CFS システムエラー" pt="Erro de sistema do CFS" ru="Системная ошибка CFS" zh="CFS 系统错误"/>
   <translation tag="CHAMBER AIR" de="KAMMERLUFT" en="CHAMBER AIR" es="AIRE DE LA CÁMARA" fr="AIR DE LA CHAMBRE" it="ARIA CAMERA" ja="チャンバー空気" pt="AR DA CÂMARA" ru="ВОЗДУХ КАМЕРЫ" zh="腔体空气"/>
   <translation tag="CHANGED FROM LAST SESSION" de="SEIT LETZTER SITZUNG GEÄNDERT" en="CHANGED FROM LAST SESSION" es="CAMBIADO DESDE LA ÚLTIMA SESIÓN" fr="MODIFIÉ DEPUIS LA DERNIÈRE SESSION" it="MODIFICATO DALLA SESSIONE PRECEDENTE" ja="前回のセッションから変更" pt="ALTERADO DESDE A ÚLTIMA SESSÃO" ru="ИЗМЕНЕНО С ПРОШЛОЙ СЕССИИ" zh="与上次会话相比有更改"/>
-  <translation tag="CHM" en="CHM"/>
+  <translation tag="CHM" de="KAM" en="CHM" es="CÁM" fr="CAIS" it="CAM" ja="チャンバー" pt="CÂM" ru="КАМ" zh="腔体"/>
   <translation tag="CLOG" de="VERSTOPFUNG" en="CLOG" es="OBSTRUCCIÓN" fr="BOUCHON" it="INTASAMENTO" ja="詰まり" pt="OBSTRUÇÃO" ru="ЗАСОР" zh="堵料"/>
   <translation tag="COLOR SENSORS" de="FARBSENSOREN" en="COLOR SENSORS" en-GB="COLOUR SENSORS" es="SENSORES DE COLOR" fr="CAPTEURS DE COULEUR" it="SENSORI DI COLORE" ja="カラーセンサー" pt="SENSORES DE COR" ru="ДАТЧИКИ ЦВЕТА" zh="颜色传感器"/>
   <translation tag="CONFIGURATION" de="KONFIGURATION" en="CONFIGURATION" es="CONFIGURACIÓN" fr="CONFIGURATION" it="CONFIGURAZIONE" ja="設定" pt="CONFIGURAÇÃO" ru="КОНФИГУРАЦИЯ" zh="配置"/>
@@ -2339,7 +2339,7 @@
   <translation tag="Klipper: {}" de="Klipper: {}" en="Klipper: {}" es="Klipper: {}" fr="Klipper : {}" it="Klipper: {}" ja="Klipper: {}" pt="Klipper: {}" ru="Klipper: {}" zh="Klipper: {}"/>
   <translation tag="Klippy Errors" de="Klippy-Fehler" en="Klippy Errors" es="Errores de Klippy" fr="Erreurs Klippy" it="Errori Klippy" ja="Klippy エラー" pt="Erros do Klippy" ru="Ошибки Klippy" zh="Klippy 错误"/>
   <translation tag="Klippy Shutdowns" de="Klippy-Abschaltungen" en="Klippy Shutdowns" es="Apagados de Klippy" fr="Arrêts Klippy" it="Arresti Klippy" ja="Klippy シャットダウン" pt="Desligamentos do Klippy" ru="Отключения Klippy" zh="Klippy 关闭次数"/>
-  <translation tag="LCARS System" en="LCARS System"/>
+  <translation tag="LCARS System" de="LCARS-System" en="LCARS System" es="Sistema LCARS" fr="Système LCARS" it="Sistema LCARS" ja="LCARSシステム" pt="Sistema LCARS" ru="Система LCARS" zh="LCARS 系统"/>
   <translation tag="LED Controls" de="LED-Steuerung" en="LED Controls" es="Controles LED" fr="Commandes LED" it="Controlli LED" ja="LEDコントロール" pt="Controles LED" ru="Управление LED" zh="LED 控制"/>
   <translation tag="LED Effects" de="LED-Effekte" en="LED Effects" es="Efectos LED" fr="Effets LED" it="Effetti LED" ja="LEDエフェクト" pt="Efeitos de LED" ru="Эффекты LED" zh="LED 灯效"/>
   <translation tag="LED Light" de="LED-Licht" en="LED Light" es="Luz LED" fr="Éclairage LED" it="Luce LED" ja="LEDライト" pt="Luz LED" ru="LED-подсветка" zh="LED 灯"/>
@@ -2720,7 +2720,7 @@
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" de="NEUER BESTWERT!&#10;{}&#10;Zum erneuten Spielen tippen" en="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" es="¡NUEVO RÉCORD!&#10;{}&#10;Toca para jugar de nuevo" fr="NOUVEAU RECORD !&#10;{}&#10;Touchez pour rejouer" it="NUOVO RECORD!&#10;{}&#10;Tocca per rigiocare" ja="ハイスコア更新！&#10;{}&#10;タップでもう一度" pt="NOVO RECORDE!&#10;{}&#10;Toque para jogar de novo" ru="НОВЫЙ РЕКОРД!&#10;{}&#10;Нажмите, чтобы сыграть снова" zh="新纪录！&#10;{}&#10;点按再玩一次"/>
   <translation tag="NEWLY DISCOVERED" de="NEU ENTDECKT" en="NEWLY DISCOVERED" es="RECIÉN DESCUBIERTO" fr="NOUVELLEMENT DÉCOUVERT" it="APPENA RILEVATO" ja="新規検出" pt="RECÉM DESCOBERTO" ru="НЕДАВНО ОБНАРУЖЕНО" zh="新发现"/>
   <translation tag="NOT AVAILABLE HERE" de="HIER NICHT VERFÜGBAR" en="NOT AVAILABLE HERE" es="NO DISPONIBLE AQUÍ" fr="NON DISPONIBLE ICI" it="NON DISPONIBILE QUI" ja="この環境では利用不可" pt="NÃO DISPONÍVEL AQUI" ru="ЗДЕСЬ НЕДОСТУПНО" zh="此处不可用"/>
-  <translation tag="NOZ" en="NOZ"/>
+  <translation tag="NOZ" de="DÜSE" en="NOZ" es="BOQ" fr="BUSE" it="UGELLO" ja="ノズル" pt="BICO" ru="СОПЛО" zh="喷嘴"/>
   <translation tag="Name" de="Name" en="Name" es="Nombre" fr="Nom" it="Nome" ja="名前" pt="Nome" ru="Название" zh="名称"/>
   <translation tag="Name (optional)" de="Name (optional)" en="Name (optional)" es="Nombre (opcional)" fr="Nom (facultatif)" it="Nome (facoltativo)" ja="名前（オプション）" pt="Nome (opcional)" ru="Название (необязательно)" zh="名称（可选）"/>
   <translation tag="Name, image and model" de="Name, Bild und Modell" en="Name, image and model" es="Nombre, imagen y modelo" fr="Nom, image et modèle" it="Nome, immagine e modello" ja="名前、画像、モデル" pt="Nome, imagem e modelo" ru="Имя, изображение и модель" zh="名称、图片和型号"/>
@@ -3073,7 +3073,7 @@
   <translation tag="PLA" de="PLA" en="PLA" es="PLA" fr="PLA" it="PLA" ja="PLA" pt="PLA" ru="PLA" zh="PLA"/>
   <translation tag="PLA - Black" de="PLA - Schwarz" en="PLA - Black" es="PLA - Negro" fr="PLA - Noir" it="PLA - Nero" ja="PLA - ブラック" pt="PLA - Preto" ru="PLA - Чёрный" zh="PLA - 黑色"/>
   <translation tag="POWER" de="STROM" en="POWER" es="ENERGÍA" fr="ALIMENTATION" it="ALIMENTAZIONE" ja="電源" pt="ENERGIA" ru="ПИТАНИЕ" zh="电源"/>
-  <translation tag="PRINT" en="PRINT"/>
+  <translation tag="PRINT" de="DRUCKEN" en="PRINT" es="IMPRIMIR" fr="IMPRIMER" it="STAMPA" ja="印刷" pt="IMPRIMIR" ru="ПЕЧАТЬ" zh="打印"/>
   <translation tag="PRINT OPTIONS" de="DRUCKOPTIONEN" en="PRINT OPTIONS" es="OPCIONES DE IMPRESIÓN" fr="OPTIONS D&apos;IMPRESSION" it="OPZIONI STAMPA" ja="印刷オプション" pt="OPÇÕES DE IMPRESSÃO" ru="ПАРАМЕТРЫ ПЕЧАТИ" zh="打印选项"/>
   <translation tag="PRINTER" de="DRUCKER" en="PRINTER" es="IMPRESORA" fr="IMPRIMANTE" it="STAMPANTE" ja="プリンター" pt="IMPRESSORA" ru="ПРИНТЕР" zh="打印机"/>
   <translation tag="PRINTER FIRMWARE" de="DRUCKER-FIRMWARE" en="PRINTER FIRMWARE" es="FIRMWARE DE LA IMPRESORA" fr="FIRMWARE DE L&apos;IMPRIMANTE" it="FIRMWARE DELLA STAMPANTE" ja="プリンターのファームウェア" pt="FIRMWARE DA IMPRESSORA" ru="ПРОШИВКА ПРИНТЕРА" zh="打印机固件"/>
@@ -4192,7 +4192,7 @@
   <translation tag="Stall detection setup failed for the extruder — power-cycle to retry" de="Einrichten der Blockiererkennung für den Extruder fehlgeschlagen. Zum erneuten Versuch aus- und einschalten" en="Stall detection setup failed for the extruder — power-cycle to retry" es="Falló la configuración de la detección de bloqueo del extrusor. Apague y encienda para reintentar" fr="Échec de la configuration de la détection de blocage de l&apos;extrudeur. Éteignez et rallumez pour réessayer" it="Impostazione del rilevamento di stallo per l&apos;estrusore non riuscita. Spegnere e riaccendere per riprovare" ja="エクストルーダーのストール検出の設定に失敗しました。電源を入れ直して再試行してください" pt="Falha na configuração da detecção de travamento do extrusor. Desligue e ligue para tentar novamente" ru="Не удалась настройка детектирования заклинивания экструдера. Выключите и включите питание" zh="挤出机堵转检测设置失败。请重新上电后重试"/>
   <translation tag="Standard" de="Standard" en="Standard" es="Estándar" fr="Standard" it="Standard" ja="スタンダード" pt="Padrão" ru="Стандартный" zh="标准"/>
   <translation tag="Standby" de="Bereitschaft" en="Standby" es="En espera" fr="Veille" it="Standby" ja="スタンバイ" pt="Em Espera" ru="Режим ожидания" zh="待机"/>
-  <translation tag="Star Trek style for the Home screen and colors" en="Star Trek style for the Home screen and colors" en-GB="Star Trek style for the Home screen and colours"/>
+  <translation tag="Star Trek style for the Home screen and colors" de="Star-Trek-Stil für Startbildschirm und Farben" en="Star Trek style for the Home screen and colors" en-GB="Star Trek style for the Home screen and colours" es="Estilo Star Trek para la pantalla de inicio y los colores" fr="Style Star Trek pour l&apos;écran d&apos;accueil et les couleurs" it="Stile Star Trek per la schermata Home e i colori" ja="ホーム画面と配色をスタートレックのデザインに" pt="Estilo Star Trek para a tela inicial e as cores" ru="Стиль «Звёздного пути» для главного экрана и цветов" zh="主屏幕和配色采用星际迷航风格"/>
   <translation tag="Starfield" de="Starfield" en="Starfield" es="Starfield" fr="Starfield" it="Campo stellare" ja="星空" pt="Campo Estelar" ru="Звёздное небо" zh="星空"/>
   <translation tag="Start" de="Start" en="Start" es="Iniciar" fr="Démarrer" it="Avvia" ja="開始" pt="Iniciar" ru="Старт" zh="开始"/>
   <translation tag="Start Anyway" de="Trotzdem starten" en="Start Anyway" es="Iniciar de Todos Modos" fr="Démarrer quand même" it="Avvia comunque" ja="このまま開始" pt="Iniciar Mesmo Assim" ru="Начать всё равно" zh="仍然开始"/>

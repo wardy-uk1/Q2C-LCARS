@@ -87,11 +87,11 @@
   <translation tag="0 events queued" pt="0 eventos na fila"/>
   <translation tag="0 slots" pt="{0} Slots"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" pt="0.4-2mm direct drive, 4-6mm bowden"/>
-  <translation tag="01 STATUS"/>
-  <translation tag="02 MOTION"/>
-  <translation tag="03 TEMPS"/>
-  <translation tag="04 FILAMENT"/>
-  <translation tag="05 CONFIG"/>
+  <translation tag="01 STATUS" pt="01 ESTADO"/>
+  <translation tag="02 MOTION" pt="02 MOVIMENTO"/>
+  <translation tag="03 TEMPS" pt="03 TEMP"/>
+  <translation tag="04 FILAMENT" pt="04 FILAMENTO"/>
+  <translation tag="05 CONFIG" pt="05 CONFIG"/>
   <translation tag="0°" pt="0°"/>
   <translation tag="1 Hardware Issue" pt="1 problema de hardware"/>
   <translation tag="1 Issue Detected" pt="1 problema detectado"/>
@@ -133,8 +133,8 @@
   <translation tag="20 minutes" pt="20 minutos"/>
   <translation tag="24 Hour" pt="24 horas"/>
   <translation tag="24-hour" pt="24 horas"/>
-  <translation tag="24th Century"/>
-  <translation tag="25th Century"/>
+  <translation tag="24th Century" pt="Século XXIV"/>
+  <translation tag="25th Century" pt="Século XXV"/>
   <translation tag="270°" pt="270°"/>
   <translation tag="270° Clockwise" pt="270° no sentido horário"/>
   <translation tag="2D Heatmap" pt="Mapa de calor 2D"/>
@@ -468,7 +468,7 @@
   <translation tag="Axis limits unknown" pt="Limites do eixo desconhecidos"/>
   <translation tag="BACK" pt="TRÁS"/>
   <translation tag="BEACON" pt="BEACON"/>
-  <translation tag="BED"/>
+  <translation tag="BED" pt="MESA"/>
   <translation tag="BETA" pt="BETA"/>
   <translation tag="BLE connect failed: {}" pt="Falha ao conectar BLE: {}"/>
   <translation tag="BLE write failed at packet {}: {}" pt="Falha na escrita BLE no pacote {}: {}"/>
@@ -632,7 +632,7 @@
   <translation tag="CFS system error" pt="Erro de sistema do CFS"/>
   <translation tag="CHAMBER AIR" pt="AR DA CÂMARA"/>
   <translation tag="CHANGED FROM LAST SESSION" pt="ALTERADO DESDE A ÚLTIMA SESSÃO"/>
-  <translation tag="CHM"/>
+  <translation tag="CHM" pt="CÂM"/>
   <translation tag="CLOG" pt="OBSTRUÇÃO"/>
   <translation tag="COLOR SENSORS" pt="SENSORES DE COR"/>
   <translation tag="CONFIGURATION" pt="CONFIGURAÇÃO"/>
@@ -2291,7 +2291,7 @@
   <translation tag="Klipper: {}" pt="Klipper: {}"/>
   <translation tag="Klippy Errors" pt="Erros do Klippy"/>
   <translation tag="Klippy Shutdowns" pt="Desligamentos do Klippy"/>
-  <translation tag="LCARS System"/>
+  <translation tag="LCARS System" pt="Sistema LCARS"/>
   <translation tag="LED Controls" pt="Controles LED"/>
   <translation tag="LED Effects" pt="Efeitos de LED"/>
   <translation tag="LED Light" pt="Luz LED"/>
@@ -2672,7 +2672,7 @@
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" pt="NOVO RECORDE!&#10;{}&#10;Toque para jogar de novo"/>
   <translation tag="NEWLY DISCOVERED" pt="RECÉM DESCOBERTO"/>
   <translation tag="NOT AVAILABLE HERE" pt="NÃO DISPONÍVEL AQUI"/>
-  <translation tag="NOZ"/>
+  <translation tag="NOZ" pt="BICO"/>
   <translation tag="Name" pt="Nome"/>
   <translation tag="Name (optional)" pt="Nome (opcional)"/>
   <translation tag="Name, image and model" pt="Nome, imagem e modelo"/>
@@ -3025,7 +3025,7 @@
   <translation tag="PLA" pt="PLA"/>
   <translation tag="PLA - Black" pt="PLA - Preto"/>
   <translation tag="POWER" pt="ENERGIA"/>
-  <translation tag="PRINT"/>
+  <translation tag="PRINT" pt="IMPRIMIR"/>
   <translation tag="PRINT OPTIONS" pt="OPÇÕES DE IMPRESSÃO"/>
   <translation tag="PRINTER" pt="IMPRESSORA"/>
   <translation tag="PRINTER FIRMWARE" pt="FIRMWARE DA IMPRESSORA"/>
@@ -4126,7 +4126,7 @@
   <translation tag="Stall detection setup failed for the extruder — power-cycle to retry" pt="Falha na configuração da detecção de travamento do extrusor. Desligue e ligue para tentar novamente"/>
   <translation tag="Standard" pt="Padrão"/>
   <translation tag="Standby" pt="Em Espera"/>
-  <translation tag="Star Trek style for the Home screen and colors"/>
+  <translation tag="Star Trek style for the Home screen and colors" pt="Estilo Star Trek para a tela inicial e as cores"/>
   <translation tag="Starfield" pt="Campo Estelar"/>
   <translation tag="Start" pt="Iniciar"/>
   <translation tag="Start Anyway" pt="Iniciar Mesmo Assim"/>

@@ -98,11 +98,11 @@ translations:
   0 events queued: 0 eventos na fila
   0 slots: '{0} Slots'
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm direct drive, 4-6mm bowden'
-  01 STATUS: ''
-  02 MOTION: ''
-  03 TEMPS: ''
-  04 FILAMENT: ''
-  05 CONFIG: ''
+  01 STATUS: 01 ESTADO
+  02 MOTION: 02 MOVIMENTO
+  03 TEMPS: 03 TEMP
+  04 FILAMENT: 04 FILAMENTO
+  05 CONFIG: 05 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problema de hardware'
   1 Issue Detected: '1 problema detectado'
@@ -145,8 +145,8 @@ translations:
   20 minutes: 20 minutos
   24 Hour: 24 horas
   24-hour: 24 horas
-  24th Century: ''
-  25th Century: ''
+  24th Century: Século XXIV
+  25th Century: Século XXV
   270°: 270°
   270° Clockwise: 270° no sentido horário
   2D Heatmap: Mapa de calor 2D
@@ -484,7 +484,7 @@ translations:
   Axis limits unknown: Limites do eixo desconhecidos
   BACK: TRÁS
   BEACON: BEACON
-  BED: ''
+  BED: MESA
   BETA: BETA
   'BLE connect failed: {}': 'Falha ao conectar BLE: {}'
   'BLE write failed at packet {}: {}': 'Falha na escrita BLE no pacote {}: {}'
@@ -647,7 +647,7 @@ translations:
   CFS system error: Erro de sistema do CFS
   CHAMBER AIR: 'AR DA CÂMARA'
   CHANGED FROM LAST SESSION: ALTERADO DESDE A ÚLTIMA SESSÃO
-  CHM: ''
+  CHM: CÂM
   CLOG: OBSTRUÇÃO
   COLOR SENSORS: SENSORES DE COR
   Clipboard: "Área de transferência"
@@ -2374,7 +2374,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Erros do Klippy
   Klippy Shutdowns: Desligamentos do Klippy
-  LCARS System: ''
+  LCARS System: Sistema LCARS
   LED Controls: 'Controles LED'
   LED Effects: 'Efeitos de LED'
   LED Light: 'Luz LED'
@@ -2752,7 +2752,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "NOVO RECORDE!\n{}\nToque para jogar de novo"
   NEWLY DISCOVERED: RECÉM DESCOBERTO
-  NOZ: ''
+  NOZ: BICO
   Name: Nome
   Name (optional): Nome (opcional)
   Name, image and model: Nome, imagem e modelo
@@ -3114,7 +3114,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Preto
   POWER: ENERGIA
-  PRINT: ''
+  PRINT: IMPRIMIR
   PRINT OPTIONS: OPÇÕES DE IMPRESSÃO
   PRINTER: IMPRESSORA
   PRINTER FIRMWARE: 'FIRMWARE DA IMPRESSORA'
@@ -4224,7 +4224,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Falha na configuração da detecção de travamento do extrusor. Desligue e ligue para tentar novamente
   Standard: Padrão
   Standby: Em Espera
-  Star Trek style for the Home screen and colors: ''
+  Star Trek style for the Home screen and colors: Estilo Star Trek para a tela inicial e as cores
   Starfield: Campo Estelar
   Start: Iniciar
   Start Anyway: Iniciar Mesmo Assim

@@ -87,11 +87,11 @@
   <translation tag="0 events queued" ja="待機中のイベントなし"/>
   <translation tag="0 slots" ja="{0} スロット"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" ja="0.4-2mm ダイレクトドライブ、4-6mm ボーデン"/>
-  <translation tag="01 STATUS"/>
-  <translation tag="02 MOTION"/>
-  <translation tag="03 TEMPS"/>
-  <translation tag="04 FILAMENT"/>
-  <translation tag="05 CONFIG"/>
+  <translation tag="01 STATUS" ja="01 ステータス"/>
+  <translation tag="02 MOTION" ja="02 移動"/>
+  <translation tag="03 TEMPS" ja="03 温度"/>
+  <translation tag="04 FILAMENT" ja="04 フィラメント"/>
+  <translation tag="05 CONFIG" ja="05 設定"/>
   <translation tag="0°" ja="0°"/>
   <translation tag="1 Hardware Issue" ja="ハードウェアの問題 1 件"/>
   <translation tag="1 Issue Detected" ja="問題を 1 件検出"/>
@@ -133,8 +133,8 @@
   <translation tag="20 minutes" ja="20分"/>
   <translation tag="24 Hour" ja="24時間"/>
   <translation tag="24-hour" ja="24時間制"/>
-  <translation tag="24th Century"/>
-  <translation tag="25th Century"/>
+  <translation tag="24th Century" ja="24th Century"/>
+  <translation tag="25th Century" ja="25th Century"/>
   <translation tag="270°" ja="270°"/>
   <translation tag="270° Clockwise" ja="270° 時計回り"/>
   <translation tag="2D Heatmap" ja="2Dヒートマップ"/>
@@ -468,7 +468,7 @@
   <translation tag="Axis limits unknown" ja="軸の限界は不明です"/>
   <translation tag="BACK" ja="背面"/>
   <translation tag="BEACON" ja="BEACON"/>
-  <translation tag="BED"/>
+  <translation tag="BED" ja="ベッド"/>
   <translation tag="BETA" ja="BETA"/>
   <translation tag="BLE connect failed: {}" ja="BLE 接続に失敗しました: {}"/>
   <translation tag="BLE write failed at packet {}: {}" ja="パケット {} で BLE 書き込みに失敗しました: {}"/>
@@ -632,7 +632,7 @@
   <translation tag="CFS system error" ja="CFS システムエラー"/>
   <translation tag="CHAMBER AIR" ja="チャンバー空気"/>
   <translation tag="CHANGED FROM LAST SESSION" ja="前回のセッションから変更"/>
-  <translation tag="CHM"/>
+  <translation tag="CHM" ja="チャンバー"/>
   <translation tag="CLOG" ja="詰まり"/>
   <translation tag="COLOR SENSORS" ja="カラーセンサー"/>
   <translation tag="CONFIGURATION" ja="設定"/>
@@ -2291,7 +2291,7 @@
   <translation tag="Klipper: {}" ja="Klipper: {}"/>
   <translation tag="Klippy Errors" ja="Klippy エラー"/>
   <translation tag="Klippy Shutdowns" ja="Klippy シャットダウン"/>
-  <translation tag="LCARS System"/>
+  <translation tag="LCARS System" ja="LCARSシステム"/>
   <translation tag="LED Controls" ja="LEDコントロール"/>
   <translation tag="LED Effects" ja="LEDエフェクト"/>
   <translation tag="LED Light" ja="LEDライト"/>
@@ -2672,7 +2672,7 @@
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" ja="ハイスコア更新！&#10;{}&#10;タップでもう一度"/>
   <translation tag="NEWLY DISCOVERED" ja="新規検出"/>
   <translation tag="NOT AVAILABLE HERE" ja="この環境では利用不可"/>
-  <translation tag="NOZ"/>
+  <translation tag="NOZ" ja="ノズル"/>
   <translation tag="Name" ja="名前"/>
   <translation tag="Name (optional)" ja="名前（オプション）"/>
   <translation tag="Name, image and model" ja="名前、画像、モデル"/>
@@ -3025,7 +3025,7 @@
   <translation tag="PLA" ja="PLA"/>
   <translation tag="PLA - Black" ja="PLA - ブラック"/>
   <translation tag="POWER" ja="電源"/>
-  <translation tag="PRINT"/>
+  <translation tag="PRINT" ja="印刷"/>
   <translation tag="PRINT OPTIONS" ja="印刷オプション"/>
   <translation tag="PRINTER" ja="プリンター"/>
   <translation tag="PRINTER FIRMWARE" ja="プリンターのファームウェア"/>
@@ -4126,7 +4126,7 @@
   <translation tag="Stall detection setup failed for the extruder — power-cycle to retry" ja="エクストルーダーのストール検出の設定に失敗しました。電源を入れ直して再試行してください"/>
   <translation tag="Standard" ja="スタンダード"/>
   <translation tag="Standby" ja="スタンバイ"/>
-  <translation tag="Star Trek style for the Home screen and colors"/>
+  <translation tag="Star Trek style for the Home screen and colors" ja="ホーム画面と配色をスタートレックのデザインに"/>
   <translation tag="Starfield" ja="星空"/>
   <translation tag="Start" ja="開始"/>
   <translation tag="Start Anyway" ja="このまま開始"/>
