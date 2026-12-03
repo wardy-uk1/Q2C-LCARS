@@ -8,6 +8,10 @@
 
 namespace helix::lcars {
 
+/// The LCARS System setting (`/display/lcars_style`): which look Home and the
+/// colour theme take. Off is stock HelixScreen.
+enum class LcarsStyle { Century24 = 0, Century25 = 1, Off = 2 };
+
 /// The printer's state as the LCARS footer names it.
 enum class LcarsState { Ready, Heating, Printing, Paused, Error, Offline };
 

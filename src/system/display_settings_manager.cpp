@@ -246,6 +246,8 @@ static constexpr settings::PersistedSetting kDisplaySettings[] = {
     {"settings_temp_unit", "/display/temp_unit", Scope::Global, false, 0, 0, 1, "temp_unit"},
     // 0=DMY, 1=MDY, 2=YMD; while unsaved the subject holds the language's order
     {"settings_date_format", "/display/date_format", Scope::Global, false, 1, 0, 2, "date_format"},
+    // Q2C-LCARS: 0=24th Century, 1=25th Century, 2=Off (stock HelixScreen)
+    {"settings_lcars_style", "/display/lcars_style", Scope::Global, false, 0, 0, 2, "lcars_style"},
 };
 
 DisplaySettingsManager& DisplaySettingsManager::instance() {

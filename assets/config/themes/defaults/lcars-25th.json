@@ -1,0 +1,27 @@
+{
+  "name": "LCARS 25th Century",
+  "dark": {
+    "screen_bg": "#05070D",
+    "overlay_bg": "#080C16",
+    "card_bg": "#0B1220",
+    "elevated_bg": "#13203A",
+    "border": "#5B8FD9",
+    "text": "#D6E2F0",
+    "text_muted": "#8FA8C8",
+    "text_subtle": "#5E7391",
+    "primary": "#5B8FD9",
+    "secondary": "#8FA8C8",
+    "tertiary": "#C9A25E",
+    "info": "#6FB7E6",
+    "success": "#6FC2A0",
+    "warning": "#E0B050",
+    "danger": "#D0574E",
+    "focus": "#C9A25E"
+  },
+  "border_radius_size": 8,
+  "border_width": 1,
+  "border_opacity": 200,
+  "shadow_intensity": 0,
+  "shadow_opa": 0,
+  "shadow_offset_y": 0
+}
