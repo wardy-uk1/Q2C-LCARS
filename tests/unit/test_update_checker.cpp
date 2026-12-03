@@ -2595,8 +2595,8 @@ TEST_CASE("repair_release_info: a bad file gets this platform's asset_name",
         {"empty file", "", nlohmann::json::object()},
         // A power cut mid-write: a real half-object
         {"truncated JSON",
-         "{\"project_name\":\"helixscreen\",\"asset_na",
-         {{"project_name", "helixscreen"}}},
+         "{\"project_name\":\"Q2C-LCARS\",\"asset_na",
+         {{"project_name", "Q2C-LCARS"}}},
         // Parses, but every field lookup on it would be a type error
         {"valid JSON that is not an object", "[\"helixscreen\"]", nlohmann::json::object()},
         {"asset_name absent",

@@ -8,6 +8,7 @@
 #include "../test_helpers/widget_in_tree.h"
 #include "../ui_test_utils.h"
 #include "core/update_queue.h"
+#include "display_settings_manager.h"
 #include "lvgl/lvgl.h"
 
 #include <spdlog/spdlog.h>
@@ -558,6 +559,10 @@ TEST_CASE_METHOD(NavbarIconTestFixture, "Navbar: edit mode hides the nav buttons
 class AppShellTestFixture : public LVGLUITestFixture {
   public:
     AppShellTestFixture() {
+        // Q2C-LCARS hides the nav bar on Home while an LCARS style is on; the
+        // shell cases measure the stock bar, so they start with LCARS Off.
+        DisplaySettingsManager::instance().init_subjects();
+        DisplaySettingsManager::instance().set_lcars_style(helix::lcars::LcarsStyle::Off);
         shell_ = static_cast<lv_obj_t*>(lv_xml_create(test_screen(), "app_layout", nullptr));
         if (shell_ == nullptr) {
             spdlog::error("[AppShellTestFixture] Failed to create app_layout!");
@@ -573,6 +578,28 @@ class AppShellTestFixture : public LVGLUITestFixture {
 
     lv_obj_t* shell_ = nullptr;
 };
+
+TEST_CASE_METHOD(AppShellTestFixture, "App shell: LCARS hides the nav bar on Home only",
+                 "[navbar][ui_integration][lcars]") {
+    REQUIRE(shell_ != nullptr);
+    lv_obj_t* navbar = lv_obj_find_by_name(shell_, "navbar");
+    REQUIRE(navbar != nullptr);
+    lv_subject_t* active = lv_xml_get_subject(nullptr, "active_panel");
+    REQUIRE(active != nullptr);
+    ScopedSubjectInt restore_active(active);
+    auto& dsm = DisplaySettingsManager::instance();
+
+    lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
+    dsm.set_lcars_style(helix::lcars::LcarsStyle::Century24);
+    CHECK(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
+
+    lv_subject_set_int(active, static_cast<int>(helix::PanelId::Settings));
+    CHECK_FALSE(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
+
+    lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
+    dsm.set_lcars_style(helix::lcars::LcarsStyle::Off);
+    CHECK_FALSE(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
+}
 
 TEST_CASE_METHOD(AppShellTestFixture, "App shell: the nav bar changes edges with ui_is_portrait",
                  "[navbar][ui_integration]") {
