@@ -4,6 +4,18 @@
 
 > **Status:** early work. The LCARS Home screen is in the 24th & 25th Century styles, you can switch under **Settings → Display → LCARS System** (Off gives back stock HelixScreen). Other screens use LCARS colours for now.
 
+### Install from a Windows, Linux, or macOS computer
+
+Download [setup_q2c_lcars.py](https://raw.githubusercontent.com/wardy-uk1/Q2C-LCARS/main/setup_q2c_lcars.py). It needs Python 3.8+ and an OpenSSH client. Run it from a terminal:
+
+```powershell
+py setup_q2c_lcars.py
+```
+
+On Linux or macOS, run `python3 setup_q2c_lcars.py`. The launcher asks for the printer's hostname or IP address (the SSH username defaults to `mks`), finds the newest published Q2C-LCARS release including beta releases, and runs that release's installer over SSH. You can pin a release with `--version v0.1.0-beta.1`, or restore the stock screen with `--uninstall`.
+
+OpenSSH may ask you to verify the printer's host key or enter your SSH password. The launcher does not save your password.
+
 ### Install (on the printer, over SSH)
 
 ```sh
