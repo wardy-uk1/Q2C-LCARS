@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+
+/// Pure formatting for the LCARS Home screen: stardate, temperature callouts and
+/// the one-word printer state. No LVGL, so every rule here is testable on its own.
+
+#include "print_lifecycle_state.h"
+
+#include <string>
+
+namespace helix::lcars {
+
+/// The LCARS System setting (`/display/lcars_style`): which look Home and the
+/// colour theme take. Off is stock HelixScreen.
+enum class LcarsStyle { Century24 = 0, Century25 = 1, Off = 2 };
+
+/// The printer's state as the LCARS footer names it.
+enum class LcarsState { Ready, Heating, Printing, Paused, Error, Offline };
+
+/// Year, two-digit day, dot, two-digit month: 2 Dec 2026 is "202602.12".
+std::string format_stardate(int year, int month, int day);
+
+/// "215°" at or without a target, "180/215°" while heating towards one, "---"
+/// when the reading is unavailable. Temperatures are decidegrees Celsius.
+std::string format_temp_callout(int temp_deci, int target_deci, bool available);
+
+/// @param klippy_state a KlippyState value (klippy_state.h); SHUTDOWN and ERROR
+///        read as Error, STARTUP as Offline
+/// @param lifecycle the print lifecycle; Preparing counts as Printing
+LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
+                        bool any_heater_targeted);
+
+/// The footer word for @p s: "READY", "HEATING", ... (a translation key).
+const char* state_label(LcarsState s);
+
+} // namespace helix::lcars

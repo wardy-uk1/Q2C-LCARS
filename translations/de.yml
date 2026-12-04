@@ -98,6 +98,11 @@ translations:
   0 events queued: 0 Ereignisse in Warteschlange
   0 slots: 0 Slots
   '0.4-2mm direct drive, 4-6mm bowden': '0,4-2mm Direct Drive, 4-6mm Bowden'
+  01 STATUS: 01 STATUS
+  02 MOTION: 02 BEWEGUNG
+  03 TEMPS: 03 TEMP
+  04 FILAMENT: 04 FILAMENT
+  05 CONFIG: 05 KONFIG
   '0°': '0°'
   1 Hardware Issue: '1 Hardware-Problem'
   1 Issue Detected: '1 Problem erkannt'
@@ -140,6 +145,8 @@ translations:
   20 minutes: 20 Minuten
   24 Hour: 24 Stunden
   24-hour: 24-Stunden
+  24th Century: 24. Jahrhundert
+  25th Century: 25. Jahrhundert
   270°: 270°
   270° Clockwise: 270° im Uhrzeigersinn
   2D Heatmap: 2D-Heatmap
@@ -477,6 +484,7 @@ translations:
   Axis limits unknown: Achsgrenzen unbekannt
   BACK: HINTEN
   BEACON: BEACON
+  BED: BETT
   BETA: BETA
   'BLE connect failed: {}': 'BLE-Verbindung fehlgeschlagen: {}'
   'BLE write failed at packet {}: {}': 'BLE-Schreibvorgang bei Paket {} fehlgeschlagen: {}'
@@ -639,6 +647,7 @@ translations:
   CFS system error: CFS-Systemfehler
   CHAMBER AIR: 'KAMMERLUFT'
   CHANGED FROM LAST SESSION: SEIT LETZTER SITZUNG GEÄNDERT
+  CHM: KAM
   CLOG: VERSTOPFUNG
   COLOR SENSORS: FARBSENSOREN
   Clipboard: "Zwischenablage"
@@ -2365,6 +2374,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Klippy-Fehler
   Klippy Shutdowns: Klippy-Abschaltungen
+  LCARS System: LCARS-System
   LED Controls: 'LED-Steuerung'
   LED Effects: 'LED-Effekte'
   LED Light: 'LED-Licht'
@@ -2742,6 +2752,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "NEUER BESTWERT!\n{}\nZum erneuten Spielen tippen"
   NEWLY DISCOVERED: NEU ENTDECKT
+  NOZ: DÜSE
   Name: Name
   Name (optional): Name (optional)
   Name, image and model: Name, Bild und Modell
@@ -3103,6 +3114,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Schwarz
   POWER: STROM
+  PRINT: DRUCKEN
   PRINT OPTIONS: DRUCKOPTIONEN
   PRINTER: DRUCKER
   PRINTER FIRMWARE: 'DRUCKER-FIRMWARE'
@@ -4212,6 +4224,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Einrichten der Blockiererkennung für den Extruder fehlgeschlagen. Zum erneuten Versuch aus- und einschalten
   Standard: Standard
   Standby: Bereitschaft
+  Star Trek style for the Home screen and colors: Star-Trek-Stil für Startbildschirm und Farben
   Starfield: Starfield
   Start: Start
   Start Anyway: Trotzdem starten

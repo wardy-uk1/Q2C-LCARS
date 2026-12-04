@@ -27,6 +27,9 @@ setup() {
     source tests/shell/helpers.bash
     skip_line_tracking
     export GITHUB_REPO="prestonbrown/helixscreen"
+    # These cases exercise the CDN and plain-HTTP mirrors, which Q2C-LCARS
+    # leaves unconfigured by default, so configure them explicitly.
+    export R2_BASE_URL="https://releases.helixscreen.org" HTTP_BASE_URL="http://dl.helixscreen.org"
 
     source_installer_modules
 

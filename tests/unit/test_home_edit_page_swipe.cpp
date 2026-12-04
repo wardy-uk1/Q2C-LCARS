@@ -445,6 +445,14 @@ class ScopedCarouselSlideRecorder {
 /// through @ref indev. Teardown leaves edit mode, runs the deferred work the
 /// case left pending, releases what the build created and settles the deferred
 /// deletes before the next case.
+/// Q2C-LCARS: Home shows the LCARS screen unless LCARS System is Off, and these
+/// cases drive the stock tile grid, so they run with it Off.
+static void use_stock_home() {
+    auto& dsm = DisplaySettingsManager::instance();
+    dsm.init_subjects();
+    dsm.set_lcars_style(helix::lcars::LcarsStyle::Off);
+}
+
 class EditHomeFixture : public LVGLTestFixture {
     ScopedLockState lock_state_;
     ScopedInputSettings input_settings_; // documented default: edit mode enabled
@@ -468,6 +476,7 @@ class EditHomeFixture : public LVGLTestFixture {
         lv_obj_delete(m_test_screen);
         m_test_screen = nullptr;
         XMLTestFixture::setup_global_xml_registrations_once();
+        use_stock_home();
         create_test_screen();
         REQUIRE(lv_xml_register_component_from_file(
                     "A:ui_xml/components/home_page_container.xml") == LV_RESULT_OK);
@@ -4551,6 +4560,7 @@ TEST_CASE_METHOD(XMLTestFixture, "home_panel.xml gives carousel_host every grid 
     // As at app startup: the global subjects the XML binds, and the panel's
     // callbacks registered before its XML is created.
     app_globals_init_subjects();
+    use_stock_home();
     HomePanel& panel = get_global_home_panel();
     if (!panel.are_subjects_initialized()) {
         panel.init_subjects();

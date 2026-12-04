@@ -39,7 +39,7 @@ cp \"$body\" \"\$out\""
     [ "$status" -eq 0 ]
     [ "$output" = "installer ran with: --update --yes" ]
     run cat "$URL_LOG"
-    [ "$output" = "https://releases.helixscreen.org/install.sh" ]
+    [ "$output" = "https://github.com/wardy-uk1/Q2C-LCARS/releases/latest/download/install.sh" ]
 }
 
 @test "the downloaded installer is removed after it runs" {

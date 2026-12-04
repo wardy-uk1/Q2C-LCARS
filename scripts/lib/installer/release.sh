@@ -11,15 +11,17 @@
 [ -n "${_HELIX_RELEASE_SOURCED:-}" ] && return 0
 _HELIX_RELEASE_SOURCED=1
 
-# R2 CDN configuration (overridable via environment)
-: "${R2_BASE_URL:=https://releases.helixscreen.org}"
+# R2 CDN configuration (overridable via environment). Q2C-LCARS has no CDN:
+# upstream's CDN serves stock HelixScreen, so both mirrors default to empty and
+# every lookup and download goes to GitHub Releases for ${GITHUB_REPO}.
+: "${R2_BASE_URL=}"
 # Whether R2_CHANNEL arrived from the environment (as opposed to the default
 # below). resolve_update_channel() must not override the operator's choice.
 _R2_CHANNEL_FROM_ENV="${R2_CHANNEL:+yes}"
 : "${R2_CHANNEL:=stable}"
 
-# Plain HTTP endpoint for systems without SSL (K1, AD5M BusyBox wget)
-: "${HTTP_BASE_URL:=http://dl.helixscreen.org}"
+# Plain HTTP endpoint for systems without SSL (K1, AD5M BusyBox wget); empty = none
+: "${HTTP_BASE_URL=}"
 
 # Cached manifest from R2 (set by get_latest_version, consumed by download_release)
 _R2_MANIFEST=""
@@ -652,7 +654,7 @@ _ensure_manifest() {
 # Fetch one channel's manifest into _R2_MANIFEST / _R2_MANIFEST_TRANSPORT.
 # Args: channel
 _fetch_channel_manifest() {
-    if check_https_capability; then
+    if [ -n "$R2_BASE_URL" ] && check_https_capability; then
         _R2_MANIFEST=$(fetch_url "${R2_BASE_URL}/${1}/manifest.json") || true
         if [ -n "$_R2_MANIFEST" ]; then
             _R2_MANIFEST_TRANSPORT="https"
@@ -660,11 +662,14 @@ _fetch_channel_manifest() {
         fi
     fi
 
-    _R2_MANIFEST=$(fetch_url_http "${HTTP_BASE_URL}/${1}/manifest.json") || true
-    if [ -n "$_R2_MANIFEST" ]; then
-        _R2_MANIFEST_TRANSPORT="http"
-        return 0
+    if [ -n "$HTTP_BASE_URL" ]; then
+        _R2_MANIFEST=$(fetch_url_http "${HTTP_BASE_URL}/${1}/manifest.json") || true
+        if [ -n "$_R2_MANIFEST" ]; then
+            _R2_MANIFEST_TRANSPORT="http"
+            return 0
+        fi
     fi
+    _R2_MANIFEST=""
     _R2_MANIFEST_TRANSPORT=""
     return 1
 }
@@ -871,9 +876,11 @@ get_latest_version() {
     if check_https_capability; then
         # Try R2 manifest first (faster CDN, no API rate limits)
         local manifest_url="${R2_BASE_URL}/${R2_CHANNEL}/manifest.json"
-        log_info "Fetching latest version from CDN..."
-
-        _R2_MANIFEST=$(fetch_url "$manifest_url") || true
+        _R2_MANIFEST=""
+        if [ -n "$R2_BASE_URL" ]; then
+            log_info "Fetching latest version from CDN..."
+            _R2_MANIFEST=$(fetch_url "$manifest_url") || true
+        fi
         _R2_MANIFEST_TRANSPORT="https"
         if [ -n "$_R2_MANIFEST" ]; then
             version=$(echo "$_R2_MANIFEST" | parse_manifest_version)
@@ -887,7 +894,7 @@ get_latest_version() {
             log_warn "CDN manifest found but version could not be parsed, trying GitHub..."
             _R2_MANIFEST=""
             _R2_MANIFEST_TRANSPORT=""
-        else
+        elif [ -n "$R2_BASE_URL" ]; then
             log_warn "CDN unavailable, trying GitHub..."
         fi
 
@@ -916,9 +923,11 @@ get_latest_version() {
 
     # HTTP fallback for systems without SSL (K1, AD5M BusyBox wget)
     local http_manifest_url="${HTTP_BASE_URL}/${R2_CHANNEL}/manifest.json"
-    log_info "Fetching latest version via HTTP..."
-
-    _R2_MANIFEST=$(fetch_url_http "$http_manifest_url") || true
+    _R2_MANIFEST=""
+    if [ -n "$HTTP_BASE_URL" ]; then
+        log_info "Fetching latest version via HTTP..."
+        _R2_MANIFEST=$(fetch_url_http "$http_manifest_url") || true
+    fi
     _R2_MANIFEST_TRANSPORT="http"
     if [ -n "$_R2_MANIFEST" ]; then
         version=$(echo "$_R2_MANIFEST" | parse_manifest_version)
@@ -956,6 +965,7 @@ get_release_platform() {
 # proves the bytes arrived intact, not that they are the bytes we published.
 _try_download_candidate() {
     local url=$1 dest=$2 transport=$3 expected_sha=${4:-}
+    [ -n "$url" ] || return 1
     case "$transport" in
         https)
             download_file "$url" "$dest" 300 51200 || return 1 ;;
@@ -1040,8 +1050,15 @@ _release_candidates() {
     tar_gh="https://github.com/${GITHUB_REPO}/releases/download/${version}/${tar_filename}"
     zip_http="${HTTP_BASE_URL}/releases/${version}/${zip_filename}"
     tar_http="${HTTP_BASE_URL}/releases/${version}/${tar_filename}"
-    if [ -n "$manifest_url" ]; then
+    if [ -n "$manifest_url" ] && [ -n "$R2_BASE_URL" ]; then
         tar_http=$(echo "$manifest_url" | sed "s|${R2_BASE_URL}|${HTTP_BASE_URL}|")
+    fi
+    # A mirror that is not configured offers no candidate.
+    if [ -z "$R2_BASE_URL" ]; then
+        zip_r2="" tar_r2=""
+    fi
+    if [ -z "$HTTP_BASE_URL" ]; then
+        zip_http="" tar_http=""
     fi
 
     # All three transports serve byte-identical artifacts (one CI job uploads
@@ -1110,6 +1127,7 @@ probe_release() {
         PROBE_SIZE_TEXT="no SHA256 published"
     fi
     for url in "$zip_r2" "$tar_r2" "$zip_gh" "$tar_gh" "$zip_http" "$tar_http"; do
+        [ -n "$url" ] || continue
         answer=$(_url_probe "$url")
         [ "$answer" = found ] && return 0
         [ "$answer" = unknown ] && unknown=true
@@ -1153,10 +1171,10 @@ print_release_with_platform_hint() {
     [ "${platform:-}" = "x86-desktop" ] && flags="--desktop "
     if found=$(find_release_with_platform "$2" "$1"); then
         log_error "$found has a $2 build. Install it with --version $found:"
-        log_error "  curl -sSL https://releases.helixscreen.org/install.sh | sh -s -- ${flags}--version $found"
+        log_error "  curl -sSL ${HELIX_INSTALLER_URL} | sh -s -- ${flags}--version $found"
     else
         log_error "Pick a release that has a $2 build and pass it with --version, for example:"
-        log_error "  curl -sSL https://releases.helixscreen.org/install.sh | sh -s -- ${flags}--version vX.Y.Z"
+        log_error "  curl -sSL ${HELIX_INSTALLER_URL} | sh -s -- ${flags}--version vX.Y.Z"
         log_error "Releases: https://github.com/${GITHUB_REPO}/releases"
     fi
 }
@@ -1210,7 +1228,8 @@ download_release() {
 
     # The HTTPS candidates: R2 CDN, then GitHub Releases, zip before tar at each.
     _download_release_https() {
-        # --- Attempt 1: R2 CDN, zip preferred ---
+        # --- Attempt 1: R2 CDN, zip preferred (skipped when none is configured) ---
+        if [ -n "$zip_r2$tar_r2" ]; then
         log_info "URL: $zip_r2"
         if _try_download_candidate "$zip_r2" "$zip_dest" https "$zip_sha"; then
             _ARCHIVE_FORMAT="zip"
@@ -1228,6 +1247,7 @@ download_release() {
         fi
         rm -f "$tar_dest"
         log_warn "CDN download failed, trying GitHub..."
+        fi
 
         # --- Attempt 2: GitHub Releases ---
         log_info "URL: $zip_gh"
@@ -1250,6 +1270,7 @@ download_release() {
     }
     # The plain-HTTP mirror (server/dl-worker), zip before tar.
     _download_release_http() {
+        [ -n "$zip_http$tar_http" ] || return 1
         log_info "Trying HTTP fallback..."
         log_info "URL: $zip_http"
         if _try_download_candidate "$zip_http" "$zip_dest" http "$zip_sha"; then
@@ -2133,7 +2154,7 @@ extract_release() {
                 log_error "Cannot write to ${INSTALL_DIR} (read-only under ProtectSystem)."
                 log_error "The systemd service file needs updating to allow self-updates."
                 log_error "Fix: re-run the installer once with:"
-                log_error "  curl -fsSL https://releases.helixscreen.org/install.sh | sh -s -- --update"
+                log_error "  curl -fsSL ${HELIX_INSTALLER_URL} | sh -s -- --update"
                 rm -rf "$extract_dir"
                 exit 1
             fi
@@ -2178,7 +2199,7 @@ extract_release() {
 
                 if [ "$_inplace_failed" = true ]; then
                     log_error "In-place update failed. Install may be in a broken state."
-                    log_error "Fix: re-run the installer: curl -fsSL https://releases.helixscreen.org/install.sh | sh -s -- --update"
+                    log_error "Fix: re-run the installer: curl -fsSL ${HELIX_INSTALLER_URL} | sh -s -- --update"
                     rm -rf "$extract_dir"
                     exit 1
                 fi

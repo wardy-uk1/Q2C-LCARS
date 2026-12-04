@@ -95,7 +95,11 @@ void request_update_manager_refresh(IMoonrakerClient& client, const std::string&
  */
 class UpdateChecker {
   public:
-    static constexpr const char* kDefaultR2BaseUrl = "https://releases.helixscreen.org";
+    /// Q2C-LCARS release manifests live on this fork's GitHub Pages, never on
+    /// upstream's CDN: an update from there would replace LCARS with stock
+    /// HelixScreen. Until signed manifests are published there the in-app
+    /// check finds nothing, which leaves the installed build alone.
+    static constexpr const char* kDefaultR2BaseUrl = "https://wardy-uk1.github.io/Q2C-LCARS";
 
     /**
      * @brief Release information from GitHub

@@ -701,7 +701,7 @@ verify_binary_deps() {
                     log_error "  $line"
                 done
                 log_error "The binary may not start correctly."
-                log_error "Please report this issue at https://github.com/prestonbrown/helixscreen/issues"
+                log_error "Please report this issue at https://github.com/${GITHUB_REPO}/issues"
                 exit 1
             fi
             log_success "All shared library dependencies resolved"

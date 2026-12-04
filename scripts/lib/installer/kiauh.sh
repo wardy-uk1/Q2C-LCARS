@@ -162,7 +162,7 @@ install_kiauh_extension() {
         log_warn "    mkdir -p ~/kiauh/kiauh/extensions/helixscreen"
         log_warn "    cd ~/kiauh/kiauh/extensions/helixscreen"
         log_warn "    for f in __init__.py helixscreen_extension.py metadata.json; do"
-        log_warn "      curl -sLO https://raw.githubusercontent.com/prestonbrown/helixscreen/main/scripts/kiauh/helixscreen/\$f"
+        log_warn "      curl -sLO https://raw.githubusercontent.com/${GITHUB_REPO}/main/scripts/kiauh/helixscreen/\$f"
         log_warn "    done"
         return 0
     fi

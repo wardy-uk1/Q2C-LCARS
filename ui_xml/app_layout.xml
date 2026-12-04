@@ -25,7 +25,10 @@
     <bind_style_if_eq name="app_layout_portrait" subject="ui_is_portrait" ref_value="1"/>
     <bind_style_if_not_eq name="app_layout_landscape" subject="ui_is_portrait" ref_value="1"/>
     <!-- Navigation bar: leading edge in landscape, bottom in portrait -->
-    <navigation_bar name="navbar"/>
+    <navigation_bar name="navbar">
+      <!-- Q2C-LCARS: the elbow menu replaces the nav bar on Home -->
+      <bind_flag_if cond="active_panel eq 0 and settings_lcars_style ne 2" flag="hidden"/>
+    </navigation_bar>
     <!-- Content area. flex_grow owns the shell's main axis in either flow, so
          each 100% only ever resolves on the cross axis. -->
     <lv_obj name="content_area"

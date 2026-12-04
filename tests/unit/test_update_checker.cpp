@@ -2566,8 +2566,8 @@ TEST_CASE("repair_release_info: missing file in a deployed install is created",
     auto j = read_json(tmp + "/release_info.json");
     REQUIRE(j.is_object());
     CHECK(j["asset_name"].get<std::string>() == expected_asset_name());
-    CHECK(j["project_name"].get<std::string>() == "helixscreen");
-    CHECK(j["project_owner"].get<std::string>() == "prestonbrown");
+    CHECK(j["project_name"].get<std::string>() == "Q2C-LCARS");
+    CHECK(j["project_owner"].get<std::string>() == "wardy-uk1");
     // No prior version to preserve -- reconstructed from the running build.
     REQUIRE(j.contains("version"));
     CHECK(j["version"].get<std::string>().rfind("v", 0) == 0);
@@ -2595,8 +2595,8 @@ TEST_CASE("repair_release_info: a bad file gets this platform's asset_name",
         {"empty file", "", nlohmann::json::object()},
         // A power cut mid-write: a real half-object
         {"truncated JSON",
-         "{\"project_name\":\"helixscreen\",\"asset_na",
-         {{"project_name", "helixscreen"}}},
+         "{\"project_name\":\"Q2C-LCARS\",\"asset_na",
+         {{"project_name", "Q2C-LCARS"}}},
         // Parses, but every field lookup on it would be a type error
         {"valid JSON that is not an object", "[\"helixscreen\"]", nlohmann::json::object()},
         {"asset_name absent",

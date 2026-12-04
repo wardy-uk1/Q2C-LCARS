@@ -50,6 +50,7 @@ All developer documentation lives here. When working on features, look up the re
 | `PLUGIN_DEVELOPMENT.md` | Writing a Lua plugin: manifest, XML rules, the helix.* API, permissions, limits, debugging |
 | `PLUGIN_TUTORIAL.md` | Step-by-step build of the maintenance-meter widget plugin: annotated code, the why of each decision, the adaptive size ladder |
 | `HELIXPRINT_PLUGIN.md` | The HelixPrint Moonraker plugin and the app's feature gating; read before adding or gating a plugin feature. User guide: `../user/guide/helixprint-plugin.md` |
+| `LCARS.md` | Q2C-LCARS: the LCARS Home screen, the LCARS System setting, its themes and art |
 | `PAGE_SCROLL_BUTTONS.md` | Chevron page-scroll gutter: where it auto-attaches and why it stops at a home widget tile. On by default on ESP32 only |
 | `TRANSLATION_SYSTEM.md` | i18n: YAML strings -> code generation -> runtime lookups; temperature unit, date order, region defaults |
 | `TRANSLATION_CONTRIBUTOR_GUIDE.md` | For **translators** — how to improve existing translations or add a new language. No code needed. |

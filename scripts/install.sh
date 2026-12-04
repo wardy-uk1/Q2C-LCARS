@@ -3,17 +3,17 @@
 #
 # One-line install entry point:
 #
-#   curl -sSL https://raw.githubusercontent.com/prestonbrown/helixscreen/main/scripts/install.sh | sh
+#   curl -sSL https://raw.githubusercontent.com/wardy-uk1/Q2C-LCARS/main/scripts/install.sh | sh
 #
 # Install guides, forum posts and older docs link to this path, so it has to
 # keep answering. The real installer is bundled per release by `make
-# installer` and published at https://releases.helixscreen.org/install.sh,
+# installer` and attached to each Q2C-LCARS GitHub release as install.sh,
 # which is the URL docs should give. This fetches that bundle and runs it with
 # the same arguments.
 
 set -e
 
-url="${HELIX_INSTALLER_URL:-https://releases.helixscreen.org/install.sh}"
+url="${HELIX_INSTALLER_URL:-https://github.com/wardy-uk1/Q2C-LCARS/releases/latest/download/install.sh}"
 tmp="${TMPDIR:-/tmp}/helixscreen-install.$$.sh"
 trap 'rm -f "$tmp"' EXIT
 trap 'rm -f "$tmp"; exit 130' INT TERM

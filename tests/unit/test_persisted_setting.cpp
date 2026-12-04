@@ -225,6 +225,10 @@ const std::vector<Row>& rows() {
          "date_format", false,
          [](int v) { dm().set_date_format(static_cast<helix::DateFormat>(v)); },
          GET(dm().get_date_format), SUBJ(dm().subject_date_format)},
+        {"settings_lcars_style", Mgr::Display, false, "/display/lcars_style", false, 0, 0, 2,
+         "lcars_style", false,
+         [](int v) { dm().set_lcars_style(static_cast<helix::lcars::LcarsStyle>(v)); },
+         [] { return static_cast<int>(dm().get_lcars_style()); }, SUBJ(dm().subject_lcars_style)},
 
         // SystemSettingsManager
         {"update_channel", Mgr::System, false, "/update/channel", false, 0, 0, 2, "update_channel",

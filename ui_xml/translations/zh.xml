@@ -87,6 +87,11 @@
   <translation tag="0 events queued" zh="0 个事件已排队"/>
   <translation tag="0 slots" zh="{0} 个槽位"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" zh="直驱 0.4-2mm，远程挤出 4-6mm"/>
+  <translation tag="01 STATUS" zh="01 状态"/>
+  <translation tag="02 MOTION" zh="02 运动"/>
+  <translation tag="03 TEMPS" zh="03 温度"/>
+  <translation tag="04 FILAMENT" zh="04 耗材"/>
+  <translation tag="05 CONFIG" zh="05 设置"/>
   <translation tag="0°" zh="0°"/>
   <translation tag="1 Hardware Issue" zh="1 个硬件问题"/>
   <translation tag="1 Issue Detected" zh="检测到 1 个问题"/>
@@ -128,6 +133,8 @@
   <translation tag="20 minutes" zh="20分钟"/>
   <translation tag="24 Hour" zh="24 小时"/>
   <translation tag="24-hour" zh="24小时制"/>
+  <translation tag="24th Century" zh="24th Century"/>
+  <translation tag="25th Century" zh="25th Century"/>
   <translation tag="270°" zh="270°"/>
   <translation tag="270° Clockwise" zh="顺时针 270°"/>
   <translation tag="2D Heatmap" zh="2D 热图"/>
@@ -461,6 +468,7 @@
   <translation tag="Axis limits unknown" zh="轴限位未知"/>
   <translation tag="BACK" zh="后侧"/>
   <translation tag="BEACON" zh="BEACON"/>
+  <translation tag="BED" zh="热床"/>
   <translation tag="BETA" zh="测试版"/>
   <translation tag="BLE connect failed: {}" zh="BLE 连接失败: {}"/>
   <translation tag="BLE write failed at packet {}: {}" zh="BLE 在数据包 {} 处写入失败: {}"/>
@@ -624,6 +632,7 @@
   <translation tag="CFS system error" zh="CFS 系统错误"/>
   <translation tag="CHAMBER AIR" zh="腔体空气"/>
   <translation tag="CHANGED FROM LAST SESSION" zh="与上次会话相比有更改"/>
+  <translation tag="CHM" zh="腔体"/>
   <translation tag="CLOG" zh="堵料"/>
   <translation tag="COLOR SENSORS" zh="颜色传感器"/>
   <translation tag="CONFIGURATION" zh="配置"/>
@@ -2282,6 +2291,7 @@
   <translation tag="Klipper: {}" zh="Klipper: {}"/>
   <translation tag="Klippy Errors" zh="Klippy 错误"/>
   <translation tag="Klippy Shutdowns" zh="Klippy 关闭次数"/>
+  <translation tag="LCARS System" zh="LCARS 系统"/>
   <translation tag="LED Controls" zh="LED 控制"/>
   <translation tag="LED Effects" zh="LED 灯效"/>
   <translation tag="LED Light" zh="LED 灯"/>
@@ -2662,6 +2672,7 @@
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" zh="新纪录！&#10;{}&#10;点按再玩一次"/>
   <translation tag="NEWLY DISCOVERED" zh="新发现"/>
   <translation tag="NOT AVAILABLE HERE" zh="此处不可用"/>
+  <translation tag="NOZ" zh="喷嘴"/>
   <translation tag="Name" zh="名称"/>
   <translation tag="Name (optional)" zh="名称（可选）"/>
   <translation tag="Name, image and model" zh="名称、图片和型号"/>
@@ -3014,6 +3025,7 @@
   <translation tag="PLA" zh="PLA"/>
   <translation tag="PLA - Black" zh="PLA - 黑色"/>
   <translation tag="POWER" zh="电源"/>
+  <translation tag="PRINT" zh="打印"/>
   <translation tag="PRINT OPTIONS" zh="打印选项"/>
   <translation tag="PRINTER" zh="打印机"/>
   <translation tag="PRINTER FIRMWARE" zh="打印机固件"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Stall detection setup failed for the extruder — power-cycle to retry" zh="挤出机堵转检测设置失败。请重新上电后重试"/>
   <translation tag="Standard" zh="标准"/>
   <translation tag="Standby" zh="待机"/>
+  <translation tag="Star Trek style for the Home screen and colors" zh="主屏幕和配色采用星际迷航风格"/>
   <translation tag="Starfield" zh="星空"/>
   <translation tag="Start" zh="开始"/>
   <translation tag="Start Anyway" zh="仍然开始"/>

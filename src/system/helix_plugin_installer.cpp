@@ -772,8 +772,11 @@ std::string plugin_remote_install_command(std::string_view ref) {
         return "curl -fsSL https://raw.githubusercontent.com/prestonbrown/helixscreen/main/"
                "moonraker-plugin/remote-install.sh | sh -s -- main";
     }
-    return std::string("curl -fsSL ") + UpdateChecker::kDefaultR2BaseUrl +
-           "/plugin/remote-install.sh | sh -s -- " + r;
+    // The HelixPrint Moonraker plugin is unchanged upstream's, so it still
+    // installs from upstream's CDN.
+    return std::string("curl -fsSL https://releases.helixscreen.org/plugin/remote-install.sh"
+                       " | sh -s -- ") +
+           r;
 }
 
 std::string HelixPluginInstaller::get_remote_install_command() const {

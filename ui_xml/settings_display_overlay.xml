@@ -28,6 +28,13 @@
                               callback="on_display_rotation_changed">
           <bind_flag_if_eq subject="settings_rotation_available" flag="hidden" ref_value="0"/>
         </setting_dropdown_row>
+        <!-- Q2C-LCARS: the LCARS look for Home and the colour theme; Off is stock -->
+        <setting_dropdown_row name="row_lcars_style"
+                              label="LCARS System" icon="view_dashboard"
+                              description="Star Trek style for the Home screen and colors"
+                              options="24th Century&#10;25th Century&#10;Off"
+                              options_tag="24th Century&#10;25th Century&#10;Off" bind_selected="settings_lcars_style"
+                              callback="on_lcars_style_changed"/>
         <!-- UI Scale (options populated dynamically in C++ — the Automatic row
              carries the DPI-resolved percentage) -->
         <setting_dropdown_row name="row_ui_scale"

@@ -110,6 +110,11 @@ translations:
   0 events queued: 0 événement en file
   0 slots: 0 emplacements
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm entraînement direct, 4-6mm bowden'
+  01 STATUS: 01 ÉTAT
+  02 MOTION: 02 MOUVEMENT
+  03 TEMPS: 03 TEMP
+  04 FILAMENT: 04 FILAMENT
+  05 CONFIG: 05 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problème matériel'
   1 Issue Detected: '1 problème détecté'
@@ -152,6 +157,8 @@ translations:
   20 minutes: 20 minutes
   24 Hour: 24 heures
   24-hour: 24 heures
+  24th Century: 24e siècle
+  25th Century: 25e siècle
   270°: 270°
   270° Clockwise: 270° dans le sens horaire
   2D Heatmap: Carte thermique 2D
@@ -489,6 +496,7 @@ translations:
   Axis limits unknown: Limites de l'axe inconnues
   BACK: ARRIÈRE
   BEACON: BEACON
+  BED: PLATEAU
   BETA: BETA
   'BLE connect failed: {}': 'Échec de la connexion BLE : {}'
   'BLE write failed at packet {}: {}': 'Échec de l''écriture BLE au paquet {} : {}'
@@ -651,6 +659,7 @@ translations:
   CFS system error: Erreur système du CFS
   CHAMBER AIR: 'AIR DE LA CHAMBRE'
   CHANGED FROM LAST SESSION: MODIFIÉ DEPUIS LA DERNIÈRE SESSION
+  CHM: CAIS
   CLOG: BOUCHON
   COLOR SENSORS: CAPTEURS DE COULEUR
   Clipboard: "Presse-papiers"
@@ -2377,6 +2386,7 @@ translations:
   'Klipper: ': 'Klipper : '
   Klippy Errors: Erreurs Klippy
   Klippy Shutdowns: Arrêts Klippy
+  LCARS System: Système LCARS
   LED Controls: 'Commandes LED'
   LED Effects: 'Effets LED'
   LED Light: 'Éclairage LED'
@@ -2754,6 +2764,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "NOUVEAU RECORD !\n{}\nTouchez pour rejouer"
   NEWLY DISCOVERED: NOUVELLEMENT DÉCOUVERT
+  NOZ: BUSE
   Name: Nom
   Name (optional): Nom (facultatif)
   Name, image and model: Nom, image et modèle
@@ -3115,6 +3126,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Noir
   POWER: ALIMENTATION
+  PRINT: IMPRIMER
   PRINT OPTIONS: OPTIONS D'IMPRESSION
   PRINTER: IMPRIMANTE
   PRINTER FIRMWARE: 'FIRMWARE DE L''IMPRIMANTE'
@@ -4224,6 +4236,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Échec de la configuration de la détection de blocage de l'extrudeur. Éteignez et rallumez pour réessayer
   Standard: Standard
   Standby: Veille
+  Star Trek style for the Home screen and colors: "Style Star Trek pour l'écran d'accueil et les couleurs"
   Starfield: Starfield
   Start: Démarrer
   Start Anyway: Démarrer quand même

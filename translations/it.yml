@@ -98,6 +98,11 @@ translations:
   0 events queued: 0 eventi in coda
   0 slots: '{0} Slot'
   '0.4-2mm direct drive, 4-6mm bowden': '0,4-2mm direct drive, 4-6mm bowden'
+  01 STATUS: 01 STATO
+  02 MOTION: 02 MOVIMENTO
+  03 TEMPS: 03 TEMP
+  04 FILAMENT: 04 FILAMENTO
+  05 CONFIG: 05 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problema hardware'
   1 Issue Detected: '1 problema rilevato'
@@ -140,6 +145,8 @@ translations:
   20 minutes: 20 minuti
   24 Hour: 24 ore
   24-hour: 24 ore
+  24th Century: XXIV secolo
+  25th Century: XXV secolo
   270°: 270°
   270° Clockwise: 270° in senso orario
   2D Heatmap: Mappa termica 2D
@@ -477,6 +484,7 @@ translations:
   Axis limits unknown: Limiti dell'asse sconosciuti
   BACK: RETRO
   BEACON: BEACON
+  BED: PIATTO
   BETA: BETA
   'BLE connect failed: {}': 'Connessione BLE fallita: {}'
   'BLE write failed at packet {}: {}': 'Scrittura BLE fallita al pacchetto {}: {}'
@@ -639,6 +647,7 @@ translations:
   CFS system error: Errore di sistema CFS
   CHAMBER AIR: 'ARIA CAMERA'
   CHANGED FROM LAST SESSION: MODIFICATO DALLA SESSIONE PRECEDENTE
+  CHM: CAM
   CLOG: INTASAMENTO
   COLOR SENSORS: SENSORI DI COLORE
   Clipboard: "Appunti"
@@ -2365,6 +2374,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Errori Klippy
   Klippy Shutdowns: Arresti Klippy
+  LCARS System: Sistema LCARS
   LED Controls: 'Controlli LED'
   LED Effects: 'Effetti LED'
   LED Light: 'Luce LED'
@@ -2742,6 +2752,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "NUOVO RECORD!\n{}\nTocca per rigiocare"
   NEWLY DISCOVERED: APPENA RILEVATO
+  NOZ: UGELLO
   Name: Nome
   Name (optional): Nome (facoltativo)
   Name, image and model: Nome, immagine e modello
@@ -3103,6 +3114,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Nero
   POWER: ALIMENTAZIONE
+  PRINT: STAMPA
   PRINT OPTIONS: OPZIONI STAMPA
   PRINTER: STAMPANTE
   PRINTER FIRMWARE: 'FIRMWARE DELLA STAMPANTE'
@@ -4212,6 +4224,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Impostazione del rilevamento di stallo per l'estrusore non riuscita. Spegnere e riaccendere per riprovare
   Standard: Standard
   Standby: Standby
+  Star Trek style for the Home screen and colors: Stile Star Trek per la schermata Home e i colori
   Starfield: Campo stellare
   Start: Avvia
   Start Anyway: Avvia comunque

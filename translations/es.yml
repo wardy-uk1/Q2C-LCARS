@@ -98,6 +98,11 @@ translations:
   0 events queued: 0 eventos en cola
   0 slots: 0 ranuras
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm extrusión directa, 4-6mm bowden'
+  01 STATUS: 01 ESTADO
+  02 MOTION: 02 MOVIMIENTO
+  03 TEMPS: 03 TEMP
+  04 FILAMENT: 04 FILAMENTO
+  05 CONFIG: 05 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problema de hardware'
   1 Issue Detected: '1 problema detectado'
@@ -140,6 +145,8 @@ translations:
   20 minutes: 20 minutos
   24 Hour: 24 horas
   24-hour: 24 horas
+  24th Century: Siglo XXIV
+  25th Century: Siglo XXV
   270°: 270°
   270° Clockwise: 270° en sentido horario
   2D Heatmap: Mapa de calor 2D
@@ -477,6 +484,7 @@ translations:
   Axis limits unknown: Límites del eje desconocidos
   BACK: ATRÁS
   BEACON: BEACON
+  BED: CAMA
   BETA: BETA
   'BLE connect failed: {}': 'Error al conectar BLE: {}'
   'BLE write failed at packet {}: {}': 'Error de escritura BLE en el paquete {}: {}'
@@ -639,6 +647,7 @@ translations:
   CFS system error: Error del sistema CFS
   CHAMBER AIR: 'AIRE DE LA CÁMARA'
   CHANGED FROM LAST SESSION: CAMBIADO DESDE LA ÚLTIMA SESIÓN
+  CHM: CÁM
   CLOG: OBSTRUCCIÓN
   COLOR SENSORS: SENSORES DE COLOR
   Clipboard: "Portapapeles"
@@ -2365,6 +2374,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Errores de Klippy
   Klippy Shutdowns: Apagados de Klippy
+  LCARS System: Sistema LCARS
   LED Controls: 'Controles LED'
   LED Effects: 'Efectos LED'
   LED Light: 'Luz LED'
@@ -2742,6 +2752,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "¡NUEVO RÉCORD!\n{}\nToca para jugar de nuevo"
   NEWLY DISCOVERED: RECIÉN DESCUBIERTO
+  NOZ: BOQ
   Name: Nombre
   Name (optional): Nombre (opcional)
   Name, image and model: Nombre, imagen y modelo
@@ -3103,6 +3114,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Negro
   POWER: ENERGÍA
+  PRINT: IMPRIMIR
   PRINT OPTIONS: OPCIONES DE IMPRESIÓN
   PRINTER: IMPRESORA
   PRINTER FIRMWARE: 'FIRMWARE DE LA IMPRESORA'
@@ -4212,6 +4224,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Falló la configuración de la detección de bloqueo del extrusor. Apague y encienda para reintentar
   Standard: Estándar
   Standby: En espera
+  Star Trek style for the Home screen and colors: Estilo Star Trek para la pantalla de inicio y los colores
   Starfield: Starfield
   Start: Iniciar
   Start Anyway: Iniciar de Todos Modos

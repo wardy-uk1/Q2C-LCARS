@@ -1,0 +1,27 @@
+{
+  "name": "LCARS 24th Century",
+  "dark": {
+    "screen_bg": "#000000",
+    "overlay_bg": "#0A0806",
+    "card_bg": "#000000",
+    "elevated_bg": "#1A120C",
+    "border": "#FF9966",
+    "text": "#FF9966",
+    "text_muted": "#CC99CC",
+    "text_subtle": "#9999CC",
+    "primary": "#FF9966",
+    "secondary": "#CC99CC",
+    "tertiary": "#9999FF",
+    "info": "#99CCFF",
+    "success": "#99CC99",
+    "warning": "#FFCC66",
+    "danger": "#CC6666",
+    "focus": "#FFCC66"
+  },
+  "border_radius_size": 18,
+  "border_width": 2,
+  "border_opacity": 255,
+  "shadow_intensity": 0,
+  "shadow_opa": 0,
+  "shadow_offset_y": 0
+}

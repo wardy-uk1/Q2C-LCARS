@@ -146,6 +146,11 @@ translations:
   0 events queued: 0 событий в очереди
   0 slots: '{0} Слотов'
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2мм для директа, 4-6мм для боудена'
+  01 STATUS: 01 СТАТУС
+  02 MOTION: 02 ДВИЖЕНИЕ
+  03 TEMPS: 03 ТЕМП
+  04 FILAMENT: 04 ФИЛАМЕНТ
+  05 CONFIG: 05 НАСТР
   '0°': '0°'
   1 Hardware Issue: '1 проблема с оборудованием'
   1 Issue Detected: 'Обнаружена 1 проблема'
@@ -188,6 +193,8 @@ translations:
   20 minutes: 20 минут
   24 Hour: 24 часа
   24-hour: 24-часовой
+  24th Century: XXIV век
+  25th Century: XXV век
   270°: 270°
   270° Clockwise: 270° по часовой стрелке
   2D Heatmap: 2D тепловая карта
@@ -529,6 +536,7 @@ translations:
   Axis limits unknown: Границы оси неизвестны
   BACK: ЗАД
   BEACON: BEACON
+  BED: СТОЛ
   BETA: БЕТА
   'BLE connect failed: {}': 'Не удалось подключиться по BLE: {}'
   'BLE write failed at packet {}: {}': 'Не удалось записать по BLE в пакете {}: {}'
@@ -695,6 +703,7 @@ translations:
   CFS system error: Системная ошибка CFS
   CHAMBER AIR: 'ВОЗДУХ КАМЕРЫ'
   CHANGED FROM LAST SESSION: ИЗМЕНЕНО С ПРОШЛОЙ СЕССИИ
+  CHM: КАМ
   CLOG: ЗАСОР
   COLOR SENSORS: ДАТЧИКИ ЦВЕТА
   Clipboard: "Буфер обмена"
@@ -2429,6 +2438,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Ошибки Klippy
   Klippy Shutdowns: Отключения Klippy
+  LCARS System: Система LCARS
   LED Controls: 'Управление LED'
   LED Effects: 'Эффекты LED'
   LED Light: 'LED-подсветка'
@@ -2806,6 +2816,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "НОВЫЙ РЕКОРД!\n{}\nНажмите, чтобы сыграть снова"
   NEWLY DISCOVERED: НЕДАВНО ОБНАРУЖЕНО
+  NOZ: СОПЛО
   Name: Название
   Name (optional): Название (необязательно)
   Name, image and model: Имя, изображение и модель
@@ -3167,6 +3178,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - Чёрный
   POWER: ПИТАНИЕ
+  PRINT: ПЕЧАТЬ
   PRINT OPTIONS: ПАРАМЕТРЫ ПЕЧАТИ
   PRINTER: ПРИНТЕР
   PRINTER FIRMWARE: 'ПРОШИВКА ПРИНТЕРА'
@@ -4300,6 +4312,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: Не удалась настройка детектирования заклинивания экструдера. Выключите и включите питание
   Standard: Стандартный
   Standby: Режим ожидания
+  Star Trek style for the Home screen and colors: Стиль «Звёздного пути» для главного экрана и цветов
   Starfield: Звёздное небо
   Start: Старт
   Start Anyway: Начать всё равно

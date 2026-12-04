@@ -5,6 +5,7 @@
 
 #include "core/observer_guard.h" // SubjectLifetime
 #include "core/subject.h"
+#include "lcars/lcars_format.h"
 #include "lvgl/lvgl.h"
 #include "persisted_setting.h"
 #include "region_defaults.h"
@@ -311,6 +312,17 @@ class DisplaySettingsManager {
     void set_gcode_render_mode(int mode);
 
     /// The clock format: the saved choice, or the active language's while none is saved.
+    /** @brief The LCARS System look (24th Century, 25th Century or Off) */
+    lcars::LcarsStyle get_lcars_style() const {
+        return static_cast<lcars::LcarsStyle>(std::clamp(settings_.get(Key::LcarsStyle), 0, 2));
+    }
+    void set_lcars_style(lcars::LcarsStyle style) {
+        settings_.set(Key::LcarsStyle, static_cast<int>(style));
+    }
+    lv_subject_t* subject_lcars_style() {
+        return settings_.subject(Key::LcarsStyle);
+    }
+
     TimeFormat get_time_format() const {
         return static_cast<TimeFormat>(std::clamp(settings_.get(Key::TimeFormat), 0, 1));
     }
@@ -708,6 +720,7 @@ class DisplaySettingsManager {
         ScreensaverPrintProgress,
         TempUnit,
         DateFormat,
+        LcarsStyle,
         COUNT
     };
     settings::PersistedSettings<Key, static_cast<size_t>(Key::COUNT)> settings_;

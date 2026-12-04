@@ -15,6 +15,9 @@ setup() {
 
     # Provide required globals that release.sh expects
     export GITHUB_REPO="prestonbrown/helixscreen"
+    # These cases exercise the CDN and plain-HTTP mirrors, which Q2C-LCARS
+    # leaves unconfigured by default, so configure them explicitly.
+    export R2_BASE_URL="https://releases.helixscreen.org" HTTP_BASE_URL="http://dl.helixscreen.org"
 
     # Source the module under test
     source "$RELEASE_SH"
@@ -22,11 +25,22 @@ setup() {
 
 # --- Config defaults ---
 
-@test "R2_BASE_URL defaults to releases.helixscreen.org" {
-    unset R2_BASE_URL
+@test "R2_BASE_URL and HTTP_BASE_URL default to empty (GitHub Releases only)" {
+    unset R2_BASE_URL HTTP_BASE_URL
     unset _HELIX_RELEASE_SOURCED
     source "$RELEASE_SH"
-    [ "$R2_BASE_URL" = "https://releases.helixscreen.org" ]
+    [ -z "$R2_BASE_URL" ]
+    [ -z "$HTTP_BASE_URL" ]
+}
+
+@test "no mirror configured: release candidates are GitHub only" {
+    unset R2_BASE_URL HTTP_BASE_URL
+    unset _HELIX_RELEASE_SOURCED
+    source "$RELEASE_SH"
+    _R2_MANIFEST=""
+    _release_candidates v1.2.3 pi
+    [ -z "$zip_r2$tar_r2$zip_http$tar_http" ]
+    [ "$zip_gh" = "https://github.com/${GITHUB_REPO}/releases/download/v1.2.3/helixscreen-pi.zip" ]
 }
 
 @test "R2_BASE_URL can be overridden via environment" {

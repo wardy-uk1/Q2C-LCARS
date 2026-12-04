@@ -14,8 +14,8 @@ using helix::android::version_from_version_code;
 
 namespace {
 constexpr const char* kPlay = "com.android.vending";
-constexpr const char* kTagBase = "https://github.com/prestonbrown/helixscreen/releases/tag/";
-constexpr const char* kLatest = "https://github.com/prestonbrown/helixscreen/releases/latest";
+constexpr const char* kTagBase = "https://github.com/wardy-uk1/Q2C-LCARS/releases/tag/";
+constexpr const char* kLatest = "https://github.com/wardy-uk1/Q2C-LCARS/releases/latest";
 
 OfferedRelease version_only(const std::string& version) {
     return {"", version, true};

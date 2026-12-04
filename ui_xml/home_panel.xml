@@ -6,15 +6,25 @@
         width="100%" height="100%" style_pad_all="0" style_pad_gap="0" style_border_width="0"
         style_bg_color="#screen_bg" scrollable="false">
     <!-- Carousel host: contains carousel pages + arrow overlays, created in C++ -->
-    <lv_obj name="carousel_host" width="100%" height="100%" style_bg_opa="0" style_border_width="0" style_pad_all="0">
-      <event_cb trigger="pressed" callback="on_home_grid_pressed"/>
-      <event_cb trigger="long_pressed" callback="on_home_grid_long_press"/>
-      <event_cb trigger="clicked" callback="on_home_grid_clicked"/>
-      <event_cb trigger="pressing" callback="on_home_grid_pressing"/>
-      <event_cb trigger="released" callback="on_home_grid_released"/>
-      <event_cb trigger="press_lost" callback="on_home_grid_press_cancelled"/>
-      <event_cb trigger="indev_reset" callback="on_home_grid_press_cancelled"/>
+    <!-- Q2C-LCARS: the tile grid shows only with LCARS System set to Off (2). The
+         binding sits on a wrapper so carousel_host keeps exactly its grid handlers. -->
+    <lv_obj name="home_grid_wrap"
+            width="100%" height="100%" style_bg_opa="0" style_border_width="0" style_pad_all="0" scrollable="false">
+      <bind_flag_if_not_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
+      <lv_obj name="carousel_host" width="100%" height="100%" style_bg_opa="0" style_border_width="0" style_pad_all="0">
+        <event_cb trigger="pressed" callback="on_home_grid_pressed"/>
+        <event_cb trigger="long_pressed" callback="on_home_grid_long_press"/>
+        <event_cb trigger="clicked" callback="on_home_grid_clicked"/>
+        <event_cb trigger="pressing" callback="on_home_grid_pressing"/>
+        <event_cb trigger="released" callback="on_home_grid_released"/>
+        <event_cb trigger="press_lost" callback="on_home_grid_press_cancelled"/>
+        <event_cb trigger="indev_reset" callback="on_home_grid_press_cancelled"/>
+      </lv_obj>
     </lv_obj>
+    <!-- Q2C-LCARS Home, in place of the grid for the 24th/25th Century styles -->
+    <lcars_home name="lcars_home">
+      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
+    </lcars_home>
     <!-- Ghost page counter: edit mode only, more than one populated page -->
     <text_small name="page_badge"
                 bind_text="home_page_badge" text="" floating="true" align="top_mid" style_translate_y="#space_xs"

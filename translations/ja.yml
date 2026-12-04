@@ -98,6 +98,11 @@ translations:
   0 events queued: 待機中のイベントなし
   0 slots: '{0} スロット'
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm ダイレクトドライブ、4-6mm ボーデン'
+  01 STATUS: 01 ステータス
+  02 MOTION: 02 移動
+  03 TEMPS: 03 温度
+  04 FILAMENT: 04 フィラメント
+  05 CONFIG: 05 設定
   '0°': '0°'
   1 Hardware Issue: 'ハードウェアの問題 1 件'
   1 Issue Detected: '問題を 1 件検出'
@@ -140,6 +145,8 @@ translations:
   20 minutes: 20分
   24 Hour: 24時間
   24-hour: 24時間制
+  24th Century: 24th Century
+  25th Century: 25th Century
   270°: 270°
   270° Clockwise: 270° 時計回り
   2D Heatmap: 2Dヒートマップ
@@ -477,6 +484,7 @@ translations:
   Axis limits unknown: 軸の限界は不明です
   BACK: 背面
   BEACON: BEACON
+  BED: ベッド
   BETA: BETA
   'BLE connect failed: {}': 'BLE 接続に失敗しました: {}'
   'BLE write failed at packet {}: {}': 'パケット {} で BLE 書き込みに失敗しました: {}'
@@ -639,6 +647,7 @@ translations:
   CFS system error: CFS システムエラー
   CHAMBER AIR: 'チャンバー空気'
   CHANGED FROM LAST SESSION: 前回のセッションから変更
+  CHM: チャンバー
   CLOG: 詰まり
   COLOR SENSORS: カラーセンサー
   Clipboard: "クリップボード"
@@ -2365,6 +2374,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Klippy エラー
   Klippy Shutdowns: Klippy シャットダウン
+  LCARS System: LCARSシステム
   LED Controls: 'LEDコントロール'
   LED Effects: 'LEDエフェクト'
   LED Light: 'LEDライト'
@@ -2742,6 +2752,7 @@ translations:
   ? "NEW HIGH SCORE!\n{}\nTap to play again"
   : "ハイスコア更新！\n{}\nタップでもう一度"
   NEWLY DISCOVERED: 新規検出
+  NOZ: ノズル
   Name: 名前
   Name (optional): 名前（オプション）
   Name, image and model: 名前、画像、モデル
@@ -3103,6 +3114,7 @@ translations:
   PLA: PLA
   PLA - Black: PLA - ブラック
   POWER: 電源
+  PRINT: 印刷
   PRINT OPTIONS: 印刷オプション
   PRINTER: プリンター
   PRINTER FIRMWARE: 'プリンターのファームウェア'
@@ -4212,6 +4224,7 @@ translations:
   Stall detection setup failed for the extruder — power-cycle to retry: エクストルーダーのストール検出の設定に失敗しました。電源を入れ直して再試行してください
   Standard: スタンダード
   Standby: スタンバイ
+  Star Trek style for the Home screen and colors: ホーム画面と配色をスタートレックのデザインに
   Starfield: 星空
   Start: 開始
   Start Anyway: このまま開始
