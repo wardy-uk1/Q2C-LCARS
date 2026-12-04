@@ -2,7 +2,7 @@
 
 **An LCARS (Star Trek) touchscreen for the QIDI Q2 and Q2C**, built on [HelixScreen](https://github.com/prestonbrown/helixscreen). LCARS chirps are coming soon.
 
-> **Status:** early work. The LCARS Home screen is in, in 24th Century and 25th Century styles, switched under **Settings → Display → LCARS System** (Off gives back stock HelixScreen). Other screens use LCARS colours for now.
+> **Status:** early work. The LCARS Home screen is in the 24th & 25th Century styles, you can switch under **Settings → Display → LCARS System** (Off gives back stock HelixScreen). Other screens use LCARS colours for now.
 
 ### Install (on the printer, over SSH)
 
