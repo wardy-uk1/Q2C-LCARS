@@ -98,6 +98,7 @@ jobs:
       run: |
         make release-pi
         make installer
+        cp setup_q2c_lcars.py build/installer/
         ls -lh releases/helixscreen-pi.zip build/installer/
 
     - name: Keep the build as an artifact
@@ -108,6 +109,7 @@ jobs:
           releases/helixscreen-pi.zip
           build/installer/install.sh
           build/installer/uninstall.sh
+          build/installer/setup_q2c_lcars.py
         retention-days: 14
 
     - name: Publish GitHub release
@@ -125,4 +127,5 @@ jobs:
           --notes "$notes" \
           releases/helixscreen-pi.zip \
           build/installer/install.sh \
-          build/installer/uninstall.sh
+          build/installer/uninstall.sh \
+          build/installer/setup_q2c_lcars.py
