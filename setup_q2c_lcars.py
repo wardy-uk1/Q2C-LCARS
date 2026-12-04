@@ -50,12 +50,6 @@ def prompt_host():
         print("Enter the printer's hostname or IP address, for example 192.168.1.42.")
 
 
-def prompt_user(default_user):
-    user = input(f"SSH username [{default_user}]: ").strip() or default_user
-    if not USERNAME_RE.fullmatch(user):
-        raise SetupError("The SSH username contains unsupported characters.")
-    return user
-
 
 def latest_installable_release():
     request = urllib.request.Request(
