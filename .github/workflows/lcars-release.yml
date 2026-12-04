@@ -108,8 +108,7 @@ jobs:
         path: |
           releases/helixscreen-pi.zip
           build/installer/install.sh
-          build/installer/uninstall.sh \
-          build/installer/setup_q2c_lcars.py
+          build/installer/uninstall.sh
           build/installer/setup_q2c_lcars.py
         retention-days: 14
 
@@ -128,4 +127,5 @@ jobs:
           --notes "$notes" \
           releases/helixscreen-pi.zip \
           build/installer/install.sh \
-          build/installer/uninstall.sh
+          build/installer/uninstall.sh \
+          build/installer/setup_q2c_lcars.py
