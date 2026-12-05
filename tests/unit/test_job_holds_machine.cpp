@@ -487,6 +487,7 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/components/icon_picker_cell.xml",
     "ui_xml/components/ipp_print_modal.xml",
     "ui_xml/components/job_queue_row.xml",
+    "ui_xml/components/lcars_print_status.xml",
     "ui_xml/components/lock_screen.xml",
     "ui_xml/components/material_temps_row.xml",
     "ui_xml/components/motion_jog_arrows.xml",

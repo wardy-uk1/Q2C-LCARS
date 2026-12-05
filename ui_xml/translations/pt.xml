@@ -87,10 +87,13 @@
   <translation tag="0 events queued" pt="0 eventos na fila"/>
   <translation tag="0 slots" pt="{0} Slots"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" pt="0.4-2mm direct drive, 4-6mm bowden"/>
+  <translation tag="01 PRINT" pt="01 IMPRESSÃO"/>
   <translation tag="01 STATUS" pt="01 ESTADO"/>
+  <translation tag="02 HOME" pt="02 INÍCIO"/>
   <translation tag="02 MOTION" pt="02 MOVIMENTO"/>
   <translation tag="03 TEMPS" pt="03 TEMP"/>
   <translation tag="04 FILAMENT" pt="04 FILAMENTO"/>
+  <translation tag="04 TUNE" pt="04 AJUSTAR"/>
   <translation tag="05 CONFIG" pt="05 CONFIG"/>
   <translation tag="0°" pt="0°"/>
   <translation tag="1 Hardware Issue" pt="1 problema de hardware"/>
@@ -1347,6 +1350,7 @@
   <translation tag="E-Stop Confirmation" pt="Confirmação de Parada de Emergência"/>
   <translation tag="EDDY CURRENT" pt="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" pt="Erro de EEPROM na unidade CFS"/>
+  <translation tag="ELAPSED" pt="DECORRIDO"/>
   <translation tag="ELECTRICITY" pt="ELETRICIDADE"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" pt="ELETRÔNICA E ACESSÓRIOS"/>
   <translation tag="EMERGENCY STOP" pt="PARADA DE EMERGÊNCIA"/>
@@ -2291,6 +2295,7 @@
   <translation tag="Klipper: {}" pt="Klipper: {}"/>
   <translation tag="Klippy Errors" pt="Erros do Klippy"/>
   <translation tag="Klippy Shutdowns" pt="Desligamentos do Klippy"/>
+  <translation tag="LAYER" pt="CAMADA"/>
   <translation tag="LCARS System" pt="Sistema LCARS"/>
   <translation tag="LED Controls" pt="Controles LED"/>
   <translation tag="LED Effects" pt="Efeitos de LED"/>
@@ -3431,6 +3436,7 @@
   <translation tag="Quick actions, calibration, speed" pt="Ações rápidas, calibração, velocidade"/>
   <translation tag="Quiet" pt="Silencioso"/>
   <translation tag="RAM" pt="RAM"/>
+  <translation tag="REMAINING" pt="RESTANTE"/>
   <translation tag="RFCOMM connect failed" pt="Falha ao conectar RFCOMM"/>
   <translation tag="RFCOMM connect failed: " pt="Falha ao conectar RFCOMM: "/>
   <translation tag="RFID reader malfunction (left)" pt="Falha do leitor RFID (esquerdo)"/>
@@ -3741,6 +3747,7 @@
   <translation tag="SETTINGS" pt="CONFIGURAÇÕES"/>
   <translation tag="SHIPPED IMAGES" pt="IMAGENS INCLUÍDAS"/>
   <translation tag="SOFTWARE" pt="SOFTWARE"/>
+  <translation tag="SPEED" pt="VELOCIDADE"/>
   <translation tag="SSH did not start although Root access is on" pt="O SSH não iniciou, embora o acesso root esteja ativado"/>
   <translation tag="STANDARD MACROS" pt="MACROS PADRÃO"/>
   <translation tag="STARTUP" pt="INICIALIZAÇÃO"/>

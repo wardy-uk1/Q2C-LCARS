@@ -34,7 +34,7 @@ class SerialToneSoundBackend : public SoundBackend {
                                    const std::string& by_id_dir = "/dev/serial/by-id");
 
     /// Open the port raw and non-blocking. False when it cannot be opened.
-    bool initialize(const std::string& path);
+    bool open_port(const std::string& path);
 
     void set_tone(float freq_hz, float amplitude, float duty_cycle) override;
     void silence() override;

@@ -434,7 +434,8 @@ std::shared_ptr<SoundBackend> SoundManager::create_backend() {
     }
 #endif
 
-#if defined(__linux__) && !defined(HELIX_PLATFORM_ESP32)
+#ifndef ESP_PLATFORM // the backend is desktop/Linux only (app_srcs_excluded.txt)
+#ifdef __linux__
     // A USB serial tone generator (Pico running the Q2C-LCARS sound firmware),
     // found by its USB product name. Ahead of SDL/ALSA: when one is plugged in,
     // it is the speaker the user fitted on purpose.
@@ -443,13 +444,14 @@ std::shared_ptr<SoundBackend> SoundManager::create_backend() {
             SerialToneSoundBackend::find_device(std::getenv(SerialToneSoundBackend::kPathEnv));
         if (!port.empty()) {
             auto serial_backend = std::make_shared<SerialToneSoundBackend>();
-            if (serial_backend->initialize(port)) {
+            if (serial_backend->open_port(port)) {
                 spdlog::info("[SoundManager] Using serial tone backend ({})", port);
                 return serial_backend;
             }
             spdlog::warn("[SoundManager] Serial tone device '{}' found but not usable", port);
         }
     }
+#endif
 #endif
 
 #ifdef HELIX_DISPLAY_SDL

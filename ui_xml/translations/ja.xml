@@ -87,10 +87,13 @@
   <translation tag="0 events queued" ja="待機中のイベントなし"/>
   <translation tag="0 slots" ja="{0} スロット"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" ja="0.4-2mm ダイレクトドライブ、4-6mm ボーデン"/>
+  <translation tag="01 PRINT" ja="01 印刷"/>
   <translation tag="01 STATUS" ja="01 ステータス"/>
+  <translation tag="02 HOME" ja="02 ホーム"/>
   <translation tag="02 MOTION" ja="02 移動"/>
   <translation tag="03 TEMPS" ja="03 温度"/>
   <translation tag="04 FILAMENT" ja="04 フィラメント"/>
+  <translation tag="04 TUNE" ja="04 チューニング"/>
   <translation tag="05 CONFIG" ja="05 設定"/>
   <translation tag="0°" ja="0°"/>
   <translation tag="1 Hardware Issue" ja="ハードウェアの問題 1 件"/>
@@ -1347,6 +1350,7 @@
   <translation tag="E-Stop Confirmation" ja="緊急停止の確認"/>
   <translation tag="EDDY CURRENT" ja="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" ja="CFS ユニットの EEPROM エラー"/>
+  <translation tag="ELAPSED" ja="経過"/>
   <translation tag="ELECTRICITY" ja="電気代"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" ja="電子機器とアクセサリー"/>
   <translation tag="EMERGENCY STOP" ja="緊急停止"/>
@@ -2291,6 +2295,7 @@
   <translation tag="Klipper: {}" ja="Klipper: {}"/>
   <translation tag="Klippy Errors" ja="Klippy エラー"/>
   <translation tag="Klippy Shutdowns" ja="Klippy シャットダウン"/>
+  <translation tag="LAYER" ja="レイヤー"/>
   <translation tag="LCARS System" ja="LCARSシステム"/>
   <translation tag="LED Controls" ja="LEDコントロール"/>
   <translation tag="LED Effects" ja="LEDエフェクト"/>
@@ -3431,6 +3436,7 @@
   <translation tag="Quick actions, calibration, speed" ja="クイックアクション、キャリブレーション、速度"/>
   <translation tag="Quiet" ja="静音"/>
   <translation tag="RAM" ja="RAM"/>
+  <translation tag="REMAINING" ja="残り"/>
   <translation tag="RFCOMM connect failed" ja="RFCOMM 接続に失敗しました"/>
   <translation tag="RFCOMM connect failed: " ja="RFCOMM 接続に失敗しました: "/>
   <translation tag="RFID reader malfunction (left)" ja="RFID リーダーの異常（左）"/>
@@ -3741,6 +3747,7 @@
   <translation tag="SETTINGS" ja="設定"/>
   <translation tag="SHIPPED IMAGES" ja="付属画像"/>
   <translation tag="SOFTWARE" ja="ソフトウェア"/>
+  <translation tag="SPEED" ja="速度"/>
   <translation tag="SSH did not start although Root access is on" ja="ルートアクセスがオンですが、SSHが起動しませんでした"/>
   <translation tag="STANDARD MACROS" ja="標準マクロ"/>
   <translation tag="STARTUP" ja="起動"/>

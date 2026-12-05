@@ -4,6 +4,7 @@
 
 #include "../test_fixtures.h"
 #include "ams_state.h"
+#include "core/subject.h"
 #include "display_settings_manager.h"
 #include "lcars/lcars_format.h"
 #include "lcars/lcars_home_controller.h"
@@ -36,10 +37,10 @@ namespace {
 lv_subject_t* int_subject(const char* name, int value) {
     lv_subject_t* subject = lv_xml_get_subject(nullptr, name);
     if (subject == nullptr) {
-        auto* made = new lv_subject_t{}; // leaked on purpose: lives for the test run
-        lv_subject_init_int(made, value);
-        lv_xml_register_subject(nullptr, name, made);
-        subject = made;
+        auto* made = new helix::Subject(); // leaked on purpose: lives for the test run
+        made->init_int(value);
+        lv_xml_register_subject(nullptr, name, made->get());
+        subject = made->get();
     }
     lv_subject_set_int(subject, value);
     return subject;

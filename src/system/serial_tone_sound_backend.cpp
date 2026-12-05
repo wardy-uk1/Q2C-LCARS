@@ -51,7 +51,7 @@ std::string SerialToneSoundBackend::find_device(const char* env_override,
 #endif
 }
 
-bool SerialToneSoundBackend::initialize(const std::string& path) {
+bool SerialToneSoundBackend::open_port(const std::string& path) {
 #if defined(__linux__)
     std::lock_guard<std::mutex> lock(mutex_);
     close_port();

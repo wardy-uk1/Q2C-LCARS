@@ -53,14 +53,14 @@ TEST_CASE("Serial tone: no Pico means no port", "[lcars][sound]") {
 
 TEST_CASE("Serial tone: a port that cannot open is refused", "[lcars][sound]") {
     SerialToneSoundBackend backend;
-    REQUIRE_FALSE(backend.initialize("/nonexistent/ttyACM0"));
+    REQUIRE_FALSE(backend.open_port("/nonexistent/ttyACM0"));
 }
 
 TEST_CASE("Serial tone: a port whose writes fail (Pico pulled) stays quiet", "[lcars][sound]") {
     // /dev/full fails every write with ENOSPC, the way a pulled USB device fails
     // with EIO: the backend closes the port and later tones are no-ops.
     SerialToneSoundBackend backend;
-    backend.initialize("/dev/full");
+    backend.open_port("/dev/full");
     for (int i = 0; i < 50; ++i) {
         backend.set_tone(440.0f + i, 1.0f, 0.5f);
         backend.silence();
