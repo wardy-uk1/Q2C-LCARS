@@ -53,8 +53,8 @@ TEST_CASE("LCARS slot label", "[lcars]") {
 }
 
 TEST_CASE("LCARS header text", "[lcars]") {
-    REQUIRE(header_text("Qidi Q2") == "QIDI Q2 - OPS STATUS");
-    REQUIRE(header_text("") == "PRINTER - OPS STATUS");
+    REQUIRE(header_text("Qidi Q2") == "QIDI Q2 - STATUS");
+    REQUIRE(header_text("") == "PRINTER - STATUS");
 }
 
 namespace {
@@ -139,13 +139,21 @@ TEST_CASE_METHOD(XMLTestFixture, "LCARS controller box and chamber visibility", 
 TEST_CASE_METHOD(XMLTestFixture, "LCARS controller stardate and header", "[lcars]") {
     LcarsHomeController c(state());
     c.init_subjects();
-    c.set_date(2026, 12, 2);
-    REQUIRE(subject_text("lcars_stardate_text") == "202602.12");
+    c.set_date_time(2026, 12, 2, 9, 5);
+    REQUIRE(subject_text("lcars_stardate_text") == "STARDATE 202602.12 · 09:05");
 
     lv_subject_set_string(state().get_active_printer_name_subject(), "Qidi Q2");
     c.attach();
     helix::ui::UpdateQueue::instance().drain();
-    REQUIRE(subject_text("lcars_header_text") == "QIDI Q2 - OPS STATUS");
+    REQUIRE(subject_text("lcars_header_text") == "QIDI Q2 - STATUS");
+
+    // The footer carries Klipper's latest message line (M117 here).
+    lv_subject_set_string(state().print_state().get_display_message_subject(), "Homing");
+    helix::ui::UpdateQueue::instance().drain();
+    REQUIRE(subject_text("lcars_message_text") == "Homing");
+    lv_subject_set_string(state().print_state().get_display_message_subject(), "");
+    helix::ui::UpdateQueue::instance().drain();
+    REQUIRE(subject_text("lcars_message_text").empty());
 
     c.detach();
     c.deinit_subjects();

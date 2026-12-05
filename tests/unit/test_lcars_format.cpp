@@ -21,6 +21,25 @@ TEST_CASE("LCARS stardate is year, two-digit day, dot, two-digit month", "[lcars
     REQUIRE(format_stardate(2027, 1, 31) == "202731.01");
 }
 
+TEST_CASE("LCARS header clock: stardate then 24-hour time", "[lcars]") {
+    REQUIRE(format_stardate_line(2026, 12, 5, 15, 31) == "STARDATE 202605.12 · 15:31");
+    REQUIRE(format_stardate_line(2027, 1, 31, 9, 5) == "STARDATE 202731.01 · 09:05");
+    REQUIRE(format_stardate_line(2026, 6, 1, 0, 0) == "STARDATE 202601.06 · 00:00");
+}
+
+TEST_CASE("LCARS footer shows the most pressing Klipper message", "[lcars]") {
+    // Klipper not running: its own reason, first line only.
+    REQUIRE(klipper_message(kShutdown,
+                            "Shutdown due to webhooks request\nOnce the underlying issue...",
+                            "Filament runout", "Homing") == "Shutdown due to webhooks request");
+    REQUIRE(klipper_message(kKlippyError, "", "", "Homing") == "Homing");
+    // Running: a pause or error reason beats an M117 line.
+    REQUIRE(klipper_message(kReady, "Shutdown due to webhooks request", "Filament runout",
+                            "Homing") == "Filament runout");
+    REQUIRE(klipper_message(kReady, "", "", "Homing") == "Homing");
+    REQUIRE(klipper_message(kReady, "", nullptr, nullptr).empty());
+}
+
 TEST_CASE("LCARS temp callout shows current, target while heating, dashes when unavailable",
           "[lcars]") {
     REQUIRE(format_temp_callout(2150, 0, true) == "215°");
