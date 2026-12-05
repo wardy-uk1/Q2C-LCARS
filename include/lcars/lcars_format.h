@@ -30,6 +30,12 @@ std::string format_temp_callout(int temp_deci, int target_deci, bool available);
 LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
                         bool any_heater_targeted);
 
+/// Whether an overlay opened now takes the whole screen width instead of leaving
+/// room for the nav bar: true while LCARS is on over Home (which has no nav bar),
+/// and for the print status overlay, which brings its own LCARS elbow menu.
+/// @param active_panel a PanelId value; @param overlay_name the overlay's widget name
+bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name);
+
 /// The footer word for @p s: "READY", "HEATING", ... (a translation key).
 const char* state_label(LcarsState s);
 
