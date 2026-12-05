@@ -19,6 +19,10 @@ std::string theme_for_style(LcarsStyle style, const std::string& saved_theme);
 /// LCARS theme, in which case the existing @p saved stays.
 std::string theme_to_remember(const std::string& current, const std::string& saved);
 
+/// "lcars_24th_century" / "lcars_25th_century" for the LCARS styles; for Off,
+/// @p saved_sound unless it is empty or itself an LCARS sound set, else "default".
+std::string sound_for_style(LcarsStyle style, const std::string& saved_sound);
+
 /// True for a theme filename this fork ships for an LCARS style.
 bool is_lcars_theme(const std::string& name);
 
@@ -34,7 +38,8 @@ class LcarsThemeSync {
     /// Apply @p style's theme, but only when it differs from the style last
     /// applied (`/display/lcars_applied_style`): a restart re-applying the same
     /// style leaves the owner's own theme pick alone. Off restores the theme
-    /// remembered when LCARS turned on, then forgets it.
+    /// remembered when LCARS turned on, then forgets it. The sound set follows
+    /// the same rules (`/display/lcars_prev_sound`).
     void apply_style(LcarsStyle style);
 
   private:
