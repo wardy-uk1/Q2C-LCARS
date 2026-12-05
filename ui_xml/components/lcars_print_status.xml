@@ -19,6 +19,7 @@
     <style name="light_paused" bg_color="#warning"/>
     <style name="light_error" bg_color="#danger"/>
     <style name="light_offline" bg_color="#text_subtle"/>
+    <style name="pill_enabled" bg_opa="255"/>
     <style name="pill_disabled" bg_opa="90"/>
   </styles>
   <view name="lcars_print_status"
@@ -128,25 +129,26 @@
                 height="content" style_pad_all="0" style_border_width="0" style_bg_opa="0" style_layout="flex"
                 flex_flow="column" scrollable="false">
           <text_small text="LAYER" style_text_color="#text_muted"/>
-          <text_body bind_text="print_status_layer_text" style_text_color="#text" long_mode="clip"/>
+          <text_body name="lcars_ps_layer" bind_text="print_layer_text" style_text_color="#text" long_mode="clip"/>
         </lv_obj>
         <lv_obj width="33%"
                 height="content" style_pad_all="0" style_border_width="0" style_bg_opa="0" style_layout="flex"
                 flex_flow="column" scrollable="false">
           <text_small text="SPEED" style_text_color="#text_muted"/>
-          <text_body bind_text="print_status_speed_text" style_text_color="#text" long_mode="clip"/>
+          <text_body name="lcars_ps_speed"
+                     bind_text="speed_factor" bind_text-fmt="%d%%" style_text_color="#text" long_mode="clip"/>
         </lv_obj>
         <lv_obj width="33%"
                 height="content" style_pad_all="0" style_border_width="0" style_bg_opa="0" style_layout="flex"
                 flex_flow="column" scrollable="false">
           <text_small text="NOZ" style_text_color="#text_muted"/>
-          <text_body bind_text="ps_chip_nozzle_text" style_text_color="#text" long_mode="clip"/>
+          <text_body bind_text="lcars_noz_text" style_text_color="#text" long_mode="clip"/>
         </lv_obj>
         <lv_obj width="33%"
                 height="content" style_pad_all="0" style_border_width="0" style_bg_opa="0" style_layout="flex"
                 flex_flow="column" scrollable="false">
           <text_small text="BED" style_text_color="#text_muted"/>
-          <text_body name="lcars_ps_bed" bind_text="ps_chip_bed_text" style_text_color="#text" long_mode="clip"/>
+          <text_body name="lcars_ps_bed" bind_text="lcars_bed_text" style_text_color="#text" long_mode="clip"/>
         </lv_obj>
       </lv_obj>
     </lv_obj>
@@ -170,17 +172,19 @@
         <bind_style_if_eq name="bar_25" subject="settings_lcars_style" ref_value="1"/>
       </lv_obj>
       <lv_obj name="lcars_ps_primary_btn"
-              width="104" height="40" style_bg_opa="255" style_radius="20" style_bg_color="#warning"
-              style_border_width="0" style_pad_all="0" clickable="true" scrollable="false">
+              width="104" height="40" style_radius="20" style_bg_color="#warning" style_border_width="0"
+              style_pad_all="0" clickable="true" scrollable="false">
         <bind_state_if_eq subject="print_control_primary_enabled" state="disabled" ref_value="0"/>
+        <bind_style_if_eq name="pill_enabled" subject="print_control_primary_enabled" ref_value="1"/>
         <bind_style_if_eq name="pill_disabled" subject="print_control_primary_enabled" ref_value="0"/>
         <text_body bind_text="print_control_primary_label" align="center" style_text_color="#screen_bg"/>
         <event_cb trigger="clicked" callback="on_print_control_primary"/>
       </lv_obj>
       <lv_obj name="lcars_ps_stop_btn"
-              width="80" height="40" style_bg_opa="255" style_radius="20" style_bg_color="#danger"
-              style_border_width="0" style_pad_all="0" clickable="true" scrollable="false">
+              width="80" height="40" style_radius="20" style_bg_color="#danger" style_border_width="0" style_pad_all="0"
+              clickable="true" scrollable="false">
         <bind_state_if_eq subject="print_control_stop_enabled" state="disabled" ref_value="0"/>
+        <bind_style_if_eq name="pill_enabled" subject="print_control_stop_enabled" ref_value="1"/>
         <bind_style_if_eq name="pill_disabled" subject="print_control_stop_enabled" ref_value="0"/>
         <text_body text="STOP" align="center" style_text_color="#screen_bg"/>
         <event_cb trigger="clicked" callback="on_print_control_stop"/>

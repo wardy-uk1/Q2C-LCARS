@@ -20,6 +20,8 @@
 #include "../lvgl_test_fixture.h"
 #include "../ui_test_utils.h"
 #include "core/update_queue.h"
+#include "display_settings_manager.h"
+#include "lcars/lcars_format.h"
 #include "lvgl/lvgl.h"
 #include "overlay_class.h"
 #include "panel_lifecycle.h"
@@ -62,6 +64,10 @@ class OverlayWidthFixture : public LVGLTestFixture {
     OverlayWidthFixture() {
         theme_manager_register_responsive_spacing(lv_display_get_default());
         NavigationManager::instance().init();
+        // Q2C-LCARS widens overlays over Home while LCARS is on; these cases
+        // pin the stock geometry beside the nav bar, so they run with it Off.
+        DisplaySettingsManager::instance().init_subjects();
+        DisplaySettingsManager::instance().set_lcars_style(helix::lcars::LcarsStyle::Off);
 
         // Production always has the active root panel at panel_stack_[0], and
         // push_overlay reads panel_stack_.back() to inherit from. Without

@@ -59,11 +59,12 @@ LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
     }
 }
 
-bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name) {
+bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name,
+                          bool over_print_status) {
     if (style == LcarsStyle::Off) {
         return false;
     }
-    if (active_panel == static_cast<int>(PanelId::Home)) {
+    if (active_panel == static_cast<int>(PanelId::Home) || over_print_status) {
         return true;
     }
     return overlay_name != nullptr && std::string(overlay_name) == "print_status_panel";

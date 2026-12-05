@@ -125,6 +125,7 @@ TEST_CASE_METHOD(LVGLTestFixture, "LCARS chirps follow the style and give back t
     config->set<std::string>("/display/lcars_prev_theme", "");
     config->set<std::string>("/display/lcars_prev_sound", "");
     config->set<int>("/display/lcars_applied_style", -1);
+    config->set<int>("/display/lcars_applied_sound_style", -1);
     audio.set_sound_theme("retro");
     auto& sync = helix::lcars::LcarsThemeSync::instance();
 
@@ -145,4 +146,29 @@ TEST_CASE_METHOD(LVGLTestFixture, "LCARS chirps follow the style and give back t
     audio.set_sound_theme("default");
     pick_theme("helixscreen");
     config->set<int>("/display/lcars_applied_style", -1);
+}
+
+TEST_CASE_METHOD(LVGLTestFixture, "LCARS chirps arrive on a printer already running LCARS",
+                 "[lcars]") {
+    // An upgrade from a build without chirps: the colours are already applied
+    // for 24th Century, the sounds never were.
+    auto& audio = AudioSettingsManager::instance();
+    auto* config = Config::get_instance();
+    DisplaySettingsManager::instance().init_subjects();
+    config->set<std::string>("/display/lcars_prev_sound", "");
+    config->set<int>("/display/lcars_applied_style", static_cast<int>(LcarsStyle::Century24));
+    config->set<int>("/display/lcars_applied_sound_style", -1);
+    audio.set_sound_theme("default");
+
+    helix::lcars::LcarsThemeSync::instance().apply_style(LcarsStyle::Century24);
+    REQUIRE(audio.get_sound_theme() == "lcars_24th_century");
+
+    // A second boot leaves an owner's own pick alone.
+    audio.set_sound_theme("retro");
+    helix::lcars::LcarsThemeSync::instance().apply_style(LcarsStyle::Century24);
+    REQUIRE(audio.get_sound_theme() == "retro");
+
+    audio.set_sound_theme("default");
+    config->set<int>("/display/lcars_applied_style", -1);
+    config->set<int>("/display/lcars_applied_sound_style", -1);
 }

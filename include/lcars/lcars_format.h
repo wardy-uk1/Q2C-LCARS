@@ -32,9 +32,12 @@ LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
 
 /// Whether an overlay opened now takes the whole screen width instead of leaving
 /// room for the nav bar: true while LCARS is on over Home (which has no nav bar),
-/// and for the print status overlay, which brings its own LCARS elbow menu.
+/// for the print status overlay, which brings its own LCARS elbow menu, and for
+/// anything opened over it (Tune, Temps), wherever the print was started from.
 /// @param active_panel a PanelId value; @param overlay_name the overlay's widget name
-bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name);
+/// @param over_print_status the print status overlay sits below this one
+bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name,
+                          bool over_print_status = false);
 
 /// The footer word for @p s: "READY", "HEATING", ... (a translation key).
 const char* state_label(LcarsState s);

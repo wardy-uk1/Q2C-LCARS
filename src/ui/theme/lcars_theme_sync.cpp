@@ -18,6 +18,9 @@ namespace {
 constexpr const char* kPrevThemeKey = "/display/lcars_prev_theme";
 constexpr const char* kAppliedStyleKey = "/display/lcars_applied_style";
 constexpr const char* kPrevSoundKey = "/display/lcars_prev_sound";
+/// Separate from kAppliedStyleKey: a printer that ran LCARS before the chirps
+/// existed has the colours recorded as applied but never had the sounds.
+constexpr const char* kAppliedSoundStyleKey = "/display/lcars_applied_sound_style";
 constexpr const char* kDefaultSound = "default";
 
 bool is_lcars_sound(const std::string& name) {
@@ -28,6 +31,10 @@ bool is_lcars_sound(const std::string& name) {
 void apply_sound(LcarsStyle style) {
     auto& audio = AudioSettingsManager::instance();
     Config* config = Config::get_instance();
+    if (config->get<int>(kAppliedSoundStyleKey, -1) == static_cast<int>(style)) {
+        return;
+    }
+    config->set<int>(kAppliedSoundStyleKey, static_cast<int>(style));
     const std::string current = audio.get_sound_theme();
     const std::string saved = config->get<std::string>(kPrevSoundKey, "");
     std::string target;
@@ -106,6 +113,7 @@ void LcarsThemeSync::detach() {
 void LcarsThemeSync::apply_style(LcarsStyle style) {
     auto& dsm = DisplaySettingsManager::instance();
     Config* config = Config::get_instance();
+    apply_sound(style);
     if (config->get<int>(kAppliedStyleKey, -1) == static_cast<int>(style)) {
         return;
     }
@@ -121,7 +129,6 @@ void LcarsThemeSync::apply_style(LcarsStyle style) {
         target = theme_for_style(style, saved);
     }
     config->set<int>(kAppliedStyleKey, static_cast<int>(style));
-    apply_sound(style);
 
     if (target == current) {
         return;
