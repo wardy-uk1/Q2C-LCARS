@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "../lvgl_test_fixture.h"
+#include "audio_settings_manager.h"
 #include "config.h"
 #include "display_settings_manager.h"
 #include "lcars/lcars_format.h"
@@ -102,6 +103,46 @@ TEST_CASE_METHOD(LVGLTestFixture, "LCARS theme sync only acts on a real style ch
     sync.apply_style(LcarsStyle::Off);
     REQUIRE(dsm.get_theme_name() == "dracula");
 
+    pick_theme("helixscreen");
+    config->set<int>("/display/lcars_applied_style", -1);
+}
+
+TEST_CASE("LCARS sound set for each style", "[lcars]") {
+    using helix::lcars::sound_for_style;
+    REQUIRE(sound_for_style(LcarsStyle::Century24, "retro") == "lcars_24th_century");
+    REQUIRE(sound_for_style(LcarsStyle::Century25, "retro") == "lcars_25th_century");
+    REQUIRE(sound_for_style(LcarsStyle::Off, "retro") == "retro");
+    REQUIRE(sound_for_style(LcarsStyle::Off, "") == "default");
+    REQUIRE(sound_for_style(LcarsStyle::Off, "lcars_25th_century") == "default");
+}
+
+TEST_CASE_METHOD(LVGLTestFixture, "LCARS chirps follow the style and give back the owner's sounds",
+                 "[lcars]") {
+    auto& dsm = DisplaySettingsManager::instance();
+    auto& audio = AudioSettingsManager::instance();
+    auto* config = Config::get_instance();
+    dsm.init_subjects();
+    config->set<std::string>("/display/lcars_prev_theme", "");
+    config->set<std::string>("/display/lcars_prev_sound", "");
+    config->set<int>("/display/lcars_applied_style", -1);
+    audio.set_sound_theme("retro");
+    auto& sync = helix::lcars::LcarsThemeSync::instance();
+
+    sync.apply_style(LcarsStyle::Century24);
+    REQUIRE(audio.get_sound_theme() == "lcars_24th_century");
+
+    sync.apply_style(LcarsStyle::Century25);
+    REQUIRE(audio.get_sound_theme() == "lcars_25th_century");
+
+    sync.apply_style(LcarsStyle::Off);
+    REQUIRE(audio.get_sound_theme() == "retro");
+
+    // The owner picks other sounds with LCARS Off; the next boot re-applies Off.
+    audio.set_sound_theme("minimal");
+    sync.apply_style(LcarsStyle::Off);
+    REQUIRE(audio.get_sound_theme() == "minimal");
+
+    audio.set_sound_theme("default");
     pick_theme("helixscreen");
     config->set<int>("/display/lcars_applied_style", -1);
 }

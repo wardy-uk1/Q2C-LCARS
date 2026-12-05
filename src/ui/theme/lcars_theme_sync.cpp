@@ -2,9 +2,11 @@
 
 #include "lcars/lcars_theme_sync.h"
 
+#include "audio_settings_manager.h"
 #include "config.h"
 #include "core/observer_factory.h"
 #include "display_settings_manager.h"
+#include "sound_manager.h"
 #include "theme_loader.h"
 #include "theme_manager.h"
 
@@ -15,6 +17,35 @@ namespace helix::lcars {
 namespace {
 constexpr const char* kPrevThemeKey = "/display/lcars_prev_theme";
 constexpr const char* kAppliedStyleKey = "/display/lcars_applied_style";
+constexpr const char* kPrevSoundKey = "/display/lcars_prev_sound";
+constexpr const char* kDefaultSound = "default";
+
+bool is_lcars_sound(const std::string& name) {
+    return name.rfind("lcars_", 0) == 0;
+}
+
+/// The sound half of apply_style(): same remember-and-restore rules as colours.
+void apply_sound(LcarsStyle style) {
+    auto& audio = AudioSettingsManager::instance();
+    Config* config = Config::get_instance();
+    const std::string current = audio.get_sound_theme();
+    const std::string saved = config->get<std::string>(kPrevSoundKey, "");
+    std::string target;
+    if (style == LcarsStyle::Off) {
+        target = sound_for_style(style, saved.empty() ? current : saved);
+        config->set<std::string>(kPrevSoundKey, "");
+    } else {
+        if (!is_lcars_sound(current)) {
+            config->set<std::string>(kPrevSoundKey, current);
+        }
+        target = sound_for_style(style, saved);
+    }
+    if (target != current) {
+        spdlog::info("[LCARS] Style {} -> sounds '{}'", static_cast<int>(style), target);
+        audio.set_sound_theme(target);
+        SoundManager::instance().set_theme(target);
+    }
+}
 } // namespace
 
 bool is_lcars_theme(const std::string& name) {
@@ -34,6 +65,21 @@ std::string theme_for_style(LcarsStyle style, const std::string& saved_theme) {
         return helix::kDefaultTheme;
     }
     return saved_theme;
+}
+
+std::string sound_for_style(LcarsStyle style, const std::string& saved_sound) {
+    switch (style) {
+    case LcarsStyle::Century24:
+        return "lcars_24th_century";
+    case LcarsStyle::Century25:
+        return "lcars_25th_century";
+    case LcarsStyle::Off:
+        break;
+    }
+    if (saved_sound.empty() || is_lcars_sound(saved_sound)) {
+        return kDefaultSound;
+    }
+    return saved_sound;
 }
 
 std::string theme_to_remember(const std::string& current, const std::string& saved) {
@@ -75,6 +121,7 @@ void LcarsThemeSync::apply_style(LcarsStyle style) {
         target = theme_for_style(style, saved);
     }
     config->set<int>(kAppliedStyleKey, static_cast<int>(style));
+    apply_sound(style);
 
     if (target == current) {
         return;
