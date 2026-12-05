@@ -3,6 +3,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- NOTE: Backdrop created programmatically by Modal system -->
 <component>
+  <styles>
+    <!-- Q2C-LCARS red alert: red frame, solid red header band, black heading -->
+    <!-- Borders are bound styles, not inline ones, so the red alert can replace
+         the stock warning frame (an inline style would outrank both). -->
+    <style name="stock_card" border_color="#warning" border_width="2"/>
+    <style name="lcars_alert_card" border_color="#danger" border_width="3"/>
+    <style name="lcars_alert_header" bg_color="#danger" bg_opa="255"/>
+    <style name="lcars_alert_heading" text_color="#screen_bg"/>
+  </styles>
   <!-- Dialog card with warning border (backdrop created programmatically).
        style_max_height caps the card: Klipper shutdown reasons are arbitrarily long,
        and without it the card grew past both screen edges and lost its header and
@@ -11,17 +20,28 @@
        cap at every breakpoint (#1277). -->
   <view name="klipper_recovery_card"
         extends="ui_dialog" width="85%" height="content" style_max_height="85%" align="center" flex_flow="column"
-        style_flex_main_place="start" style_pad_gap="0" style_border_width="2" style_border_color="#warning"
-        scrollable="false">
+        style_flex_main_place="start" style_pad_gap="0" scrollable="false">
+    <bind_style_if_eq name="stock_card" subject="settings_lcars_style" ref_value="2"/>
+    <bind_style_if_not_eq name="lcars_alert_card" subject="settings_lcars_style" ref_value="2"/>
     <!-- Header: icon, title, error code and close X share one row, which leaves the
          height for a multi-line message on the smallest panels. -->
-    <lv_obj width="100%"
-            height="content" style_pad_left="#space_lg" style_pad_right="#space_lg" style_pad_top="#space_lg"
-            style_pad_bottom="#space_md" flex_flow="row" style_flex_cross_place="center" style_pad_gap="#space_sm"
-            scrollable="false">
-      <icon src="alert_octagon" size="md" variant="warning"/>
+    <lv_obj name="recovery_header"
+            width="100%" height="content" style_pad_left="#space_lg" style_pad_right="#space_lg"
+            style_pad_top="#space_lg" style_pad_bottom="#space_md" flex_flow="row" style_flex_cross_place="center"
+            style_pad_gap="#space_sm" scrollable="false">
+      <bind_style_if_not_eq name="lcars_alert_header" subject="settings_lcars_style" ref_value="2"/>
+      <icon src="alert_octagon" size="md" variant="warning">
+        <bind_flag_if_not_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
+      </icon>
+      <!-- LCARS: "RED ALERT" leads the title on the red band -->
+      <text_heading name="recovery_red_alert" text="RED ALERT">
+        <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
+        <bind_style_if_not_eq name="lcars_alert_heading" subject="settings_lcars_style" ref_value="2"/>
+      </text_heading>
       <!-- Title (driven by recovery_title subject) -->
-      <text_heading name="recovery_title" bind_text="recovery_title" flex_grow="1"/>
+      <text_heading name="recovery_title" bind_text="recovery_title" flex_grow="1">
+        <bind_style_if_not_eq name="lcars_alert_heading" subject="settings_lcars_style" ref_value="2"/>
+      </text_heading>
       <!-- Klipper's JSON error code, e.g. "key1". Meaningless to a user reading the
            message, but worth keeping for bug reports, so it rides small and dim at the
            end of the row. Hidden via the companion int subject because bind_flag_if_eq

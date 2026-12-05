@@ -23,5 +23,6 @@
   "border_opacity": 255,
   "shadow_intensity": 0,
   "shadow_opa": 0,
-  "shadow_offset_y": 0
+  "shadow_offset_y": 0,
+  "button_text": "pole"
 }

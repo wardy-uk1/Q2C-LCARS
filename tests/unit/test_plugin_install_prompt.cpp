@@ -39,6 +39,7 @@
 #include "discovery_steps.h"
 #include "display_manager.h"
 #include "display_settings_manager.h"
+#include "lcars/lcars_format.h"
 #include "printer_state.h"
 
 #include <chrono>
@@ -64,6 +65,10 @@ struct PromptConfigScope {
         cfg->set<bool>("/plugin_install_declined", false);
         cfg->set<int64_t>("/plugin_prompt_snoozed_at", 0);
         cfg->set<int>("/plugin_prompt_unmeasured_starts", 0);
+        // Q2C-LCARS offers the plugin from Settings only while LCARS System is
+        // on; these cases pin the stock prompt, so they run with it Off.
+        DisplaySettingsManager::instance().init_subjects();
+        DisplaySettingsManager::instance().set_lcars_style(lcars::LcarsStyle::Off);
     }
     ~PromptConfigScope() {
         ConfigTestAccess::data(*cfg) = saved;
@@ -190,6 +195,16 @@ TEST_CASE_METHOD(PromptFixture, "the install prompt opens only when the plugin i
         set_plugin_installed(false);
         CHECK(prompt() != nullptr);
     }
+}
+
+TEST_CASE_METHOD(PromptFixture, "the install prompt never opens by itself with LCARS on",
+                 "[plugin_installer][print_select][lcars]") {
+    // Everything else would open it; LCARS keeps the plugin a Settings choice,
+    // since it installs into the printer's own Moonraker.
+    DisplaySettingsManager::instance().set_lcars_style(lcars::LcarsStyle::Century24);
+    set_plugin_installed(false);
+    CHECK(prompt() == nullptr);
+    DisplaySettingsManager::instance().set_lcars_style(lcars::LcarsStyle::Off);
 }
 
 TEST_CASE_METHOD(PromptFixture, "the install prompt stays closed once declined",

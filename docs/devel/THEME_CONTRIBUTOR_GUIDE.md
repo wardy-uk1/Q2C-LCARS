@@ -154,6 +154,7 @@ Below the two palettes, a theme can also set:
 | `shadow_offset_y` | int | 2 | Vertical shadow offset in pixels. |
 | `handle_style` | `round`, `bar` | `round` | Slider knob shape. `bar` draws a squared knob; switch knobs stay round either way. |
 | `handle_color` | `primary`, `secondary`, `tertiary`, `text` | `primary` | Palette token for slider knobs and a switch's ON knob. |
+| `button_text` | `tint`, `pole` | `tint` | Text on a fill it does not read against: `tint` blends the theme's text just far enough to pass; `pole` uses plain black or white, for washed-out panels and LCARS-style blocks. |
 
 These are global to the theme - they apply to both dark and light palettes.
 

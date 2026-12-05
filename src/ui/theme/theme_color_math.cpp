@@ -7,6 +7,7 @@
 #include "color_utils.h"
 #include "lvgl/lvgl.h"
 #include "theme_manager.h"
+#include "theme_manager_internal.h"
 
 #include <spdlog/spdlog.h>
 
@@ -205,6 +206,13 @@ lv_color_t helix::field_outline_color(lv_color_t text_subtle, lv_color_t screen_
 
 // NAMESPACE_OK: joins this header's global theme_manager_* free-function API
 lv_color_t theme_manager_get_contrast_adjusted_text(lv_color_t text, lv_color_t fill) {
+    // A theme asking for "pole" text (LCARS) gets plain black or white wherever
+    // its own text would need adjusting: a tint only just past the threshold
+    // washes out on small, low-contrast panels.
+    if (helix::theme_detail::runtime().active_theme.properties.button_text == "pole" &&
+        srgb_contrast_ratio(text, fill) < kThemeTextContrastThreshold) {
+        return theme_manager_get_readable_on(fill);
+    }
     return contrast_adjusted_text_for_ratio(text, fill, kThemeTextContrastThreshold);
 }
 
