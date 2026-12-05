@@ -407,6 +407,9 @@ jobs:
 
   build-macos:
     name: Build (macOS 15)
+    # Q2C-LCARS ships for the QIDI Q2 (Linux) only: this build runs upstream,
+    # not on the fork, where it costs Actions minutes for nothing.
+    if: github.repository == 'prestonbrown/helixscreen'
     runs-on: macos-15
     # Gated on the two jobs that need no build. A shell, gate or lint failure is
     # knowable in minutes; this job runs for well over an hour, so starting it
@@ -514,6 +517,9 @@ jobs:
 
   build-android:
     name: Build (Android)
+    # Q2C-LCARS ships for the QIDI Q2 (Linux) only: this build runs upstream,
+    # not on the fork, where it costs Actions minutes for nothing.
+    if: github.repository == 'prestonbrown/helixscreen'
     runs-on: ubuntu-22.04
     # Gated on the two jobs that need no build. A shell, gate or lint failure is
     # knowable in minutes; this job runs for well over an hour, so starting it
@@ -871,8 +877,8 @@ jobs:
         failed=()
         [ "${{ needs.compile-ubuntu.result }}" = "success" ]        || failed+=("Ubuntu compile")
         [ "${{ needs.test-ubuntu.result }}" = "success" ]           || failed+=("Ubuntu tests")
-        [ "${{ needs.build-macos.result }}" = "success" ]           || failed+=("macOS build")
-        [ "${{ needs.build-android.result }}" = "success" ]         || failed+=("Android build")
+        [[ "${{ needs.build-macos.result }}" =~ ^(success|skipped)$ ]]           || failed+=("macOS build")
+        [[ "${{ needs.build-android.result }}" =~ ^(success|skipped)$ ]]         || failed+=("Android build")
         [ "${{ needs.test-shell.result }}" = "success" ]            || failed+=("Shell tests")
         [ "${{ needs.test-plugin-py38.result }}" = "success" ]      || failed+=("Plugin tests on Python 3.8")
         [ "${{ needs.test-telemetry-worker.result }}" = "success" ] || failed+=("Telemetry worker tests")
