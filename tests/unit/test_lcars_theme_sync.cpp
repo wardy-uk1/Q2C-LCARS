@@ -105,3 +105,35 @@ TEST_CASE_METHOD(LVGLTestFixture, "LCARS theme sync only acts on a real style ch
     pick_theme("helixscreen");
     config->set<int>("/display/lcars_applied_style", -1);
 }
+
+TEST_CASE_METHOD(LVGLTestFixture, "LCARS themes put solid black or white text on coloured buttons",
+                 "[lcars]") {
+    const helix::ThemeData saved_theme = theme_manager_get_active_theme();
+    const bool saved_dark = theme_manager_is_dark_mode();
+    const auto is_pole = [](lv_color_t c) {
+        const uint32_t rgb = lv_color_to_u32(c) & 0xFFFFFF;
+        return rgb == 0x000000 || rgb == 0xFFFFFF;
+    };
+
+    for (const char* name : {"lcars-24th", "lcars-25th"}) {
+        INFO(name);
+        helix::ThemeData theme = helix::load_theme_from_file(name);
+        REQUIRE(theme.properties.button_text == "pole");
+        theme_manager_apply_theme(theme, true);
+        // The theme's own text on its own primary block: too faint as a tint,
+        // so LCARS gives it the plain black (or white) of a real LCARS panel.
+        const lv_color_t text = theme_manager_get_color("text");
+        const lv_color_t fill = theme_manager_get_color("primary");
+        CHECK(is_pole(theme_manager_get_contrast_adjusted_text(text, fill)));
+        // Text that already reads well is left in the theme's colour.
+        const lv_color_t bg = theme_manager_get_color("screen_bg");
+        CHECK(lv_color_eq(theme_manager_get_contrast_adjusted_text(text, bg), text));
+    }
+    // Other themes keep the tinted text: the same 24th Century colours as "tint".
+    helix::ThemeData tinted = helix::load_theme_from_file("lcars-24th");
+    tinted.properties.button_text = "tint";
+    theme_manager_apply_theme(tinted, true);
+    CHECK_FALSE(is_pole(theme_manager_get_contrast_adjusted_text(
+        theme_manager_get_color("text"), theme_manager_get_color("primary"))));
+    theme_manager_apply_theme(saved_theme, saved_dark);
+}

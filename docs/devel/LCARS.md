@@ -37,6 +37,20 @@ are theme tokens, so the theme decides each style's palette, and bar thickness s
 The stardate follows Replicator Ops: year, two-digit day, dot, two-digit month
 (2 Dec 2026 is `202602.12`).
 
+## First run and system screens
+
+- **Readable buttons.** Both LCARS themes set `"button_text": "pole"`, so text on a pastel
+  block is plain black (or white) rather than a tint just past the contrast threshold,
+  which washes out on the Q2's panel.
+- **Setup, connection step.** The step scrolls (`wizard_connection_root`), so Test Connection is
+  reachable at 480x272, and picking a discovered printer runs the test itself.
+- **Printer shutdown.** `klipper_recovery_dialog.xml` becomes a red alert (red frame, red
+  header band, "RED ALERT") while LCARS is on; its borders are bound styles because an
+  inline style would outrank them.
+- **HelixPrint plugin.** `HelixPluginInstaller::should_prompt_install` never offers it by
+  itself while LCARS is on; it stays in Settings. It installs into the printer's own
+  Moonraker, which QIDI's software also relies on.
+
 ## Changing the art
 
 Edit the SVG, then render and convert:

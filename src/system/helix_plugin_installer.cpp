@@ -6,10 +6,12 @@
 #include "board_identity.h"
 #include "config.h"
 #include "core/text_io.h"
+#include "display_settings_manager.h"
 #include "helix_fs.h"
 #include "helix_version.h"
 #include "host_identity.h"
 #include "i_moonraker_api.h"
+#include "lcars/lcars_format.h"
 #include "local_plugin_installer.h"
 #include "lvgl.h"
 #include "system/child_process.h"
@@ -887,6 +889,14 @@ bool HelixPluginInstaller::should_prompt_install() const {
 
     if (prompt_settled_for_session_) {
         spdlog::debug("[PluginInstaller] Plugin prompt already settled this session");
+        return false;
+    }
+
+    // Q2C-LCARS: the plugin installs into the printer's own Moonraker, which the
+    // printer maker's software also relies on, so with LCARS System on it is a
+    // choice made in Settings, never offered by itself.
+    if (DisplaySettingsManager::instance().get_lcars_style() != lcars::LcarsStyle::Off) {
+        spdlog::debug("[PluginInstaller] LCARS System on: plugin offered from Settings only");
         return false;
     }
 

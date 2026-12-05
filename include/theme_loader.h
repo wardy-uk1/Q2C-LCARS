@@ -76,6 +76,9 @@ struct ThemeProperties {
     int shadow_offset_y = 2;              // Shadow vertical offset in px
     std::string handle_style = "round";   // Slider/arc knob shape: "round" or "bar"
     std::string handle_color = "primary"; // Slider/arc knob color token: "primary", "text", etc.
+    /// Text on a fill it does not read against: "tint" blends the theme's text
+    /// just far enough to pass; "pole" uses plain black or white (LCARS panels).
+    std::string button_text = "tint";
 };
 
 /**

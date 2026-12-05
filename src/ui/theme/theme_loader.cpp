@@ -297,6 +297,7 @@ ThemeData parse_theme_json(const std::string& json_str, const std::string& filen
     theme.properties.shadow_offset_y = helix::json_util::safe_int(json, "shadow_offset_y", 2);
     theme.properties.handle_style = helix::json_util::safe_string(json, "handle_style", "round");
     theme.properties.handle_color = helix::json_util::safe_string(json, "handle_color", "primary");
+    theme.properties.button_text = helix::json_util::safe_string(json, "button_text", "tint");
 
     return theme;
 }
@@ -387,6 +388,7 @@ bool save_theme_to_file(const ThemeData& theme, const std::string& filepath) {
     json["shadow_offset_y"] = theme.properties.shadow_offset_y;
     json["handle_style"] = theme.properties.handle_style;
     json["handle_color"] = theme.properties.handle_color;
+    json["button_text"] = theme.properties.button_text;
 
     // Ensure parent directory exists — writable config dir may not yet have
     // a themes/ subdir on a fresh HELIX_CONFIG_DIR baseline.

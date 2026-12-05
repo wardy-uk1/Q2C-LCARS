@@ -530,11 +530,11 @@ TEST_CASE_METHOD(LVGLUITestFixture,
 
     lv_obj_t* dropdown = lv_obj_find_by_name(root, "printer_dropdown");
     REQUIRE(dropdown != nullptr);
+    helix::test::ScopedFakeConnectionTest net;
     lv_dropdown_set_selected(dropdown, 1);
     lv_obj_send_event(dropdown, LV_EVENT_VALUE_CHANGED, nullptr);
-    helix::test::ScopedFakeConnectionTest net;
-    click_test(root);
 
+    // Picking the printer tests it; no Test Connection tap is needed.
     CHECK(net.asked == std::vector<std::string>{"192.168.1.112:7125"});
     lv_subject_set_string(lv_xml_get_subject(nullptr, "connection_ip"), "127.0.0.1");
 }
@@ -566,6 +566,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     mdns->simulate_discovery();
     lv_obj_t* dropdown = lv_obj_find_by_name(root, "printer_dropdown");
     REQUIRE(dropdown != nullptr);
+    helix::test::ScopedFakeConnectionTest net;
     lv_dropdown_set_selected(dropdown, 1);
     lv_obj_send_event(dropdown, LV_EVENT_VALUE_CHANGED, nullptr);
 
@@ -755,4 +756,66 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         helix::ui::UpdateQueue::instance().drain();
         CHECK(restore_key.cfg->get<std::string>(restore_key.key_path, "") == kWizardKey);
     }
+}
+
+// ============================================================================
+// Small screens: Test Connection must be reachable
+// ============================================================================
+// On a 480x272 panel (QIDI Q2) the connection card's fields fill the wizard's
+// content area and Test Connection sat below it, clipped by a card that could
+// not scroll. Next is gated on that test, so setup could not be finished.
+
+class WizardConnectionSmallScreenFixture : public LVGLUITestFixture {
+  public:
+    WizardConnectionSmallScreenFixture() {
+        ui_wizard_init_subjects();
+        step = get_wizard_connection_step();
+        step->init_subjects();
+    }
+    ~WizardConnectionSmallScreenFixture() override {
+        step->cleanup();
+    }
+    WizardConnectionStep* step = nullptr;
+};
+
+TEST_CASE_METHOD(WizardConnectionSmallScreenFixture,
+                 "Connection step: Test Connection scrolls into view on a 480x272 screen",
+                 "[wizard][connection][layout]") {
+    // The wizard content area a 480x272 screen leaves between header and footer
+    // (measured on the micro layout), with a printer found on the network, as on
+    // a Q2: the discovered-printer list sits above the address fields.
+    helix::test::FakeMoonrakerClient client;
+    ScopedMoonrakerClient installed(&client);
+    step->register_callbacks();
+    auto mock = std::make_unique<MockMdnsDiscovery>();
+    MockMdnsDiscovery* mdns = mock.get();
+    step->set_mdns_discovery(std::move(mock));
+    lv_obj_t* area = lv_obj_create(test_screen());
+    lv_obj_set_size(area, 480, 151);
+    lv_obj_set_style_pad_all(area, 0, 0);
+    REQUIRE(step->create(area) != nullptr);
+    mdns->add_fake_printer("qidi", "qidi.local", "192.168.4.36", 7125);
+    mdns->simulate_discovery();
+    lv_obj_update_layout(area);
+
+    lv_obj_t* btn = lv_obj_find_by_name(area, "btn_test_connection");
+    lv_obj_t* step_root = lv_obj_find_by_name(area, "wizard_connection_root");
+    REQUIRE(btn != nullptr);
+    REQUIRE(step_root != nullptr);
+
+    // A finger can only reach the button if the step accepts a swipe (code can
+    // scroll any box, so scrolling it here proves nothing about a user).
+    REQUIRE(lv_obj_get_scroll_bottom(step_root) > 0); // the button really is below
+    CHECK(lv_obj_has_flag(step_root, LV_OBJ_FLAG_SCROLLABLE));
+    CHECK((lv_obj_get_scroll_dir(step_root) & LV_DIR_VER) != 0);
+
+    // Swiped to the end, the button is inside the visible area.
+    lv_obj_scroll_by(step_root, 0, -lv_obj_get_scroll_bottom(step_root), LV_ANIM_OFF);
+    lv_obj_update_layout(area);
+    lv_area_t b;
+    lv_area_t a;
+    lv_obj_get_coords(btn, &b);
+    lv_obj_get_coords(area, &a);
+    CHECK(b.y1 >= a.y1);
+    CHECK(b.y2 <= a.y2);
 }

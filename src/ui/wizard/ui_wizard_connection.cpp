@@ -1089,15 +1089,15 @@ void WizardConnectionStep::on_printer_selected_cb(lv_event_t* e) {
         self->port_origin_ = PortOrigin::Discovered;
         self->set_port_field(std::to_string(printer.port));
 
-        // Clear any previous validation (user still needs to test)
+        // A new address: the old result no longer counts.
         self->connection_validated_ = false;
         lv_subject_set_int(&connection_test_passed, 0);
 
-        // Reset to help text (user still needs to test)
-        self->set_status(StatusKind::None,
-                         lv_tr("Connection must be tested successfully to continue"));
-
         spdlog::info("[Wizard Connection] Selected printer: {}", discovered_printer_label(printer));
+
+        // Picking a printer that discovery already found is the intent to use it:
+        // test it now, as a Test Connection tap would, so Next follows the answer.
+        self->handle_test_connection_clicked();
     }
 }
 
