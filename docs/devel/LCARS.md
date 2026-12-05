@@ -23,6 +23,9 @@ Every other screen keeps its HelixScreen layout and takes the LCARS colours from
 | `include/lcars/lcars_home_controller.h` | Owns every `lcars_*` subject and the menu/PRINT callbacks |
 | `include/lcars/lcars_theme_sync.h` | Applies the matching colour theme when the style changes |
 | `assets/config/themes/defaults/lcars-24th.json`, `lcars-25th.json` | The two palettes |
+| `include/serial_tone_sound_backend.h` | The Pico USB sound board's backend; `SoundManager` prefers it when "Q2C-LCARS Sound" is plugged in |
+| `pico/` | The sound board's firmware (source and prebuilt `.uf2`), parts and wiring: `pico/README.md` |
+| `docs/lcars/INSTALL-Q2C.md` | Owner's install, removal and sound guide |
 | `assets/images/lcars/<style>/*.svg` | Original art; the `.bin` beside each is what ships (registered in `src/application/asset_manager.cpp`) |
 
 ## How it fits together
