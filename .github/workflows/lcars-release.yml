@@ -13,7 +13,14 @@ on:
   push:
     tags:
       - 'v*'
+  # A manual run with a tag publishes that release on the commit it ran on
+  # (the tag is created by the release itself); without one it only builds.
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish, e.g. v0.1.0-beta.3 (empty: build only)"
+        required: false
+        default: ""
 
 concurrency:
   group: lcars-release-${{ github.ref }}
@@ -113,16 +120,20 @@ jobs:
         retention-days: 14
 
     - name: Publish GitHub release
-      if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      if: >-
+        (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
+        || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'v'))
       env:
         GH_TOKEN: ${{ github.token }}
+        TAG: ${{ inputs.tag || github.ref_name }}
       run: |
-        tag="${GITHUB_REF_NAME}"
+        tag="${TAG}"
         notes=$(scripts/changelog-section.sh "${tag#v}" 2>/dev/null || true)
         [ -n "$notes" ] || notes="Q2C-LCARS ${tag} for QIDI Q2 / Q2C."
         prerelease=""
         case "$tag" in *-*) prerelease="--prerelease" ;; esac
         gh release create "$tag" $prerelease \
+          --target "$GITHUB_SHA" \
           --title "Q2C-LCARS ${tag}" \
           --notes "$notes" \
           releases/helixscreen-pi.zip \
