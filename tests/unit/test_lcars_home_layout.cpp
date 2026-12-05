@@ -5,8 +5,11 @@
 #include "display_settings_manager.h"
 #include "lcars/lcars_format.h"
 #include "lcars/lcars_home_controller.h"
+#include "system/update_checker.h"
 
 #include "../catch_amalgamated.hpp"
+
+#include <string>
 
 using namespace helix;
 using namespace helix::lcars;
@@ -90,5 +93,37 @@ TEST_CASE_METHOD(LcarsLayoutFixture, "LCARS Home hides the box column with no QI
     helix::ui::UpdateQueue::instance().drain();
     lv_obj_update_layout(root);
     REQUIRE_FALSE(lv_obj_has_flag(find(root, "lcars_box"), LV_OBJ_FLAG_HIDDEN));
+    lv_obj_delete(root);
+}
+
+TEST_CASE_METHOD(LcarsLayoutFixture, "LCARS Home shows an UPDATE pill only when an update is ready",
+                 "[lcars]") {
+    UpdateChecker::instance().init();
+    lv_subject_t* status = UpdateChecker::instance().status_subject();
+    lv_subject_set_string(UpdateChecker::instance().new_version_subject(), "1.3.57");
+    lv_subject_set_int(status, static_cast<int>(UpdateChecker::Status::UpToDate));
+    lv_obj_t* root = build(LcarsStyle::Century24, 4);
+    REQUIRE(lv_obj_has_flag(find(root, "lcars_update_btn"), LV_OBJ_FLAG_HIDDEN));
+    REQUIRE_FALSE(lv_obj_has_flag(find(root, "lcars_footer_bar"), LV_OBJ_FLAG_HIDDEN));
+
+    lv_subject_set_int(status, static_cast<int>(UpdateChecker::Status::UpdateAvailable));
+    lv_obj_update_layout(root);
+    lv_obj_t* pill = find(root, "lcars_update_btn");
+    REQUIRE_FALSE(lv_obj_has_flag(pill, LV_OBJ_FLAG_HIDDEN));
+    REQUIRE(lv_obj_has_flag(find(root, "lcars_footer_bar"), LV_OBJ_FLAG_HIDDEN));
+    REQUIRE(std::string(lv_label_get_text(find(root, "lcars_update_version"))) == "1.3.57");
+    // A real button, inside the footer and clear of PRINT.
+    REQUIRE(lv_obj_get_height(pill) >= 40);
+    lv_area_t p;
+    lv_area_t footer;
+    lv_area_t print;
+    lv_obj_get_coords(pill, &p);
+    lv_obj_get_coords(find(root, "lcars_footer"), &footer);
+    lv_obj_get_coords(find(root, "lcars_print_btn"), &print);
+    REQUIRE(p.x1 >= footer.x1);
+    REQUIRE(p.x2 < print.x1);
+    REQUIRE(p.y2 <= footer.y2);
+
+    lv_subject_set_int(status, static_cast<int>(UpdateChecker::Status::Idle));
     lv_obj_delete(root);
 }

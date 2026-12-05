@@ -24,6 +24,14 @@ curl -sSL https://github.com/wardy-uk1/Q2C-LCARS/releases/latest/download/instal
 
 The installer finds the Q2/Q2C, stops QIDI's stock screen (`makerbase-client` on firmware 1.1.x, `qidi-client` on 01.01.02+) and starts LCARS in its place. Klipper, Moonraker and your printer config are not touched.
 
+### Updates
+
+Every change merged into this repository is published as a new release (`v1.3.N`) about
+20 minutes later. The printer checks for one when the screen starts and once a day, and
+shows an **UPDATE** button on the LCARS Home screen (and in **Settings → Updates**) when
+one is ready. Tap it, then **Install**; the screen restarts on the new version in about a
+minute. Updates never install on their own, and not while a print is running.
+
 ### Go back to the stock QIDI screen
 
 ```sh
