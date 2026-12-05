@@ -146,10 +146,13 @@ translations:
   0 events queued: 0 событий в очереди
   0 slots: '{0} Слотов'
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2мм для директа, 4-6мм для боудена'
+  01 PRINT: 01 ПЕЧАТЬ
   01 STATUS: 01 СТАТУС
+  02 HOME: 02 ГЛАВНАЯ
   02 MOTION: 02 ДВИЖЕНИЕ
   03 TEMPS: 03 ТЕМП
   04 FILAMENT: 04 ФИЛАМЕНТ
+  04 TUNE: 04 НАСТРОЙКА
   05 CONFIG: 05 НАСТР
   '0°': '0°'
   1 Hardware Issue: '1 проблема с оборудованием'
@@ -1473,6 +1476,7 @@ translations:
   E-Stop Confirmation: Подтверждение аварийной остановки
   EDDY CURRENT: EDDY CURRENT
   EEPROM error on CFS unit: Ошибка EEPROM в блоке CFS
+  ELAPSED: ПРОШЛО
   ELECTRICITY: "ЭЛЕКТРИЧЕСТВО"
   ELECTRONICS & ACCESSORIES: 'ЭЛЕКТРОНИКА И АКСЕССУАРЫ'
   EMERGENCY STOP: АВАРИЙНАЯ ОСТАНОВКА
@@ -2438,6 +2442,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Ошибки Klippy
   Klippy Shutdowns: Отключения Klippy
+  LAYER: СЛОЙ
   LCARS System: Система LCARS
   LED Controls: 'Управление LED'
   LED Effects: 'Эффекты LED'
@@ -3601,6 +3606,7 @@ translations:
   Quiet: 'Тихий'
   RAM: RAM
   RED ALERT: КРАСНАЯ ТРЕВОГА
+  REMAINING: ОСТАЛОСЬ
   RFCOMM connect failed: Не удалось подключиться по RFCOMM
   'RFCOMM connect failed: ': 'Не удалось подключиться по RFCOMM: '
   RFID reader malfunction (left): Неисправность RFID-считывателя (левый)
@@ -3912,6 +3918,7 @@ translations:
   SETTINGS: НАСТРОЙКИ
   SHIPPED IMAGES: ВСТРОЕННЫЕ ИЗОБРАЖЕНИЯ
   SOFTWARE: ПО
+  SPEED: СКОРОСТЬ
   SSH did not start although Root access is on: 'SSH не запустился, хотя root-доступ включён'
   STANDARD MACROS: СТАНДАРТНЫЕ МАКРОСЫ
   STARTUP: ЗАПУСК

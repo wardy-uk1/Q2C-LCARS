@@ -87,10 +87,13 @@
   <translation tag="0 events queued" de="0 Ereignisse in Warteschlange"/>
   <translation tag="0 slots" de="0 Slots"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" de="0,4-2mm Direct Drive, 4-6mm Bowden"/>
+  <translation tag="01 PRINT" de="01 DRUCK"/>
   <translation tag="01 STATUS" de="01 STATUS"/>
+  <translation tag="02 HOME" de="02 HOME"/>
   <translation tag="02 MOTION" de="02 BEWEGUNG"/>
   <translation tag="03 TEMPS" de="03 TEMP"/>
   <translation tag="04 FILAMENT" de="04 FILAMENT"/>
+  <translation tag="04 TUNE" de="04 ABSTIMMEN"/>
   <translation tag="05 CONFIG" de="05 KONFIG"/>
   <translation tag="0°" de="0°"/>
   <translation tag="1 Hardware Issue" de="1 Hardware-Problem"/>
@@ -1347,6 +1350,7 @@
   <translation tag="E-Stop Confirmation" de="Notaus-Bestätigung"/>
   <translation tag="EDDY CURRENT" de="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" de="EEPROM-Fehler an der CFS-Einheit"/>
+  <translation tag="ELAPSED" de="VERGANGEN"/>
   <translation tag="ELECTRICITY" de="STROM"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" de="ELEKTRONIK &amp; ZUBEHÖR"/>
   <translation tag="EMERGENCY STOP" de="NOTAUS"/>
@@ -2291,6 +2295,7 @@
   <translation tag="Klipper: {}" de="Klipper: {}"/>
   <translation tag="Klippy Errors" de="Klippy-Fehler"/>
   <translation tag="Klippy Shutdowns" de="Klippy-Abschaltungen"/>
+  <translation tag="LAYER" de="SCHICHT"/>
   <translation tag="LCARS System" de="LCARS-System"/>
   <translation tag="LED Controls" de="LED-Steuerung"/>
   <translation tag="LED Effects" de="LED-Effekte"/>
@@ -3432,6 +3437,7 @@
   <translation tag="Quiet" de="Leise"/>
   <translation tag="RAM" de="RAM"/>
   <translation tag="RED ALERT" de="ROTER ALARM"/>
+  <translation tag="REMAINING" de="VERBLEIBEND"/>
   <translation tag="RFCOMM connect failed" de="RFCOMM-Verbindung fehlgeschlagen"/>
   <translation tag="RFCOMM connect failed: " de="RFCOMM-Verbindung fehlgeschlagen: "/>
   <translation tag="RFID reader malfunction (left)" de="Fehlfunktion des RFID-Lesers (links)"/>
@@ -3742,6 +3748,7 @@
   <translation tag="SETTINGS" de="EINSTELLUNGEN"/>
   <translation tag="SHIPPED IMAGES" de="MITGELIEFERTE BILDER"/>
   <translation tag="SOFTWARE" de="SOFTWARE"/>
+  <translation tag="SPEED" de="TEMPO"/>
   <translation tag="SSH did not start although Root access is on" de="SSH wurde nicht gestartet, obwohl der Root-Zugriff aktiviert ist"/>
   <translation tag="STANDARD MACROS" de="STANDARD-MAKROS"/>
   <translation tag="STARTUP" de="START"/>

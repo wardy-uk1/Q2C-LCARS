@@ -123,10 +123,13 @@
   <translation tag="0 events queued" ru="0 событий в очереди"/>
   <translation tag="0 slots" ru="{0} Слотов"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" ru="0.4-2мм для директа, 4-6мм для боудена"/>
+  <translation tag="01 PRINT" ru="01 ПЕЧАТЬ"/>
   <translation tag="01 STATUS" ru="01 СТАТУС"/>
+  <translation tag="02 HOME" ru="02 ГЛАВНАЯ"/>
   <translation tag="02 MOTION" ru="02 ДВИЖЕНИЕ"/>
   <translation tag="03 TEMPS" ru="03 ТЕМП"/>
   <translation tag="04 FILAMENT" ru="04 ФИЛАМЕНТ"/>
+  <translation tag="04 TUNE" ru="04 НАСТРОЙКА"/>
   <translation tag="05 CONFIG" ru="05 НАСТР"/>
   <translation tag="0°" ru="0°"/>
   <translation tag="1 Hardware Issue" ru="1 проблема с оборудованием"/>
@@ -1392,6 +1395,7 @@
   <translation tag="E-Stop Confirmation" ru="Подтверждение аварийной остановки"/>
   <translation tag="EDDY CURRENT" ru="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" ru="Ошибка EEPROM в блоке CFS"/>
+  <translation tag="ELAPSED" ru="ПРОШЛО"/>
   <translation tag="ELECTRICITY" ru="ЭЛЕКТРИЧЕСТВО"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" ru="ЭЛЕКТРОНИКА И АКСЕССУАРЫ"/>
   <translation tag="EMERGENCY STOP" ru="АВАРИЙНАЯ ОСТАНОВКА"/>
@@ -2339,6 +2343,7 @@
   <translation tag="Klipper: {}" ru="Klipper: {}"/>
   <translation tag="Klippy Errors" ru="Ошибки Klippy"/>
   <translation tag="Klippy Shutdowns" ru="Отключения Klippy"/>
+  <translation tag="LAYER" ru="СЛОЙ"/>
   <translation tag="LCARS System" ru="Система LCARS"/>
   <translation tag="LED Controls" ru="Управление LED"/>
   <translation tag="LED Effects" ru="Эффекты LED"/>
@@ -3492,6 +3497,7 @@
   <translation tag="Quiet" ru="Тихий"/>
   <translation tag="RAM" ru="RAM"/>
   <translation tag="RED ALERT" ru="КРАСНАЯ ТРЕВОГА"/>
+  <translation tag="REMAINING" ru="ОСТАЛОСЬ"/>
   <translation tag="RFCOMM connect failed" ru="Не удалось подключиться по RFCOMM"/>
   <translation tag="RFCOMM connect failed: " ru="Не удалось подключиться по RFCOMM: "/>
   <translation tag="RFID reader malfunction (left)" ru="Неисправность RFID-считывателя (левый)"/>
@@ -3802,6 +3808,7 @@
   <translation tag="SETTINGS" ru="НАСТРОЙКИ"/>
   <translation tag="SHIPPED IMAGES" ru="ВСТРОЕННЫЕ ИЗОБРАЖЕНИЯ"/>
   <translation tag="SOFTWARE" ru="ПО"/>
+  <translation tag="SPEED" ru="СКОРОСТЬ"/>
   <translation tag="SSH did not start although Root access is on" ru="SSH не запустился, хотя root-доступ включён"/>
   <translation tag="STANDARD MACROS" ru="СТАНДАРТНЫЕ МАКРОСЫ"/>
   <translation tag="STARTUP" ru="ЗАПУСК"/>

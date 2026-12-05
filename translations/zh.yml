@@ -98,10 +98,13 @@ translations:
   0 events queued: 0 个事件已排队
   0 slots: '{0} 个槽位'
   '0.4-2mm direct drive, 4-6mm bowden': '直驱 0.4-2mm，远程挤出 4-6mm'
+  01 PRINT: 01 打印
   01 STATUS: 01 状态
+  02 HOME: 02 主页
   02 MOTION: 02 运动
   03 TEMPS: 03 温度
   04 FILAMENT: 04 耗材
+  04 TUNE: 04 调优
   05 CONFIG: 05 设置
   '0°': '0°'
   1 Hardware Issue: '1 个硬件问题'
@@ -1413,6 +1416,7 @@ translations:
   E-Stop Confirmation: 急停确认
   EDDY CURRENT: EDDY CURRENT
   EEPROM error on CFS unit: CFS 单元 EEPROM 错误
+  ELAPSED: 已用时
   ELECTRICITY: "电费"
   ELECTRONICS & ACCESSORIES: '电子设备与配件'
   EMERGENCY STOP: 紧急停止
@@ -2374,6 +2378,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Klippy 错误
   Klippy Shutdowns: Klippy 关闭次数
+  LAYER: 层
   LCARS System: LCARS 系统
   LED Controls: 'LED 控制'
   LED Effects: 'LED 灯效'
@@ -3521,6 +3526,7 @@ translations:
   Quiet: '安静'
   RAM: RAM
   RED ALERT: 紧急警报
+  REMAINING: 剩余
   RFCOMM connect failed: RFCOMM 连接失败
   'RFCOMM connect failed: ': 'RFCOMM 连接失败: '
   RFID reader malfunction (left): RFID 读取器故障（左）
@@ -3832,6 +3838,7 @@ translations:
   SETTINGS: 设置
   SHIPPED IMAGES: 内置图片
   SOFTWARE: 软件
+  SPEED: 速度
   SSH did not start although Root access is on: 'Root 访问已开启，但 SSH 未能启动'
   STANDARD MACROS: 标准宏
   STARTUP: 启动

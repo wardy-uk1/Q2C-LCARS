@@ -98,10 +98,13 @@ translations:
   0 events queued: 待機中のイベントなし
   0 slots: '{0} スロット'
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm ダイレクトドライブ、4-6mm ボーデン'
+  01 PRINT: 01 印刷
   01 STATUS: 01 ステータス
+  02 HOME: 02 ホーム
   02 MOTION: 02 移動
   03 TEMPS: 03 温度
   04 FILAMENT: 04 フィラメント
+  04 TUNE: 04 チューニング
   05 CONFIG: 05 設定
   '0°': '0°'
   1 Hardware Issue: 'ハードウェアの問題 1 件'
@@ -1413,6 +1416,7 @@ translations:
   E-Stop Confirmation: 緊急停止の確認
   EDDY CURRENT: EDDY CURRENT
   EEPROM error on CFS unit: CFS ユニットの EEPROM エラー
+  ELAPSED: 経過
   ELECTRICITY: "電気代"
   ELECTRONICS & ACCESSORIES: '電子機器とアクセサリー'
   EMERGENCY STOP: 緊急停止
@@ -2374,6 +2378,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Klippy エラー
   Klippy Shutdowns: Klippy シャットダウン
+  LAYER: レイヤー
   LCARS System: LCARSシステム
   LED Controls: 'LEDコントロール'
   LED Effects: 'LEDエフェクト'
@@ -3521,6 +3526,7 @@ translations:
   Quiet: '静音'
   RAM: RAM
   RED ALERT: 緊急警告
+  REMAINING: 残り
   RFCOMM connect failed: RFCOMM 接続に失敗しました
   'RFCOMM connect failed: ': 'RFCOMM 接続に失敗しました: '
   RFID reader malfunction (left): RFID リーダーの異常（左）
@@ -3832,6 +3838,7 @@ translations:
   SETTINGS: 設定
   SHIPPED IMAGES: 付属画像
   SOFTWARE: ソフトウェア
+  SPEED: 速度
   SSH did not start although Root access is on: 'ルートアクセスがオンですが、SSHが起動しませんでした'
   STANDARD MACROS: 標準マクロ
   STARTUP: 起動

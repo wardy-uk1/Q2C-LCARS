@@ -123,10 +123,13 @@
   <translation tag="0 events queued" de="0 Ereignisse in Warteschlange" en="0 events queued" es="0 eventos en cola" fr="0 événement en file" it="0 eventi in coda" ja="待機中のイベントなし" pt="0 eventos na fila" ru="0 событий в очереди" zh="0 个事件已排队"/>
   <translation tag="0 slots" de="0 Slots" en="0 slots" es="0 ranuras" fr="0 emplacements" it="{0} Slot" ja="{0} スロット" pt="{0} Slots" ru="{0} Слотов" zh="{0} 个槽位"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" de="0,4-2mm Direct Drive, 4-6mm Bowden" en="0.4-2mm direct drive, 4-6mm bowden" es="0.4-2mm extrusión directa, 4-6mm bowden" fr="0.4-2mm entraînement direct, 4-6mm bowden" it="0,4-2mm direct drive, 4-6mm bowden" ja="0.4-2mm ダイレクトドライブ、4-6mm ボーデン" pt="0.4-2mm direct drive, 4-6mm bowden" ru="0.4-2мм для директа, 4-6мм для боудена" zh="直驱 0.4-2mm，远程挤出 4-6mm"/>
+  <translation tag="01 PRINT" de="01 DRUCK" en="01 PRINT" es="01 IMPRESIÓN" fr="01 IMPRESSION" it="01 STAMPA" ja="01 印刷" pt="01 IMPRESSÃO" ru="01 ПЕЧАТЬ" zh="01 打印"/>
   <translation tag="01 STATUS" de="01 STATUS" en="01 STATUS" es="01 ESTADO" fr="01 ÉTAT" it="01 STATO" ja="01 ステータス" pt="01 ESTADO" ru="01 СТАТУС" zh="01 状态"/>
+  <translation tag="02 HOME" de="02 HOME" en="02 HOME" es="02 INICIO" fr="02 ACCUEIL" it="02 HOME" ja="02 ホーム" pt="02 INÍCIO" ru="02 ГЛАВНАЯ" zh="02 主页"/>
   <translation tag="02 MOTION" de="02 BEWEGUNG" en="02 MOTION" es="02 MOVIMIENTO" fr="02 MOUVEMENT" it="02 MOVIMENTO" ja="02 移動" pt="02 MOVIMENTO" ru="02 ДВИЖЕНИЕ" zh="02 运动"/>
   <translation tag="03 TEMPS" de="03 TEMP" en="03 TEMPS" es="03 TEMP" fr="03 TEMP" it="03 TEMP" ja="03 温度" pt="03 TEMP" ru="03 ТЕМП" zh="03 温度"/>
   <translation tag="04 FILAMENT" de="04 FILAMENT" en="04 FILAMENT" es="04 FILAMENTO" fr="04 FILAMENT" it="04 FILAMENTO" ja="04 フィラメント" pt="04 FILAMENTO" ru="04 ФИЛАМЕНТ" zh="04 耗材"/>
+  <translation tag="04 TUNE" de="04 ABSTIMMEN" en="04 TUNE" es="04 AJUSTAR" fr="04 RÉGLER" it="04 REGOLA" ja="04 チューニング" pt="04 AJUSTAR" ru="04 НАСТРОЙКА" zh="04 调优"/>
   <translation tag="05 CONFIG" de="05 KONFIG" en="05 CONFIG" es="05 CONFIG" fr="05 CONFIG" it="05 CONFIG" ja="05 設定" pt="05 CONFIG" ru="05 НАСТР" zh="05 设置"/>
   <translation tag="0°" de="0°" en="0°" es="0°" fr="0°" it="0°" ja="0°" pt="0°" ru="0°" zh="0°"/>
   <translation tag="1 Hardware Issue" de="1 Hardware-Problem" en="1 Hardware Issue" es="1 problema de hardware" fr="1 problème matériel" it="1 problema hardware" ja="ハードウェアの問題 1 件" pt="1 problema de hardware" ru="1 проблема с оборудованием" zh="1 个硬件问题"/>
@@ -1392,6 +1395,7 @@
   <translation tag="E-Stop Confirmation" de="Notaus-Bestätigung" en="E-Stop Confirmation" es="Confirmación de Parada de Emergencia" fr="Confirmation arrêt d&apos;urgence" it="Conferma arresto emergenza" ja="緊急停止の確認" pt="Confirmação de Parada de Emergência" ru="Подтверждение аварийной остановки" zh="急停确认"/>
   <translation tag="EDDY CURRENT" de="EDDY CURRENT" en="EDDY CURRENT" es="EDDY CURRENT" fr="EDDY CURRENT" it="EDDY CURRENT" ja="EDDY CURRENT" pt="EDDY CURRENT" ru="EDDY CURRENT" zh="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" de="EEPROM-Fehler an der CFS-Einheit" en="EEPROM error on CFS unit" es="Error de EEPROM en la unidad CFS" fr="Erreur EEPROM sur l&apos;unité CFS" it="Errore EEPROM sull&apos;unità CFS" ja="CFS ユニットの EEPROM エラー" pt="Erro de EEPROM na unidade CFS" ru="Ошибка EEPROM в блоке CFS" zh="CFS 单元 EEPROM 错误"/>
+  <translation tag="ELAPSED" de="VERGANGEN" en="ELAPSED" es="TRANSCURRIDO" fr="ÉCOULÉ" it="TRASCORSO" ja="経過" pt="DECORRIDO" ru="ПРОШЛО" zh="已用时"/>
   <translation tag="ELECTRICITY" de="STROM" en="ELECTRICITY" es="ELECTRICIDAD" fr="ÉLECTRICITÉ" it="ELETTRICITÀ" ja="電気代" pt="ELETRICIDADE" ru="ЭЛЕКТРИЧЕСТВО" zh="电费"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" de="ELEKTRONIK &amp; ZUBEHÖR" en="ELECTRONICS &amp; ACCESSORIES" es="ELECTRÓNICA Y ACCESORIOS" fr="ÉLECTRONIQUE &amp; ACCESSOIRES" it="ELETTRONICA E ACCESSORI" ja="電子機器とアクセサリー" pt="ELETRÔNICA E ACESSÓRIOS" ru="ЭЛЕКТРОНИКА И АКСЕССУАРЫ" zh="电子设备与配件"/>
   <translation tag="EMERGENCY STOP" de="NOTAUS" en="EMERGENCY STOP" es="PARADA DE EMERGENCIA" fr="ARRÊT D&apos;URGENCE" it="ARRESTO EMERGENZA" ja="緊急停止" pt="PARADA DE EMERGÊNCIA" ru="АВАРИЙНАЯ ОСТАНОВКА" zh="紧急停止"/>
@@ -2339,6 +2343,7 @@
   <translation tag="Klipper: {}" de="Klipper: {}" en="Klipper: {}" es="Klipper: {}" fr="Klipper : {}" it="Klipper: {}" ja="Klipper: {}" pt="Klipper: {}" ru="Klipper: {}" zh="Klipper: {}"/>
   <translation tag="Klippy Errors" de="Klippy-Fehler" en="Klippy Errors" es="Errores de Klippy" fr="Erreurs Klippy" it="Errori Klippy" ja="Klippy エラー" pt="Erros do Klippy" ru="Ошибки Klippy" zh="Klippy 错误"/>
   <translation tag="Klippy Shutdowns" de="Klippy-Abschaltungen" en="Klippy Shutdowns" es="Apagados de Klippy" fr="Arrêts Klippy" it="Arresti Klippy" ja="Klippy シャットダウン" pt="Desligamentos do Klippy" ru="Отключения Klippy" zh="Klippy 关闭次数"/>
+  <translation tag="LAYER" de="SCHICHT" en="LAYER" es="CAPA" fr="COUCHE" it="STRATO" ja="レイヤー" pt="CAMADA" ru="СЛОЙ" zh="层"/>
   <translation tag="LCARS System" de="LCARS-System" en="LCARS System" es="Sistema LCARS" fr="Système LCARS" it="Sistema LCARS" ja="LCARSシステム" pt="Sistema LCARS" ru="Система LCARS" zh="LCARS 系统"/>
   <translation tag="LED Controls" de="LED-Steuerung" en="LED Controls" es="Controles LED" fr="Commandes LED" it="Controlli LED" ja="LEDコントロール" pt="Controles LED" ru="Управление LED" zh="LED 控制"/>
   <translation tag="LED Effects" de="LED-Effekte" en="LED Effects" es="Efectos LED" fr="Effets LED" it="Effetti LED" ja="LEDエフェクト" pt="Efeitos de LED" ru="Эффекты LED" zh="LED 灯效"/>
@@ -3492,6 +3497,7 @@
   <translation tag="Quiet" de="Leise" en="Quiet" es="Silencioso" fr="Silencieux" it="Silenzioso" ja="静音" pt="Silencioso" ru="Тихий" zh="安静"/>
   <translation tag="RAM" de="RAM" en="RAM" es="RAM" fr="RAM" it="RAM" ja="RAM" pt="RAM" ru="RAM" zh="RAM"/>
   <translation tag="RED ALERT" de="ROTER ALARM" en="RED ALERT" es="ALERTA ROJA" fr="ALERTE ROUGE" it="ALLARME ROSSO" ja="緊急警告" pt="ALERTA VERMELHO" ru="КРАСНАЯ ТРЕВОГА" zh="紧急警报"/>
+  <translation tag="REMAINING" de="VERBLEIBEND" en="REMAINING" es="RESTANTE" fr="RESTANT" it="RIMANENTE" ja="残り" pt="RESTANTE" ru="ОСТАЛОСЬ" zh="剩余"/>
   <translation tag="RFCOMM connect failed" de="RFCOMM-Verbindung fehlgeschlagen" en="RFCOMM connect failed" es="Error al conectar RFCOMM" fr="Échec de la connexion RFCOMM" it="Connessione RFCOMM fallita" ja="RFCOMM 接続に失敗しました" pt="Falha ao conectar RFCOMM" ru="Не удалось подключиться по RFCOMM" zh="RFCOMM 连接失败"/>
   <translation tag="RFCOMM connect failed: " de="RFCOMM-Verbindung fehlgeschlagen: " en="RFCOMM connect failed: " es="Error al conectar RFCOMM: " fr="Échec de la connexion RFCOMM : " it="Connessione RFCOMM fallita: " ja="RFCOMM 接続に失敗しました: " pt="Falha ao conectar RFCOMM: " ru="Не удалось подключиться по RFCOMM: " zh="RFCOMM 连接失败: "/>
   <translation tag="RFID reader malfunction (left)" de="Fehlfunktion des RFID-Lesers (links)" en="RFID reader malfunction (left)" es="Fallo del lector RFID (izquierdo)" fr="Dysfonctionnement du lecteur RFID (gauche)" it="Malfunzionamento del lettore RFID (sinistro)" ja="RFID リーダーの異常（左）" pt="Falha do leitor RFID (esquerdo)" ru="Неисправность RFID-считывателя (левый)" zh="RFID 读取器故障（左）"/>
@@ -3802,6 +3808,7 @@
   <translation tag="SETTINGS" de="EINSTELLUNGEN" en="SETTINGS" es="AJUSTES" fr="PARAMÈTRES" it="IMPOSTAZIONI" ja="設定" pt="CONFIGURAÇÕES" ru="НАСТРОЙКИ" zh="设置"/>
   <translation tag="SHIPPED IMAGES" de="MITGELIEFERTE BILDER" en="SHIPPED IMAGES" es="IMÁGENES INCLUIDAS" fr="IMAGES FOURNIES" it="IMMAGINI INCLUSE" ja="付属画像" pt="IMAGENS INCLUÍDAS" ru="ВСТРОЕННЫЕ ИЗОБРАЖЕНИЯ" zh="内置图片"/>
   <translation tag="SOFTWARE" de="SOFTWARE" en="SOFTWARE" es="SOFTWARE" fr="LOGICIEL" it="SOFTWARE" ja="ソフトウェア" pt="SOFTWARE" ru="ПО" zh="软件"/>
+  <translation tag="SPEED" de="TEMPO" en="SPEED" es="VELOCIDAD" fr="VITESSE" it="VELOCITÀ" ja="速度" pt="VELOCIDADE" ru="СКОРОСТЬ" zh="速度"/>
   <translation tag="SSH did not start although Root access is on" de="SSH wurde nicht gestartet, obwohl der Root-Zugriff aktiviert ist" en="SSH did not start although Root access is on" es="SSH no se inició aunque el acceso root está activado" fr="SSH n&apos;a pas démarré alors que l&apos;accès root est activé" it="SSH non si è avviato anche se l&apos;accesso root è attivo" ja="ルートアクセスがオンですが、SSHが起動しませんでした" pt="O SSH não iniciou, embora o acesso root esteja ativado" ru="SSH не запустился, хотя root-доступ включён" zh="Root 访问已开启，但 SSH 未能启动"/>
   <translation tag="STANDARD MACROS" de="STANDARD-MAKROS" en="STANDARD MACROS" es="MACROS ESTÁNDAR" fr="MACROS STANDARD" it="MACRO STANDARD" ja="標準マクロ" pt="MACROS PADRÃO" ru="СТАНДАРТНЫЕ МАКРОСЫ" zh="标准宏"/>
   <translation tag="STARTUP" de="START" en="STARTUP" es="INICIO" fr="DÉMARRAGE" it="AVVIO" ja="起動" pt="INICIALIZAÇÃO" ru="ЗАПУСК" zh="启动"/>

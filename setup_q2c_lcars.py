@@ -20,6 +20,11 @@ import urllib.request
 REPOSITORY = "wardy-uk1/Q2C-LCARS"
 API_URL = f"https://api.github.com/repos/{REPOSITORY}/releases?per_page=30"
 USER_AGENT = "Q2C-LCARS-setup/1.0"
+# QIDI firmware 01.01.02 and later log in as "qidi"; 1.1.x and older as "mks".
+DEFAULT_USERS = ("qidi", "mks")
+# ssh's own exit status when it cannot connect or log in; the remote command's
+# status is passed through otherwise.
+SSH_FAILED = 255
 VERSION_RE = re.compile(
     r"^v?[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
 )
@@ -86,8 +91,7 @@ def parse_args():
     )
     parser.add_argument(
         "--user",
-        default="mks",
-        help="SSH username (default: mks)",
+        help="SSH username (default: try qidi, then mks)",
     )
     parser.add_argument(
         "--version",
@@ -113,9 +117,10 @@ def main():
     if not valid_host(host):
         raise SetupError("Enter a valid printer hostname or IP address.")
 
-    user = args.user.strip()
-    if not USERNAME_RE.fullmatch(user):
-        raise SetupError("The SSH username contains unsupported characters.")
+    users = [args.user.strip()] if args.user else list(DEFAULT_USERS)
+    for user in users:
+        if not USERNAME_RE.fullmatch(user):
+            raise SetupError("The SSH username contains unsupported characters.")
 
     ssh = shutil.which("ssh")
     if not ssh:
@@ -148,9 +153,8 @@ def main():
         f"sh \"$tmp\" {quoted_args}"
     )
 
-    destination = f"{user}@{host}"
     print(f"\nRelease: {version}")
-    print(f"Printer: {destination}")
+    print(f"Printer: {host} (login: {' or '.join(users)})")
     print(f"Action:  {action}")
     print("SSH may ask you to verify the printer's host key or enter your SSH password.")
     if not args.yes:
@@ -159,17 +163,34 @@ def main():
             print("Cancelled; the printer was not changed.")
             return 0
 
-    try:
-        result = subprocess.run(
-            [ssh, "-tt", "-o", "ConnectTimeout=10", destination, remote_command],
-            check=False,
-        )
-    except OSError as exc:
-        raise SetupError(f"Could not start ssh: {exc}") from exc
+    returncode = SSH_FAILED
+    for index, user in enumerate(users):
+        destination = f"{user}@{host}"
+        print(f"\nLogging in as {destination}...")
+        try:
+            result = subprocess.run(
+                [ssh, "-tt", "-o", "ConnectTimeout=10", destination, remote_command],
+                check=False,
+            )
+        except OSError as exc:
+            raise SetupError(f"Could not start ssh: {exc}") from exc
+        returncode = result.returncode
+        # Only a failed login moves on: any other status came from the installer,
+        # which must not run a second time under another name.
+        if returncode != SSH_FAILED:
+            break
+        if index + 1 < len(users):
+            print(f"Could not log in as {user}; trying {users[index + 1]}.", file=sys.stderr)
 
-    if result.returncode:
-        print(f"\nThe remote command exited with status {result.returncode}.", file=sys.stderr)
-    return result.returncode
+    if returncode == SSH_FAILED:
+        print(
+            f"\nCould not log in to {host} as {' or '.join(users)}. Check the address, "
+            "that the printer is on, and the password.",
+            file=sys.stderr,
+        )
+    elif returncode:
+        print(f"\nThe remote command exited with status {returncode}.", file=sys.stderr)
+    return returncode
 
 
 if __name__ == "__main__":

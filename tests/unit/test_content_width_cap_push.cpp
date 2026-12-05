@@ -22,7 +22,9 @@
 #include "connection_state.h"
 #include "content_width_cap.h"
 #include "core/update_queue.h"
+#include "display_settings_manager.h"
 #include "helix-xml/src/xml/lv_xml.h"
+#include "lcars/lcars_format.h"
 #include "lvgl/lvgl.h"
 #include "panel_lifecycle.h"
 #include "printer_state.h"
@@ -86,6 +88,10 @@ class UltrawideFixture : public LVGLTestFixture {
         REQUIRE(cap_chrome_style() != nullptr);
         theme_manager_register_responsive_spacing(lv_display_get_default());
         NavigationManager::instance().init();
+        // Q2C-LCARS widens overlays over Home while LCARS is on; these cases
+        // pin the stock geometry beside the nav bar, so they run with it Off.
+        DisplaySettingsManager::instance().init_subjects();
+        DisplaySettingsManager::instance().set_lcars_style(helix::lcars::LcarsStyle::Off);
         // The panels share a container beside the nav bar, as in the app.
         panel_container_ = lv_obj_create(lv_screen_active());
         lv_obj_set_size(panel_container_, lv_pct(100), lv_pct(100));
