@@ -137,6 +137,8 @@ TEST_CASE_METHOD(LVGLTestFixture, "LCARS themes put solid black or white text on
     CHECK_FALSE(is_pole(theme_manager_get_contrast_adjusted_text(
         theme_manager_get_color("text"), theme_manager_get_color("primary"))));
     theme_manager_apply_theme(saved_theme, saved_dark);
+}
+
 TEST_CASE("LCARS sound set for each style", "[lcars]") {
     using helix::lcars::sound_for_style;
     REQUIRE(sound_for_style(LcarsStyle::Century24, "retro") == "lcars_24th_century");
