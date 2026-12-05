@@ -98,10 +98,13 @@ translations:
   0 events queued: 0 eventos en cola
   0 slots: 0 ranuras
   '0.4-2mm direct drive, 4-6mm bowden': '0.4-2mm extrusión directa, 4-6mm bowden'
+  01 PRINT: 01 IMPRESIÓN
   01 STATUS: 01 ESTADO
+  02 HOME: 02 INICIO
   02 MOTION: 02 MOVIMIENTO
   03 TEMPS: 03 TEMP
   04 FILAMENT: 04 FILAMENTO
+  04 TUNE: 04 AJUSTAR
   05 CONFIG: 05 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problema de hardware'
@@ -1413,6 +1416,7 @@ translations:
   E-Stop Confirmation: Confirmación de Parada de Emergencia
   EDDY CURRENT: EDDY CURRENT
   EEPROM error on CFS unit: Error de EEPROM en la unidad CFS
+  ELAPSED: TRANSCURRIDO
   ELECTRICITY: "ELECTRICIDAD"
   ELECTRONICS & ACCESSORIES: 'ELECTRÓNICA Y ACCESORIOS'
   EMERGENCY STOP: PARADA DE EMERGENCIA
@@ -2374,6 +2378,7 @@ translations:
   'Klipper: ': 'Klipper: '
   Klippy Errors: Errores de Klippy
   Klippy Shutdowns: Apagados de Klippy
+  LAYER: CAPA
   LCARS System: Sistema LCARS
   LED Controls: 'Controles LED'
   LED Effects: 'Efectos LED'
@@ -3520,6 +3525,7 @@ translations:
   Quick actions, calibration, speed: Acciones rápidas, calibración, velocidad
   Quiet: 'Silencioso'
   RAM: RAM
+  REMAINING: RESTANTE
   RFCOMM connect failed: Error al conectar RFCOMM
   'RFCOMM connect failed: ': 'Error al conectar RFCOMM: '
   RFID reader malfunction (left): Fallo del lector RFID (izquierdo)
@@ -3831,6 +3837,7 @@ translations:
   SETTINGS: AJUSTES
   SHIPPED IMAGES: IMÁGENES INCLUIDAS
   SOFTWARE: SOFTWARE
+  SPEED: VELOCIDAD
   SSH did not start although Root access is on: 'SSH no se inició aunque el acceso root está activado'
   STANDARD MACROS: MACROS ESTÁNDAR
   STARTUP: INICIO

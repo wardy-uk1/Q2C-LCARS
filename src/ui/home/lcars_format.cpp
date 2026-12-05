@@ -2,6 +2,8 @@
 
 #include "lcars/lcars_format.h"
 
+#include "ui_nav.h"
+
 #include "klippy_state.h"
 
 #include <cmath>
@@ -55,6 +57,17 @@ LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
     default:
         return any_heater_targeted ? LcarsState::Heating : LcarsState::Ready;
     }
+}
+
+bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name,
+                          bool over_print_status) {
+    if (style == LcarsStyle::Off) {
+        return false;
+    }
+    if (active_panel == static_cast<int>(PanelId::Home) || over_print_status) {
+        return true;
+    }
+    return overlay_name != nullptr && std::string(overlay_name) == "print_status_panel";
 }
 
 const char* state_label(LcarsState s) {

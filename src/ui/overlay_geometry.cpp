@@ -6,10 +6,12 @@
 // the ultrawide content width cap applied to overlays and main panels.
 
 #include "ui_breakpoint.h"
+#include "ui_nav.h"
 
 #include "content_width_cap.h"
 #include "helix-xml/src/xml/lv_xml_style.h"
 #include "layout_manager.h"
+#include "lcars/lcars_format.h"
 #include "lvgl/lvgl.h"
 #include "lvgl/src/core/lv_obj_private.h"       // obj->styles: LVGL has no style lookup
 #include "lvgl/src/core/lv_obj_style_private.h" // lv_obj_style_t fields
@@ -113,6 +115,28 @@ void ui_set_overlay_geometry(lv_obj_t* obj, bool is_destination) {
     const int32_t screen_height = screen ? lv_obj_get_height(screen) : 480;
     const bool portrait =
         helix::is_portrait_layout(helix::detect_layout_type(screen_width, screen_height));
+
+    // Q2C-LCARS: where the nav bar is hidden (LCARS Home) or replaced (LCARS
+    // Print Status), the overlay takes the whole width.
+    if (!portrait) {
+        lv_subject_t* style = lv_xml_get_subject(nullptr, "settings_lcars_style");
+        lv_subject_t* active = lv_xml_get_subject(nullptr, "active_panel");
+        const char* name = lv_obj_get_name(obj);
+        // Overlays are siblings, so the print status overlay (if built) is one.
+        lv_obj_t* print_status =
+            lv_obj_get_parent(obj)
+                ? lv_obj_find_by_name(lv_obj_get_parent(obj), "print_status_panel")
+                : nullptr;
+        const bool over_print_status =
+            print_status != nullptr && print_status != obj && helix::nav::is_in_stack(print_status);
+        if (style && active &&
+            helix::lcars::overlay_fills_screen(
+                static_cast<helix::lcars::LcarsStyle>(lv_subject_get_int(style)),
+                lv_subject_get_int(active), name, over_print_status)) {
+            lv_obj_set_width(obj, screen_width);
+            return;
+        }
+    }
 
     const char* name = is_destination ? "overlay_width_destination" : "overlay_width_transient";
     const char* width_str = lv_xml_get_const(nullptr, name);
