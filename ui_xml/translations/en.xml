@@ -87,10 +87,13 @@
   <translation tag="0 events queued" en="0 events queued"/>
   <translation tag="0 slots" en="0 slots"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" en="0.4-2mm direct drive, 4-6mm bowden"/>
+  <translation tag="01 PRINT" en="01 PRINT"/>
   <translation tag="01 STATUS" en="01 STATUS"/>
+  <translation tag="02 HOME" en="02 HOME"/>
   <translation tag="02 MOTION" en="02 MOTION"/>
   <translation tag="03 TEMPS" en="03 TEMPS"/>
   <translation tag="04 FILAMENT" en="04 FILAMENT"/>
+  <translation tag="04 TUNE" en="04 TUNE"/>
   <translation tag="05 CONFIG" en="05 CONFIG"/>
   <translation tag="0°" en="0°"/>
   <translation tag="1 Hardware Issue" en="1 Hardware Issue"/>
@@ -1347,6 +1350,7 @@
   <translation tag="E-Stop Confirmation" en="E-Stop Confirmation"/>
   <translation tag="EDDY CURRENT" en="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" en="EEPROM error on CFS unit"/>
+  <translation tag="ELAPSED" en="ELAPSED"/>
   <translation tag="ELECTRICITY" en="ELECTRICITY"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" en="ELECTRONICS &amp; ACCESSORIES"/>
   <translation tag="EMERGENCY STOP" en="EMERGENCY STOP"/>
@@ -2291,6 +2295,7 @@
   <translation tag="Klipper: {}" en="Klipper: {}"/>
   <translation tag="Klippy Errors" en="Klippy Errors"/>
   <translation tag="Klippy Shutdowns" en="Klippy Shutdowns"/>
+  <translation tag="LAYER" en="LAYER"/>
   <translation tag="LCARS System" en="LCARS System"/>
   <translation tag="LED Controls" en="LED Controls"/>
   <translation tag="LED Effects" en="LED Effects"/>
@@ -3431,6 +3436,8 @@
   <translation tag="Quick actions, calibration, speed" en="Quick actions, calibration, speed"/>
   <translation tag="Quiet" en="Quiet"/>
   <translation tag="RAM" en="RAM"/>
+  <translation tag="RED ALERT" en="RED ALERT"/>
+  <translation tag="REMAINING" en="REMAINING"/>
   <translation tag="RFCOMM connect failed" en="RFCOMM connect failed"/>
   <translation tag="RFCOMM connect failed: " en="RFCOMM connect failed: "/>
   <translation tag="RFID reader malfunction (left)" en="RFID reader malfunction (left)"/>
@@ -3741,6 +3748,7 @@
   <translation tag="SETTINGS" en="SETTINGS"/>
   <translation tag="SHIPPED IMAGES" en="SHIPPED IMAGES"/>
   <translation tag="SOFTWARE" en="SOFTWARE"/>
+  <translation tag="SPEED" en="SPEED"/>
   <translation tag="SSH did not start although Root access is on" en="SSH did not start although Root access is on"/>
   <translation tag="STANDARD MACROS" en="STANDARD MACROS"/>
   <translation tag="STARTUP" en="STARTUP"/>

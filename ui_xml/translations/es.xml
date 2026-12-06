@@ -87,10 +87,13 @@
   <translation tag="0 events queued" es="0 eventos en cola"/>
   <translation tag="0 slots" es="0 ranuras"/>
   <translation tag="0.4-2mm direct drive, 4-6mm bowden" es="0.4-2mm extrusión directa, 4-6mm bowden"/>
+  <translation tag="01 PRINT" es="01 IMPRESIÓN"/>
   <translation tag="01 STATUS" es="01 ESTADO"/>
+  <translation tag="02 HOME" es="02 INICIO"/>
   <translation tag="02 MOTION" es="02 MOVIMIENTO"/>
   <translation tag="03 TEMPS" es="03 TEMP"/>
   <translation tag="04 FILAMENT" es="04 FILAMENTO"/>
+  <translation tag="04 TUNE" es="04 AJUSTAR"/>
   <translation tag="05 CONFIG" es="05 CONFIG"/>
   <translation tag="0°" es="0°"/>
   <translation tag="1 Hardware Issue" es="1 problema de hardware"/>
@@ -1347,6 +1350,7 @@
   <translation tag="E-Stop Confirmation" es="Confirmación de Parada de Emergencia"/>
   <translation tag="EDDY CURRENT" es="EDDY CURRENT"/>
   <translation tag="EEPROM error on CFS unit" es="Error de EEPROM en la unidad CFS"/>
+  <translation tag="ELAPSED" es="TRANSCURRIDO"/>
   <translation tag="ELECTRICITY" es="ELECTRICIDAD"/>
   <translation tag="ELECTRONICS &amp; ACCESSORIES" es="ELECTRÓNICA Y ACCESORIOS"/>
   <translation tag="EMERGENCY STOP" es="PARADA DE EMERGENCIA"/>
@@ -2291,6 +2295,7 @@
   <translation tag="Klipper: {}" es="Klipper: {}"/>
   <translation tag="Klippy Errors" es="Errores de Klippy"/>
   <translation tag="Klippy Shutdowns" es="Apagados de Klippy"/>
+  <translation tag="LAYER" es="CAPA"/>
   <translation tag="LCARS System" es="Sistema LCARS"/>
   <translation tag="LED Controls" es="Controles LED"/>
   <translation tag="LED Effects" es="Efectos LED"/>
@@ -3431,6 +3436,8 @@
   <translation tag="Quick actions, calibration, speed" es="Acciones rápidas, calibración, velocidad"/>
   <translation tag="Quiet" es="Silencioso"/>
   <translation tag="RAM" es="RAM"/>
+  <translation tag="RED ALERT" es="ALERTA ROJA"/>
+  <translation tag="REMAINING" es="RESTANTE"/>
   <translation tag="RFCOMM connect failed" es="Error al conectar RFCOMM"/>
   <translation tag="RFCOMM connect failed: " es="Error al conectar RFCOMM: "/>
   <translation tag="RFID reader malfunction (left)" es="Fallo del lector RFID (izquierdo)"/>
@@ -3741,6 +3748,7 @@
   <translation tag="SETTINGS" es="AJUSTES"/>
   <translation tag="SHIPPED IMAGES" es="IMÁGENES INCLUIDAS"/>
   <translation tag="SOFTWARE" es="SOFTWARE"/>
+  <translation tag="SPEED" es="VELOCIDAD"/>
   <translation tag="SSH did not start although Root access is on" es="SSH no se inició aunque el acceso root está activado"/>
   <translation tag="STANDARD MACROS" es="MACROS ESTÁNDAR"/>
   <translation tag="STARTUP" es="INICIO"/>

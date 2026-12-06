@@ -12,7 +12,7 @@ Download [setup_q2c_lcars.py](https://raw.githubusercontent.com/wardy-uk1/Q2C-LC
 py setup_q2c_lcars.py
 ```
 
-On Linux or macOS, run `python3 setup_q2c_lcars.py`. The launcher asks for the printer's hostname or IP address (the SSH username defaults to `mks`), finds the newest published Q2C-LCARS release including beta releases, and runs that release's installer over SSH. You can pin a release with `--version v0.1.0-beta.1`, or restore the stock screen with `--uninstall`.
+On Linux or macOS, run `python3 setup_q2c_lcars.py`. The launcher asks for the printer's hostname or IP address (it logs in as `qidi`, the name on QIDI firmware 01.01.02 and later, and falls back to `mks` for older firmware; `--user` picks one), finds the newest published Q2C-LCARS release including beta releases, and runs that release's installer over SSH. You can pin a release with `--version v0.1.0-beta.1`, or restore the stock screen with `--uninstall`.
 
 OpenSSH may ask you to verify the printer's host key or enter your SSH password. The launcher does not save your password.
 

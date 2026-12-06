@@ -9,8 +9,10 @@
 #include "../lvgl_ui_test_fixture.h"
 #include "ams_state.h"
 #include "core/update_queue.h"
+#include "display_settings_manager.h"
 #include "filament_sensor_manager.h"
 #include "helix-xml/src/xml/lv_xml.h"
+#include "lcars/lcars_format.h"
 #include "printer_state.h"
 #include "test_helpers/print_status_panel_test_access.h"
 #include "widget_in_tree.h"
@@ -44,6 +46,10 @@ class PrintStatusPanelFixture : public LVGLUITestFixture {
     explicit PrintStatusPanelFixture(const std::function<std::shared_ptr<void>()>& before_create,
                                      bool drain_before_create = false) {
         heal_global_print_status_panel_subjects();
+        // Q2C-LCARS shows its own print body and widens the overlay while LCARS
+        // System is on; these cases pin the stock screen, so they run with it Off.
+        DisplaySettingsManager::instance().init_subjects();
+        DisplaySettingsManager::instance().set_lcars_style(helix::lcars::LcarsStyle::Off);
         if (before_create) {
             setup_ = before_create();
         }

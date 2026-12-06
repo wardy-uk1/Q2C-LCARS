@@ -263,6 +263,8 @@ void LcarsHomeController::register_callbacks() {
                              [](lv_event_t*) { nav::request_panel(PanelId::Settings); });
     lv_xml_register_event_cb(nullptr, "lcars_open_print_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::PrintSelect); });
+    lv_xml_register_event_cb(nullptr, "lcars_ps_home_cb",
+                             [](lv_event_t*) { nav::request_panel(PanelId::Home); });
 }
 
 } // namespace helix::lcars

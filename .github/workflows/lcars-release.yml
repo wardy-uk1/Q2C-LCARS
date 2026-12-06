@@ -8,8 +8,8 @@ name: Q2C-LCARS Release
 #
 # Every push to main publishes v1.3.<N> (N = commits on main, from
 # scripts/lcars_release_version.py) as a normal release, which the printer's
-# in-app updater offers on its default Stable channel. A manual run builds and
-# keeps the files as workflow artifacts only.
+# in-app updater offers on its default Stable channel. A manual run on main does
+# the same for the commit it runs on (nothing, if that release already exists).
 
 on:
   push:
@@ -125,7 +125,7 @@ jobs:
         retention-days: 14
 
     - name: Publish GitHub release
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/main'
       env:
         GH_TOKEN: ${{ github.token }}
         VERSION: ${{ steps.version.outputs.version }}

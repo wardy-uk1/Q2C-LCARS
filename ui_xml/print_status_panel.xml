@@ -43,7 +43,10 @@
     <!-- The Files action button opens print select mid-print so files can be
          browsed and managed (prestonbrown/helixscreen#1395). The E-stop lives
          on the navbar. -->
+    <!-- Q2C-LCARS: with LCARS System on, the LCARS print screen below takes the
+         whole overlay; the stock header and body stay built but hidden. -->
     <header_bar name="overlay_header" title="Print Status">
+      <bind_flag_if_not_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
       <header_bar-actions>
         <ui_button name="btn_files"
                    width="#button_height_sm" height="#button_height_sm" style_max_height="#header_button_height"
@@ -58,6 +61,7 @@
             style_pad_bottom="#space_md" style_pad_gap="0" scrollable="false">
       <!-- Disable content when printer not connected or klippy not ready -->
       <bind_state_if_not_eq subject="nav_buttons_enabled" state="disabled" ref_value="1"/>
+      <bind_flag_if_not_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
       <!-- Ultrawide: one row of columns (components/print_status_ultrawide_body.xml)
            in place of the tiles above a strip, which a screen this short stretches. -->
       <if cond="ui_is_ultrawide eq 1">
@@ -66,5 +70,8 @@
         <print_status_body name="print_status_body"/>
       </if>
     </lv_obj>
+    <lcars_print_status name="lcars_print_status" flex_grow="1">
+      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="2"/>
+    </lcars_print_status>
   </view>
 </component>
