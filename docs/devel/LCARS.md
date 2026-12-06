@@ -73,6 +73,11 @@ The stardate follows Replicator Ops: year, two-digit day, dot, two-digit month
 - **Footer:** after the state light and text, Klipper's latest message
   (`klipper_message`): its own reason while it is not running, else a print's pause
   or error reason, else the M117 display message.
+- **UPDATE pill:** while `update_status` is UpdateAvailable (2) a pill reading
+  `UPDATE <version>` takes the message line's place; tapping it opens the stock update
+  dialog (`show_update_notification`), whose Install button does the rest. Releases are
+  `v1.3.N`, N being the commit count on main (`scripts/lcars_release_version.py`),
+  published by `lcars-release.yml` on every push to main.
 
 ## Changing the art
 

@@ -4,6 +4,7 @@
 
 #include "ui_nav.h"
 #include "ui_overlay_temp_graph.h"
+#include "ui_update_notify_modal.h"
 
 #include "ams_backend.h"
 #include "ams_state.h"
@@ -288,6 +289,10 @@ void LcarsHomeController::register_callbacks() {
                              [](lv_event_t*) { nav::request_panel(PanelId::Settings); });
     lv_xml_register_event_cb(nullptr, "lcars_open_print_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::PrintSelect); });
+    // UPDATE pill: the stock update dialog (version, notes, Install); nothing
+    // installs without its button.
+    lv_xml_register_event_cb(nullptr, "lcars_update_cb",
+                             [](lv_event_t*) { helix::ui::show_update_notification(); });
     lv_xml_register_event_cb(nullptr, "lcars_ps_home_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::Home); });
 }

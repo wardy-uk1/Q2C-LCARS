@@ -204,7 +204,21 @@
                   bind_text="lcars_state_text" style_text_color="#text" style_margin_bottom="#space_xs"/>
       <text_small name="lcars_message"
                   width="0" flex_grow="1" bind_text="lcars_message_text" style_text_color="#warning" long_mode="dots"
-                  style_margin_bottom="#space_xs"/>
+                  style_margin_bottom="#space_xs">
+        <bind_flag_if_eq subject="update_status" flag="hidden" ref_value="2"/>
+      </text_small>
+      <!-- An update is ready: its pill takes the message line's place. Tapping it
+           opens the stock update dialog; nothing installs without its button. -->
+      <lv_obj name="lcars_update_btn"
+              width="0" height="40" flex_grow="1" style_bg_opa="255" style_radius="20" style_bg_color="#info"
+              style_border_width="0" style_pad_hor="#space_sm" style_pad_ver="0" style_layout="flex" flex_flow="row"
+              style_flex_main_place="center" style_flex_cross_place="center" style_pad_column="#space_xs"
+              clickable="true" scrollable="false">
+        <bind_flag_if_not_eq subject="update_status" flag="hidden" ref_value="2"/>
+        <text_small text="UPDATE" style_text_color="#screen_bg"/>
+        <text_small name="lcars_update_version" bind_text="update_new_version" style_text_color="#screen_bg"/>
+        <event_cb trigger="clicked" callback="lcars_update_cb"/>
+      </lv_obj>
       <lv_obj name="lcars_print_btn"
               width="104" height="40" style_bg_opa="255" style_radius="20" style_bg_color="#warning"
               style_border_width="0" style_pad_all="0" clickable="true" scrollable="false">

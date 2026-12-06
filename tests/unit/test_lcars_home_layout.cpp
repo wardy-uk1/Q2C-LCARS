@@ -8,10 +8,9 @@
 #include "system/update_checker.h"
 
 #include <cstdlib>
+#include <string>
 
 #include "../catch_amalgamated.hpp"
-
-#include <string>
 
 using namespace helix;
 using namespace helix::lcars;
@@ -112,7 +111,8 @@ TEST_CASE_METHOD(LcarsLayoutFixture, "LCARS Home shows an UPDATE pill only when 
     lv_obj_update_layout(root);
     lv_obj_t* pill = find(root, "lcars_update_btn");
     REQUIRE_FALSE(lv_obj_has_flag(pill, LV_OBJ_FLAG_HIDDEN));
-    REQUIRE(lv_obj_has_flag(find(root, "lcars_message"), LV_OBJ_FLAG_HIDDEN)); // the pill takes its place
+    REQUIRE(lv_obj_has_flag(find(root, "lcars_message"),
+                            LV_OBJ_FLAG_HIDDEN)); // the pill takes its place
     REQUIRE(std::string(lv_label_get_text(find(root, "lcars_update_version"))) == "1.3.57");
     // A real button, inside the footer and clear of PRINT.
     REQUIRE(lv_obj_get_height(pill) >= 40);
