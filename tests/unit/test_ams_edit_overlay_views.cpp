@@ -36,6 +36,7 @@
 #include "filament_op_dispatch.h"
 #include "lane_source_store.h"
 #include "lane_spool_history.h"
+#include "lcars/lcars_format.h"
 #include "moonraker_api_mock.h"
 #include "moonraker_client_mock.h"
 #include "printer_state.h"
@@ -413,6 +414,14 @@ void close_editor_overlay() {
 /// Closes an editor a test left open (a failed REQUIRE ends the test before
 /// its own close), so the next test never inherits a live session.
 struct EditorFixture : LVGLUITestFixture {
+    helix::lcars::LcarsStyle lcars_was_ = helix::lcars::LcarsStyle::Off;
+    // Q2C-LCARS narrows overlays beside its sidebar; these cases pin the stock
+    // geometry beside the nav bar, so they run with LCARS Off.
+    EditorFixture() {
+        DisplaySettingsManager::instance().init_subjects();
+        lcars_was_ = DisplaySettingsManager::instance().get_lcars_style();
+        DisplaySettingsManager::instance().set_lcars_style(helix::lcars::LcarsStyle::Off);
+    }
     ~EditorFixture() override {
         auto& overlay = get_ams_edit_overlay();
         lv_obj_t* root = overlay.get_root();
@@ -420,6 +429,7 @@ struct EditorFixture : LVGLUITestFixture {
             AmsEditOverlayViewTestAccess(overlay).drop_completion();
             close_editor_overlay();
         }
+        DisplaySettingsManager::instance().set_lcars_style(lcars_was_);
     }
 };
 
