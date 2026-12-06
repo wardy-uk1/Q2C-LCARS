@@ -17,10 +17,11 @@ Every other screen keeps its HelixScreen layout and takes the LCARS colours from
 |------|------|
 | `ui_xml/lcars_home.xml` | The layout: elbow menu, header with stardate, printer drawing with callouts, filament slots, footer with state and PRINT |
 | `ui_xml/home_panel.xml` | Shows `lcars_home` or the tile grid (`home_grid_wrap`) by `settings_lcars_style` |
-| `ui_xml/app_layout.xml` | Hides the nav bar on Home while LCARS is on |
+| `ui_xml/app_layout.xml` | Hides the nav bar while LCARS is on; `lcars_sidebar_gap` keeps 142px free beside every panel but Home |
+| `ui_xml/components/lcars_sidebar.xml`, `src/ui/home/lcars_sidebar.cpp` | The LCARS sidebar beside every screen opened from LCARS Home (top layer), current block outlined |
 | `ui_xml/components/lcars_print_status.xml` | LCARS Print Status: elbow menu (HOME, TEMPS, TUNE), file and percent, readouts, PAUSE/RESUME and STOP pills bound to the stock controls |
 | `ui_xml/print_status_panel.xml` | Shows `lcars_print_status` or the stock header and body by `settings_lcars_style` |
-| `src/ui/overlay_geometry.cpp` | Widens overlays to the full screen where the nav bar is hidden (`overlay_fills_screen`) |
+| `src/ui/overlay_geometry.cpp` | Sizes overlays by `overlay_fit`: beside the sidebar, or full screen for Print Status and what opens over it |
 | `assets/config/sounds/lcars_24th_century.json`, `lcars_25th_century.json` | The chirp sets `LcarsThemeSync` switches to with the style |
 | `ui_xml/settings_display_overlay.xml` | The "LCARS System" dropdown row |
 | `include/lcars/lcars_format.h` | `LcarsStyle`, `LcarsState`, stardate and temperature formatting |
@@ -42,9 +43,22 @@ are theme tokens, so the theme decides each style's palette, and bar thickness s
 `bind_style_if_eq` on `settings_lcars_style`.
 
 Print Status keeps every stock subject and callback: the LCARS body only rebinds them, so
-Pause/Resume and Stop keep their confirmations. Overlays are normally inset by the nav
-bar's width; with the bar hidden (LCARS Home, and Print Status while LCARS is on) they
-fill the screen, and the E-stop stays on the top layer over the bottom-left elbow.
+Pause/Resume and Stop keep their confirmations. Print Status, and what opens over it
+(Tune, Temps), fill the screen; the E-stop stays on the top layer over the bottom-left
+elbow.
+
+## The sidebar beside other screens
+
+With LCARS on, every screen opened from LCARS Home keeps the full LCARS menu on its left:
+panels sit right of `lcars_sidebar_gap` in `app_layout.xml`, overlays are sized by
+`overlay_fit` to the screen width less `kSidebarWidth` (142). The menu itself is
+`lcars_sidebar` on the top layer, at its back (under the E-stop and pop-ups), because an
+overlay's backdrop is a snapshot of the screen: the Home menu behind it could not be
+tapped. `LcarsSidebar` shows it (`sidebar_visible`) anywhere but plain Home and Print
+Status, and outlines the block of the screen you are on (`sidebar_block_for`, from
+`active_panel` and `nav_top_overlay`, the top overlay's name NavigationManager
+publishes). A block jumps straight to its screen: overlays close first, so screens
+never stack.
 
 The stardate follows Replicator Ops: year, two-digit day, dot, two-digit month
 (2 Dec 2026 is `202602.12`).

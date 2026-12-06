@@ -30,14 +30,31 @@ std::string format_temp_callout(int temp_deci, int target_deci, bool available);
 LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
                         bool any_heater_targeted);
 
-/// Whether an overlay opened now takes the whole screen width instead of leaving
-/// room for the nav bar: true while LCARS is on over Home (which has no nav bar),
-/// for the print status overlay, which brings its own LCARS elbow menu, and for
-/// anything opened over it (Tune, Temps), wherever the print was started from.
+/// Width of the LCARS sidebar column, gap included: what it leaves the
+/// screens beside it is the screen width minus this.
+inline constexpr int kSidebarWidth = 142;
+
+/// How an overlay opened now is sized.
+enum class OverlayFit {
+    Stock,         ///< LCARS Off: beside the stock nav bar
+    FullScreen,    ///< LCARS Print Status, and what opens over it (Tune, Temps)
+    BesideSidebar, ///< everything else: right of the LCARS sidebar
+};
+
 /// @param active_panel a PanelId value; @param overlay_name the overlay's widget name
 /// @param over_print_status the print status overlay sits below this one
-bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name,
-                          bool over_print_status = false);
+OverlayFit overlay_fit(LcarsStyle style, int active_panel, const char* overlay_name,
+                       bool over_print_status = false);
+
+/// The LCARS menu block of the screen showing (2 MOTION, 3 TEMPS, 4 FILAMENT,
+/// 5 CONFIG), or 0 for a screen with none. The top overlay wins over the panel.
+/// @param active_panel a PanelId value; @param top_overlay its widget name, or ""
+int sidebar_block_for(int active_panel, const char* top_overlay);
+
+/// Whether the LCARS sidebar shows: LCARS on, landscape, and anywhere but plain
+/// Home (which has its own menu) and Print Status (which brings its own).
+bool sidebar_visible(LcarsStyle style, bool portrait, int active_panel, const char* top_overlay,
+                     bool print_status_open);
 
 /// The footer word for @p s: "READY", "HEATING", ... (a translation key).
 const char* state_label(LcarsState s);

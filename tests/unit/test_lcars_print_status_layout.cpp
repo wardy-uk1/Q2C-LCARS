@@ -16,23 +16,22 @@
 using namespace helix;
 using namespace helix::lcars;
 
-TEST_CASE("LCARS overlays fill the screen where the nav bar is hidden", "[lcars]") {
+TEST_CASE("LCARS overlays sit beside the sidebar; Print Status fills the screen", "[lcars]") {
     const int home = static_cast<int>(PanelId::Home);
     const int settings = static_cast<int>(PanelId::Settings);
     // LCARS Off: stock geometry everywhere.
-    REQUIRE_FALSE(overlay_fills_screen(LcarsStyle::Off, home, "motion_panel"));
-    REQUIRE_FALSE(overlay_fills_screen(LcarsStyle::Off, settings, "print_status_panel"));
-    // LCARS Home has no nav bar, so any overlay over it covers the whole screen.
-    REQUIRE(overlay_fills_screen(LcarsStyle::Century24, home, "motion_panel"));
-    REQUIRE(overlay_fills_screen(LcarsStyle::Century25, home, nullptr));
-    // LCARS Print Status brings its own elbow menu wherever it opens.
-    REQUIRE(overlay_fills_screen(LcarsStyle::Century24, settings, "print_status_panel"));
-    // Other overlays over a stock panel keep room for its nav bar.
-    REQUIRE_FALSE(overlay_fills_screen(LcarsStyle::Century24, settings, "motion_panel"));
-    // Tune or Temps opened from LCARS Print Status covers it whole, whatever
-    // panel the print was started from; with LCARS Off it stays inset.
-    REQUIRE(overlay_fills_screen(LcarsStyle::Century24, settings, "print_tune_panel", true));
-    REQUIRE_FALSE(overlay_fills_screen(LcarsStyle::Off, settings, "print_tune_panel", true));
+    REQUIRE(overlay_fit(LcarsStyle::Off, home, "motion_panel") == OverlayFit::Stock);
+    REQUIRE(overlay_fit(LcarsStyle::Off, settings, "print_status_panel") == OverlayFit::Stock);
+    // LCARS on: overlays open beside the LCARS sidebar, over Home or a panel.
+    REQUIRE(overlay_fit(LcarsStyle::Century24, home, "motion_panel") == OverlayFit::BesideSidebar);
+    REQUIRE(overlay_fit(LcarsStyle::Century25, settings, nullptr) == OverlayFit::BesideSidebar);
+    // LCARS Print Status brings its own elbow menu, and what opens over it
+    // (Tune, Temps) covers it whole.
+    REQUIRE(overlay_fit(LcarsStyle::Century24, settings, "print_status_panel") ==
+            OverlayFit::FullScreen);
+    REQUIRE(overlay_fit(LcarsStyle::Century24, settings, "print_tune_panel", true) ==
+            OverlayFit::FullScreen);
+    REQUIRE(overlay_fit(LcarsStyle::Off, settings, "print_tune_panel", true) == OverlayFit::Stock);
 }
 
 namespace {

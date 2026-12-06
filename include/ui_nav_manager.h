@@ -936,6 +936,10 @@ class NavigationManager {
 
     // Overlay backdrop visibility subject (for modal dimming)
     helix::Subject overlay_backdrop_visible_subject_{};
+    /// Widget name of the top overlay ("" with none), set wherever the top
+    /// overlay changes (publish_top_overlay); the LCARS sidebar follows it.
+    mutable helix::Subject nav_top_overlay_subject_{};
+    mutable char nav_top_overlay_buf_[64] = {};
 
     // Shutdown flag — overlays should skip destructive actions (e.g. ABORT)
     bool shutting_down_ = false;

@@ -26,9 +26,16 @@
     <bind_style_if_not_eq name="app_layout_landscape" subject="ui_is_portrait" ref_value="1"/>
     <!-- Navigation bar: leading edge in landscape, bottom in portrait -->
     <navigation_bar name="navbar">
-      <!-- Q2C-LCARS: the elbow menu replaces the nav bar on Home -->
-      <bind_flag_if cond="active_panel eq 0 and settings_lcars_style ne 2" flag="hidden"/>
+      <!-- Q2C-LCARS: the LCARS menu replaces the nav bar (on Home in either
+           orientation; in landscape, the LCARS sidebar on every other panel) -->
+      <bind_flag_if cond="settings_lcars_style ne 2 and (active_panel eq 0 or ui_is_portrait eq 0)" flag="hidden"/>
     </navigation_bar>
+    <!-- Q2C-LCARS: room for the LCARS sidebar (top layer) beside every panel but Home -->
+    <lv_obj name="lcars_sidebar_gap"
+            width="142" height="100%" style_bg_opa="0" style_border_width="0" style_pad_all="0" clickable="false"
+            scrollable="false">
+      <bind_flag_if cond="settings_lcars_style eq 2 or active_panel eq 0 or ui_is_portrait eq 1" flag="hidden"/>
+    </lv_obj>
     <!-- Content area. flex_grow owns the shell's main axis in either flow, so
          each 100% only ever resolves on the cross axis. -->
     <lv_obj name="content_area"

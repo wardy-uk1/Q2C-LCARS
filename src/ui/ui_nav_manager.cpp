@@ -44,6 +44,7 @@ using helix::ui::observe;
 #include <atomic>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <utility>
 #include <vector>
 
@@ -620,6 +621,8 @@ void NavigationManager::init() {
     // Overlay backdrop starts hidden
     UI_MANAGED_SUBJECT_INT(overlay_backdrop_visible_subject_, 0, "overlay_backdrop_visible",
                            subjects_);
+    UI_MANAGED_SUBJECT_STRING(nav_top_overlay_subject_, nav_top_overlay_buf_, "", "nav_top_overlay",
+                              subjects_);
 
     active_panel_observer_ = observe<int>(
         &active_panel_subject_, this,
@@ -1069,6 +1072,15 @@ void NavigationManager::publish_top_overlay() const {
             lc = pit->second;
         }
         id = helix::overlay_telemetry_id(lv_obj_get_name(top), lc ? lc->get_name() : nullptr);
+    }
+    if (subjects_initialized_) {
+        const char* top_name = (panel_stack_.size() > 1 && panel_stack_.back())
+                                   ? lv_obj_get_name(panel_stack_.back())
+                                   : nullptr;
+        const char* name = top_name ? top_name : "";
+        if (std::strcmp(lv_subject_get_string(&nav_top_overlay_subject_), name) != 0) {
+            lv_subject_set_string(&nav_top_overlay_subject_, name);
+        }
     }
     helix::telemetry_context::set_top_overlay(std::move(id));
 }

@@ -59,15 +59,47 @@ LcarsState derive_state(bool connected, int klippy_state, PrintState lifecycle,
     }
 }
 
-bool overlay_fills_screen(LcarsStyle style, int active_panel, const char* overlay_name,
-                          bool over_print_status) {
+OverlayFit overlay_fit(LcarsStyle style, int active_panel, const char* overlay_name,
+                       bool over_print_status) {
+    (void)active_panel;
     if (style == LcarsStyle::Off) {
+        return OverlayFit::Stock;
+    }
+    const bool is_print_status =
+        overlay_name != nullptr && std::string(overlay_name) == "print_status_panel";
+    if (is_print_status || over_print_status) {
+        return OverlayFit::FullScreen;
+    }
+    return OverlayFit::BesideSidebar;
+}
+
+int sidebar_block_for(int active_panel, const char* top_overlay) {
+    const std::string top = top_overlay ? top_overlay : "";
+    if (top == "motion_panel") {
+        return 2;
+    }
+    if (top == "temp_graph_overlay") {
+        return 3;
+    }
+    if (!top.empty()) {
+        return 0;
+    }
+    if (active_panel == static_cast<int>(PanelId::Filament)) {
+        return 4;
+    }
+    if (active_panel == static_cast<int>(PanelId::Settings)) {
+        return 5;
+    }
+    return 0;
+}
+
+bool sidebar_visible(LcarsStyle style, bool portrait, int active_panel, const char* top_overlay,
+                     bool print_status_open) {
+    if (style == LcarsStyle::Off || portrait || print_status_open) {
         return false;
     }
-    if (active_panel == static_cast<int>(PanelId::Home) || over_print_status) {
-        return true;
-    }
-    return overlay_name != nullptr && std::string(overlay_name) == "print_status_panel";
+    const bool overlay_open = top_overlay != nullptr && top_overlay[0] != '\0';
+    return active_panel != static_cast<int>(PanelId::Home) || overlay_open;
 }
 
 const char* state_label(LcarsState s) {

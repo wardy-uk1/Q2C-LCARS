@@ -25,6 +25,7 @@
 #include "first_run_tour.h"
 #include "input_settings_manager.h"
 #include "lcars/lcars_home_controller.h"
+#include "lcars/lcars_sidebar.h"
 #include "lcars/lcars_theme_sync.h"
 #include "lock_manager.h"
 #include "panel_widget_config.h"
@@ -166,6 +167,8 @@ void HomePanel::init_subjects() {
     lcars_ = std::make_unique<helix::lcars::LcarsHomeController>(printer_state_);
     lcars_->init_subjects();
     helix::lcars::LcarsHomeController::register_callbacks();
+    helix::lcars::LcarsSidebar::instance().init_subjects();
+    helix::lcars::LcarsSidebar::register_callbacks();
 
     // Self-register cleanup — ensures deinit runs before lv_deinit(). The hook
     // peeks: an absent panel has no subjects to deinit, and building one here
@@ -200,6 +203,7 @@ void HomePanel::deinit_subjects() {
     }
 
     helix::lcars::LcarsThemeSync::instance().detach();
+    helix::lcars::LcarsSidebar::instance().detach();
     lcars_.reset();
 
     // SubjectManager handles all reset() calls via RAII
@@ -932,6 +936,7 @@ void HomePanel::setup(lv_obj_t* panel, lv_obj_t* parent_screen) {
         lcars_->attach();
     }
     helix::lcars::LcarsThemeSync::instance().attach();
+    helix::lcars::LcarsSidebar::instance().attach();
 
     // Deliberately minimal: the carousel and widget-config-dependent wiring
     // are deferred to finalize_setup() so they run after the first-run wizard

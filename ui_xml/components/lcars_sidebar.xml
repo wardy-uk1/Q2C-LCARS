@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Q2C-LCARS sidebar: LCARS Home's elbow menu, kept beside every screen opened
+     from it. LcarsSidebar puts it on the top layer and drives lcars_sidebar_visible
+     and lcars_sidebar_block (the screen you are on). Same art and block geometry as
+     lcars_home.xml's menu, so moving between the two never shifts a pixel. -->
+<component>
+  <styles>
+    <style name="block_24" radius="0"/>
+    <style name="block_25" radius="6"/>
+    <!-- The block of the screen you are on. Borders are bound, never inline on a
+         block: an inline style would outrank both. -->
+    <style name="current" border_width="3" border_color="#text"/>
+    <style name="not_current" border_width="0"/>
+  </styles>
+  <view name="lcars_sidebar"
+        extends="lv_obj" width="140" height="100%" x="0" y="0" style_pad_all="0" style_border_width="0" style_radius="0"
+        style_bg_opa="0" scrollable="false">
+    <bind_flag_if_eq subject="lcars_sidebar_visible" flag="hidden" ref_value="0"/>
+    <lv_image x="0" y="0" src="lcars_24th_elbow_top">
+      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="1"/>
+    </lv_image>
+    <lv_image x="0" y="0" src="lcars_25th_elbow_top">
+      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
+    </lv_image>
+    <!-- 01 STATUS, inside the top elbow: back to LCARS Home -->
+    <lv_obj name="lcars_sb_status"
+            width="140" height="48" x="0" y="0" style_pad_all="0" style_border_width="0" style_bg_opa="0"
+            clickable="true" scrollable="false">
+      <text_small text="01 STATUS" x="8" y="30" style_text_color="#screen_bg"/>
+      <event_cb trigger="clicked" callback="lcars_sb_status_cb"/>
+    </lv_obj>
+    <lv_obj width="104"
+            height="172" x="0" y="50" style_pad_all="0" style_pad_row="#space_xs" style_border_width="0"
+            style_bg_opa="0" style_layout="flex" flex_flow="column" scrollable="false">
+      <lv_obj name="lcars_sb_motion"
+              width="100%" height="40" style_bg_opa="255" style_bg_color="#secondary" style_pad_all="#space_xs"
+              clickable="true" scrollable="false">
+        <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+        <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+        <bind_style_if_eq name="current" subject="lcars_sidebar_block" ref_value="2"/>
+        <bind_style_if_not_eq name="not_current" subject="lcars_sidebar_block" ref_value="2"/>
+        <text_small text="02 MOTION" align="bottom_right" style_text_color="#screen_bg"/>
+        <event_cb trigger="clicked" callback="lcars_sb_motion_cb"/>
+      </lv_obj>
+      <lv_obj name="lcars_sb_temps"
+              width="100%" height="40" style_bg_opa="255" style_bg_color="#tertiary" style_pad_all="#space_xs"
+              clickable="true" scrollable="false">
+        <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+        <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+        <bind_style_if_eq name="current" subject="lcars_sidebar_block" ref_value="3"/>
+        <bind_style_if_not_eq name="not_current" subject="lcars_sidebar_block" ref_value="3"/>
+        <text_small text="03 TEMPS" align="bottom_right" style_text_color="#screen_bg"/>
+        <event_cb trigger="clicked" callback="lcars_sb_temps_cb"/>
+      </lv_obj>
+      <lv_obj name="lcars_sb_filament"
+              width="100%" height="40" style_bg_opa="255" style_bg_color="#primary" style_pad_all="#space_xs"
+              clickable="true" scrollable="false">
+        <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+        <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+        <bind_style_if_eq name="current" subject="lcars_sidebar_block" ref_value="4"/>
+        <bind_style_if_not_eq name="not_current" subject="lcars_sidebar_block" ref_value="4"/>
+        <text_small text="04 FILAMENT" align="bottom_right" style_text_color="#screen_bg"/>
+        <event_cb trigger="clicked" callback="lcars_sb_filament_cb"/>
+      </lv_obj>
+      <lv_obj name="lcars_sb_config"
+              width="100%" height="40" style_bg_opa="255" style_bg_color="#info" style_pad_all="#space_xs"
+              clickable="true" scrollable="false">
+        <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+        <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+        <bind_style_if_eq name="current" subject="lcars_sidebar_block" ref_value="5"/>
+        <bind_style_if_not_eq name="not_current" subject="lcars_sidebar_block" ref_value="5"/>
+        <text_small text="05 CONFIG" align="bottom_right" style_text_color="#screen_bg"/>
+        <event_cb trigger="clicked" callback="lcars_sb_config_cb"/>
+      </lv_obj>
+    </lv_obj>
+    <lv_image x="0" y="224" src="lcars_24th_elbow_bottom">
+      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="1"/>
+    </lv_image>
+    <lv_image x="0" y="224" src="lcars_25th_elbow_bottom">
+      <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
+    </lv_image>
+  </view>
+</component>

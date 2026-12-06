@@ -1046,4 +1046,5 @@ src/rendering/baked_art.cpp
 src/rendering/toolhead_art.cpp
 src/ui/home/lcars_format.cpp
 src/ui/home/lcars_home_controller.cpp
+src/ui/home/lcars_sidebar.cpp
 src/ui/theme/lcars_theme_sync.cpp
