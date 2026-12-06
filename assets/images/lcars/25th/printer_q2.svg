@@ -2,7 +2,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Original artwork for Q2C-LCARS. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="150" viewBox="0 0 180 150">
-  <g fill="none" stroke="#8FA8C8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Chassis on the right (x 56..176, middle 116); leader lines run left to the
+       NOZ/BED/CHM readouts the XML places at x 2. -->
+  <g fill="none" stroke="#8FA8C8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" transform="translate(52,0)">
     <rect x="4" y="4" width="120" height="132" rx="8"/>
     <line x1="4" y1="18" x2="124" y2="18"/>
     <rect x="14" y="26" width="100" height="92" rx="4"/>
@@ -16,8 +18,8 @@
     <line x1="104" y1="140" x2="114" y2="140"/>
   </g>
   <g fill="none" stroke="#5B8FD9" stroke-width="1">
-    <polyline points="114,32 140,32 178,32"/>
-    <polyline points="68,62 140,62 178,62"/>
-    <polyline points="104,103 140,103 178,103"/>
+    <polyline points="2,32 40,32 66,32"/>
+    <polyline points="2,62 40,62 112,62"/>
+    <polyline points="2,103 40,103 76,103"/>
   </g>
 </svg>

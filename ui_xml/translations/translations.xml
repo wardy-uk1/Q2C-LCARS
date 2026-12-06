@@ -4972,6 +4972,7 @@
   <translation tag="UI Sounds" de="UI-Töne" en="UI Sounds" es="Sonidos de interfaz" fr="Sons de l&apos;interface" it="Suoni interfaccia" ja="UIサウンド" pt="Sons da Interface" ru="Звуки интерфейса" zh="界面声音"/>
   <translation tag="UI scale applies after restart" de="UI-Skalierung gilt nach Neustart" en="UI scale applies after restart" es="La escala de interfaz se aplica tras reiniciar" fr="L&apos;échelle de l&apos;interface sera effective après redémarrage" it="La scala dell&apos;interfaccia è attiva dopo il riavvio" ja="UI スケールは再起動後に適用されます" pt="A escala da interface aplica-se após reiniciar" ru="Масштаб интерфейса применяется после перезапуска" zh="界面缩放将在重启后生效"/>
   <translation tag="UNLOAD" de="ENTLADEN" en="UNLOAD" es="DESCARGAR" fr="DÉCHARGER" it="SCARICA" ja="アンロード" pt="DESCARREGAR" ru="ВЫГРУЗИТЬ" zh="卸载"/>
+  <translation tag="UPDATE" de="UPDATE" en="UPDATE" es="ACTUALIZAR" fr="MISE À JOUR" it="AGGIORNA" ja="更新" pt="ATUALIZAR" ru="ОБНОВИТЬ" zh="更新"/>
   <translation tag="USB" de="USB" en="USB" es="USB" fr="USB" it="USB" ja="USB" pt="USB" ru="USB" zh="USB"/>
   <translation tag="USB DEVICES" de="USB-GERÄTE" en="USB DEVICES" es="DISPOSITIVOS USB" fr="APPAREILS USB" it="DISPOSITIVI USB" ja="USBデバイス" pt="DISPOSITIVOS USB" ru="USB-УСТРОЙСТВА" zh="USB 设备"/>
   <translation tag="USB drive connected" de="USB-Laufwerk verbunden" en="USB drive connected" es="Unidad USB conectada" fr="Clé USB connectée" it="Unità USB connessa" ja="USB ドライブが接続されました" pt="Unidade USB conectada" ru="USB-накопитель подключён" zh="U 盘已连接"/>

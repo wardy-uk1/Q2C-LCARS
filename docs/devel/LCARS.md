@@ -92,6 +92,22 @@ The stardate follows Replicator Ops: year, two-digit day, dot, two-digit month
   itself while LCARS is on; it stays in Settings. It installs into the printer's own
   Moonraker, which QIDI's software also relies on.
 
+## Home header, body and footer
+
+- **Header:** `<PRINTER NAME> - STATUS` on the left (`header_text`), and on the right
+  `STARDATE 202605.12 · 15:31` (`format_stardate_line`), refreshed each minute.
+- **Body:** the printer chassis sits on the body's centre line. The drawing is 180x150
+  with the chassis at x 56..176 and leader lines running left to the NOZ/BED/CHM
+  readouts at x 2; the QIDI Box slots take the 102px on the right.
+- **Footer:** after the state light and text, Klipper's latest message
+  (`klipper_message`): its own reason while it is not running, else a print's pause
+  or error reason, else the M117 display message.
+- **UPDATE pill:** while `update_status` is UpdateAvailable (2) a pill reading
+  `UPDATE <version>` takes the message line's place; tapping it opens the stock update
+  dialog (`show_update_notification`), whose Install button does the rest. Releases are
+  `v1.3.N`, N being the commit count on main (`scripts/lcars_release_version.py`),
+  published by `lcars-release.yml` on every push to main.
+
 ## Changing the art
 
 Edit the SVG, then render and convert:
@@ -101,7 +117,7 @@ rsvg-convert assets/images/lcars/24th/elbow_top.svg -o /tmp/elbow_top.png
 python3 scripts/LVGLImage.py --ofmt BIN --cf ARGB8888 -o assets/images/lcars/24th /tmp/elbow_top.png
 ```
 
-Elbows are 140x48 and the drawing 180x150; the XML positions assume those sizes.
+Elbows are 140x48 and the drawing 180x150 (chassis at x 56..176); the XML positions assume those sizes.
 
 ## Tests
 

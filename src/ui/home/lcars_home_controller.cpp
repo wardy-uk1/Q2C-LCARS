@@ -4,6 +4,7 @@
 
 #include "ui_nav.h"
 #include "ui_overlay_temp_graph.h"
+#include "ui_update_notify_modal.h"
 
 #include "ams_backend.h"
 #include "ams_state.h"
@@ -64,7 +65,7 @@ std::string header_text(const std::string& printer_name) {
     for (char& ch : name) {
         ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
     }
-    return name + " - OPS STATUS";
+    return name + " - STATUS";
 }
 
 LcarsHomeController::LcarsHomeController(PrinterState& printer) : printer_(printer) {}
@@ -84,6 +85,7 @@ void LcarsHomeController::init_subjects() {
     INIT_SUBJECT_STRING(lcars_chm_text, "---", subjects_, true);
     INIT_SUBJECT_STRING(lcars_state_text, "OFFLINE", subjects_, true);
     INIT_SUBJECT_STRING(lcars_stardate_text, "", subjects_, true);
+    INIT_SUBJECT_STRING(lcars_message_text, "", subjects_, true);
     INIT_SUBJECT_STRING(lcars_box_more_text, "", subjects_, true);
     INIT_SUBJECT_INT(lcars_state, static_cast<int>(LcarsState::Offline), subjects_, true);
     INIT_SUBJECT_INT(lcars_has_box, 0, subjects_, true);
@@ -142,6 +144,17 @@ void LcarsHomeController::attach() {
         observers_[i++] = ui::observe<int>(s, this, slots, ams_life, ui::Dispatch::Immediate);
     }
 
+    auto message = [](LcarsHomeController* self, const char*) { self->refresh_message(); };
+    for (lv_subject_t* s : {printer_.print_state().get_display_message_subject(),
+                            printer_.print_state().get_print_message_subject()}) {
+        observers_[i++] =
+            ui::observe<const char*>(s, this, message, printer_life, ui::Dispatch::Immediate);
+    }
+    observers_[i++] = ui::observe<int>(
+        net.get_klippy_state_message_seq_subject(), this,
+        [](LcarsHomeController* self, int) { self->refresh_message(); }, printer_life,
+        ui::Dispatch::Immediate);
+
     observers_[i++] = ui::observe<const char*>(
         printer_.get_active_printer_name_subject(), this,
         [](LcarsHomeController* self, const char*) { self->refresh_header(); }, printer_life,
@@ -150,6 +163,7 @@ void LcarsHomeController::attach() {
     refresh_temps_and_state();
     refresh_slots();
     refresh_header();
+    refresh_message();
     refresh_date_from_clock();
     clock_timer_.reset(lv_timer_create(
         [](lv_timer_t* t) {
@@ -165,16 +179,28 @@ void LcarsHomeController::detach() {
     clock_timer_.reset();
 }
 
-void LcarsHomeController::set_date(int year, int month, int day) {
+void LcarsHomeController::set_date_time(int year, int month, int day, int hour, int minute) {
     init_subjects();
-    lv_subject_set_string(&lcars_stardate_text_, format_stardate(year, month, day).c_str());
+    lv_subject_set_string(&lcars_stardate_text_,
+                          format_stardate_line(year, month, day, hour, minute).c_str());
+}
+
+void LcarsHomeController::refresh_message() {
+    auto& net = printer_.network_state();
+    auto& print = printer_.print_state();
+    const std::string text = klipper_message(
+        lv_subject_get_int(net.get_klippy_state_subject()), net.get_klippy_state_message(),
+        lv_subject_get_string(print.get_print_message_subject()),
+        lv_subject_get_string(print.get_display_message_subject()));
+    lv_subject_set_string(&lcars_message_text_, text.c_str());
 }
 
 void LcarsHomeController::refresh_date_from_clock() {
     const std::time_t now = std::time(nullptr);
     std::tm local{};
     localtime_r(&now, &local);
-    set_date(local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
+    set_date_time(local.tm_year + 1900, local.tm_mon + 1, local.tm_mday, local.tm_hour,
+                  local.tm_min);
 }
 
 void LcarsHomeController::refresh_temps_and_state() {
@@ -265,6 +291,10 @@ void LcarsHomeController::register_callbacks() {
                              [](lv_event_t*) { nav::request_panel(PanelId::Settings); });
     lv_xml_register_event_cb(nullptr, "lcars_open_print_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::PrintSelect); });
+    // UPDATE pill: the stock update dialog (version, notes, Install); nothing
+    // installs without its button.
+    lv_xml_register_event_cb(nullptr, "lcars_update_cb",
+                             [](lv_event_t*) { helix::ui::show_update_notification(); });
     lv_xml_register_event_cb(nullptr, "lcars_ps_home_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::Home); });
 }

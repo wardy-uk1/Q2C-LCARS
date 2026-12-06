@@ -20,6 +20,16 @@ enum class LcarsState { Ready, Heating, Printing, Paused, Error, Offline };
 /// Year, two-digit day, dot, two-digit month: 2 Dec 2026 is "202602.12".
 std::string format_stardate(int year, int month, int day);
 
+/// The header clock: "STARDATE 202605.12 · 15:31" (24-hour time).
+std::string format_stardate_line(int year, int month, int day, int hour, int minute);
+
+/// The footer's message line: Klipper's own reason while it is not running
+/// (first line only), else a print's pause or error reason, else the M117
+/// display message, else empty. Null strings count as empty.
+/// @param klippy_state a KlippyState value (klippy_state.h)
+std::string klipper_message(int klippy_state, const std::string& klippy_message,
+                            const char* print_message, const char* display_message);
+
 /// "215°" at or without a target, "180/215°" while heating towards one, "---"
 /// when the reading is unavailable. Temperatures are decidegrees Celsius.
 std::string format_temp_callout(int temp_deci, int target_deci, bool available);

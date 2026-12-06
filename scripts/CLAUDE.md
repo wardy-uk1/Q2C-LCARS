@@ -37,6 +37,7 @@ are in `docs/devel/SCRIPTS_REFERENCE.md`, and the script's own header carries th
 | `r2-prune-plan.sh` | Which R2 release versions a prune may delete; never one a channel manifest names |
 | `android-version-code.sh` | The single definition of the Android versionCode |
 | `generate-whatsnew.sh` | Writes the Play Store "What's new" file from `android/whatsnew/<version>.txt` |
+| `lcars_release_version.py` | Q2C-LCARS release number `1.3.<commits on main>`; `--write VERSION.txt` in `lcars-release.yml` |
 | `changelog-section.sh` | Prints one version's `CHANGELOG.md` section; the one extractor every publisher uses |
 | `generate-upload-keystore.sh` | One-time Android upload keystore generation; output in `~/.android-keystore/`, never the tree |
 

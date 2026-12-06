@@ -140,4 +140,25 @@ const char* state_label(LcarsState s) {
     return "OFFLINE";
 }
 
+std::string format_stardate_line(int year, int month, int day, int hour, int minute) {
+    char clock[8];
+    std::snprintf(clock, sizeof(clock), "%02d:%02d", hour, minute);
+    return "STARDATE " + format_stardate(year, month, day) + " \u00b7 " + clock;
+}
+
+std::string klipper_message(int klippy_state, const std::string& klippy_message,
+                            const char* print_message, const char* display_message) {
+    const auto state = static_cast<KlippyState>(klippy_state);
+    if (state != KlippyState::READY && !klippy_message.empty()) {
+        return klippy_message.substr(0, klippy_message.find('\n'));
+    }
+    if (print_message != nullptr && print_message[0] != '\0') {
+        return print_message;
+    }
+    if (display_message != nullptr && display_message[0] != '\0') {
+        return display_message;
+    }
+    return "";
+}
+
 } // namespace helix::lcars

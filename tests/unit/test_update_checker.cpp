@@ -2753,6 +2753,11 @@ TEST_CASE("compare_channel_version: channel ahead is an ordinary update",
     CHECK(compare_channel_version("0.99.111", "1.0.0") == ChannelVersionRelation::Newer);
     // Components are ordered numerically, not lexicographically ("99" > "100").
     CHECK(compare_channel_version("99.99.99", "100.0.0") == ChannelVersionRelation::Newer);
+    // Q2C-LCARS numbering (scripts/lcars_release_version.py): the first 1.3.N
+    // release replaces the 1.2.0-beta.1 the fork inherited, and N keeps rising.
+    CHECK(compare_channel_version("1.2.0-beta.1", "1.3.57") == ChannelVersionRelation::Newer);
+    CHECK(compare_channel_version("1.3.57", "1.3.58") == ChannelVersionRelation::Newer);
+    CHECK(compare_channel_version("1.3.9", "1.3.10") == ChannelVersionRelation::Newer);
 }
 
 TEST_CASE("compare_channel_version: channel behind is reported, not swallowed",
