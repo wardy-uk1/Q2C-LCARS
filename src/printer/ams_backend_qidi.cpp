@@ -1390,6 +1390,27 @@ int AmsBackendQidi::resolve_vendor_id(const std::map<int, std::string>& vendors,
     return 0;
 }
 
+SlotIdentityChoices AmsBackendQidi::identity_choices() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    SlotIdentityChoices out;
+    for (const auto& [id, profile] : fila_profiles_) {
+        const std::string& name = profile.name.empty() ? profile.type : profile.name;
+        if (!name.empty() &&
+            std::find(out.materials.begin(), out.materials.end(), name) == out.materials.end()) {
+            out.materials.push_back(name);
+        }
+    }
+    for (const auto& [id, rgb] : color_palette_) {
+        out.colors.push_back(rgb);
+    }
+    for (const auto& [id, name] : vendor_names_) {
+        if (!name.empty()) {
+            out.brands.push_back(name);
+        }
+    }
+    return out;
+}
+
 AmsError AmsBackendQidi::apply_user_edit(int slot_index, const SlotInfo& info) {
     spdlog::info("{} apply_user_edit(slot={}, material='{}', brand='{}')", backend_log_tag(),
                  slot_index, info.material, info.brand);

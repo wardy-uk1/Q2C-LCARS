@@ -1,6 +1,8 @@
 // Copyright (C) 2025-2026 356C LLC
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "ui_obj_flags.h"
+
 #include "../../include/theme_manager.h"
 #include "../../include/ui_nav_manager.h"
 #include "../lvgl_test_fixture.h"
@@ -579,26 +581,35 @@ class AppShellTestFixture : public LVGLUITestFixture {
     lv_obj_t* shell_ = nullptr;
 };
 
-TEST_CASE_METHOD(AppShellTestFixture, "App shell: LCARS hides the nav bar on Home only",
+TEST_CASE_METHOD(AppShellTestFixture,
+                 "App shell: LCARS replaces the nav bar, leaving the sidebar's room on panels",
                  "[navbar][ui_integration][lcars]") {
     REQUIRE(shell_ != nullptr);
     lv_obj_t* navbar = lv_obj_find_by_name(shell_, "navbar");
+    lv_obj_t* gap = lv_obj_find_by_name(shell_, "lcars_sidebar_gap");
     REQUIRE(navbar != nullptr);
+    REQUIRE(gap != nullptr);
     lv_subject_t* active = lv_xml_get_subject(nullptr, "active_panel");
     REQUIRE(active != nullptr);
     ScopedSubjectInt restore_active(active);
     auto& dsm = DisplaySettingsManager::instance();
 
+    // LCARS Home: its own menu, no nav bar and no gap.
     lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
     dsm.set_lcars_style(helix::lcars::LcarsStyle::Century24);
-    CHECK(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(gap, LV_OBJ_FLAG_HIDDEN));
 
+    // Any other panel: still no nav bar; the gap leaves room for the LCARS sidebar.
     lv_subject_set_int(active, static_cast<int>(helix::PanelId::Settings));
-    CHECK_FALSE(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK_FALSE(helix::ui::obj_has_flags(gap, LV_OBJ_FLAG_HIDDEN));
 
-    lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
+    // LCARS Off: the stock nav bar, no gap.
     dsm.set_lcars_style(helix::lcars::LcarsStyle::Off);
-    CHECK_FALSE(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK_FALSE(helix::ui::obj_has_flags(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(gap, LV_OBJ_FLAG_HIDDEN));
+    lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
 }
 
 TEST_CASE_METHOD(AppShellTestFixture, "App shell: the nav bar changes edges with ui_is_portrait",

@@ -105,7 +105,9 @@ translations:
   03 TEMPS: 03 TEMP
   04 FILAMENT: 04 FILAMENTO
   04 TUNE: 04 REGOLA
+  05 BOX: 05 BOX
   05 CONFIG: 05 CONFIG
+  06 CONFIG: 06 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problema hardware'
   1 Issue Detected: '1 problema rilevato'
@@ -495,6 +497,8 @@ translations:
   BLTouch Controls: Controlli BLTouch
   BLUETOOTH PRINTERS: STAMPANTI BLUETOOTH
   BLUETOOTH SCANNERS: SCANNER BLUETOOTH
+  BOX: BOX
+  BRAND: MARCA
   Back: Indietro
   'Backtrace: {} frames': 'Backtrace: {} frame'
   Backup Feeder: Alimentatore di riserva
@@ -655,6 +659,7 @@ translations:
   COLOR SENSORS: SENSORI DI COLORE
   Clipboard: "Appunti"
   'Completed: {}': 'Completato: {}'
+  COLOUR: COLORE
   CONFIGURATION: CONFIGURAZIONE
   CONNECTION TYPE: TIPO DI CONNESSIONE
   CONTROLLABLE FANS: VENTOLE CONTROLLABILI
@@ -2390,6 +2395,7 @@ translations:
   LED strip available for lighting control: Striscia LED disponibile per il controllo dell'illuminazione
   LED strip available. Add to config for lighting control?: 'Striscia LED disponibile. Aggiungerla alla configurazione per controllare l''illuminazione?'
   LEDs: LEDs
+  LOAD: CARICA
   LOAD CELLS: 'CELLE DI CARICO'
   LOADED: CARICATO
   LOCKED: BLOCCATO
@@ -2546,6 +2552,7 @@ translations:
   MACRO DEVICES: DISPOSITIVI MACRO
   MAIN POWER BUTTON: PULSANTE DI ACCENSIONE PRINCIPALE
   MANUAL: MANUALE
+  MATERIAL: MATERIALE
   MB RAM: MB RAM
   MCU: MCU
   MCU bridge daemon is shut down: Il servizio bridge MCU è arrestato
@@ -3525,6 +3532,7 @@ translations:
   Quick actions, calibration, speed: Azioni rapide, calibrazione, velocità
   Quiet: 'Silenzioso'
   RAM: RAM
+  UPDATE: AGGIORNA
   RED ALERT: ALLARME ROSSO
   REMAINING: RIMANENTE
   RFCOMM connect failed: Connessione RFCOMM fallita
@@ -5048,6 +5056,7 @@ translations:
   UI Sounds: Suoni interfaccia
   UI scale applies after restart: La scala dell'interfaccia è attiva dopo il riavvio
   Unload all stopped: Scaricamento di tutti interrotto
+  UNLOAD: SCARICA
   USB: USB
   USB DEVICES: DISPOSITIVI USB
   USB drive connected: Unità USB connessa
@@ -5703,5 +5712,6 @@ translations:
   'Browse catalog...': 'Sfoglia catalogo...'
   ~{:.1f} Hz / turn: "~{:.1f} Hz / giro"
   RUNNING: "IN ESECUZIONE"
+  NEXT BOX: BOX SUCCESSIVO
   NOT AVAILABLE HERE: "NON DISPONIBILE QUI"
   The plugin didn't say why.: "Il plugin non ha indicato il motivo."

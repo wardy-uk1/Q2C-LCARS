@@ -394,6 +394,8 @@ constexpr GuardedFile kGuardedFiles[] = {
     {"ui_xml/components/firmware_update_image_row.xml", 1},
     {"ui_xml/components/tool_switcher_feeder_segment.xml", 1},
     {"ui_xml/components/tool_switcher_park_segment.xml", 1},
+    // LCARS BOX screen: LOAD and UNLOAD.
+    {"ui_xml/lcars_box_overlay.xml", 2},
 };
 
 /// Control-bearing files that command nothing on the printer. A guard appearing
@@ -488,6 +490,9 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/components/ipp_print_modal.xml",
     "ui_xml/components/job_queue_row.xml",
     "ui_xml/components/lcars_print_status.xml",
+    "ui_xml/components/lcars_box_choice_color.xml",
+    "ui_xml/components/lcars_box_choice_text.xml",
+    "ui_xml/components/lcars_sidebar.xml",
     "ui_xml/components/lock_screen.xml",
     "ui_xml/components/material_temps_row.xml",
     "ui_xml/components/motion_jog_arrows.xml",

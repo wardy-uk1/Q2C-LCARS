@@ -105,7 +105,9 @@ translations:
   03 TEMPS: 03 TEMP
   04 FILAMENT: 04 FILAMENT
   04 TUNE: 04 ABSTIMMEN
+  05 BOX: 05 BOX
   05 CONFIG: 05 KONFIG
+  06 CONFIG: 06 KONFIG
   '0°': '0°'
   1 Hardware Issue: '1 Hardware-Problem'
   1 Issue Detected: '1 Problem erkannt'
@@ -495,6 +497,8 @@ translations:
   BLTouch Controls: BLTouch-Steuerung
   BLUETOOTH PRINTERS: BLUETOOTH-DRUCKER
   BLUETOOTH SCANNERS: BLUETOOTH-SCANNER
+  BOX: BOX
+  BRAND: MARKE
   Back: Zurück
   'Backtrace: {} frames': 'Backtrace: {} Frames'
   Backup Feeder: Ersatz-Zuführung
@@ -655,6 +659,7 @@ translations:
   COLOR SENSORS: FARBSENSOREN
   Clipboard: "Zwischenablage"
   'Completed: {}': 'Abgeschlossen: {}'
+  COLOUR: FARBE
   CONFIGURATION: KONFIGURATION
   CONNECTION TYPE: VERBINDUNGSTYP
   CONTROLLABLE FANS: STEUERBARE LÜFTER
@@ -2390,6 +2395,7 @@ translations:
   LED strip available for lighting control: LED-Streifen zur Beleuchtungssteuerung verfügbar
   LED strip available. Add to config for lighting control?: 'LED-Streifen verfügbar. Zur Konfiguration hinzufügen, um die Beleuchtung zu steuern?'
   LEDs: LEDs
+  LOAD: LADEN
   LOAD CELLS: 'WÄGEZELLEN'
   LOADED: GELADEN
   LOCKED: GESPERRT
@@ -2546,6 +2552,7 @@ translations:
   MACRO DEVICES: MAKRO-GERÄTE
   MAIN POWER BUTTON: HAUPTSCHALTER
   MANUAL: MANUELL
+  MATERIAL: MATERIAL
   MB RAM: MB RAM
   MCU: MCU
   MCU bridge daemon is shut down: Der MCU-Bridge-Dienst ist beendet
@@ -3525,6 +3532,7 @@ translations:
   Quick actions, calibration, speed: Schnellaktionen, Kalibrierung, Geschwindigkeit
   Quiet: 'Leise'
   RAM: RAM
+  UPDATE: UPDATE
   RED ALERT: ROTER ALARM
   REMAINING: VERBLEIBEND
   RFCOMM connect failed: RFCOMM-Verbindung fehlgeschlagen
@@ -5048,6 +5056,7 @@ translations:
   UI Sounds: UI-Töne
   UI scale applies after restart: UI-Skalierung gilt nach Neustart
   Unload all stopped: Entladen gestoppt
+  UNLOAD: ENTLADEN
   USB: USB
   USB DEVICES: USB-GERÄTE
   USB drive connected: USB-Laufwerk verbunden
@@ -5703,5 +5712,6 @@ translations:
   'Browse catalog...': 'Katalog durchsuchen...'
   ~{:.1f} Hz / turn: "~{:.1f} Hz / Umdrehung"
   RUNNING: "LÄUFT"
+  NEXT BOX: NÄCHSTE BOX
   NOT AVAILABLE HERE: "HIER NICHT VERFÜGBAR"
   The plugin didn't say why.: "Das Plugin hat keinen Grund genannt."

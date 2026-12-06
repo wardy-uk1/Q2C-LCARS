@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Q2C-LCARS BOX screen (LcarsBoxScreen), beside the LCARS sidebar: the slots of
+     one filament box, the chosen slot's material, colour and brand (tap one to
+     choose from what the box keeps), and LOAD / UNLOAD for it. -->
+<component>
+  <styles>
+    <style name="block_24" radius="0"/>
+    <style name="block_25" radius="20"/>
+    <style name="selected" border_width="3" border_color="#text"/>
+    <style name="not_selected" border_width="0"/>
+    <style name="swatch_empty" bg_opa="60"/>
+  </styles>
+  <view name="lcars_box_overlay"
+        extends="lv_obj" width="#overlay_width_transient" height="100%" align="right_mid" style_bg_opa="255" style_bg_color="#screen_bg" style_border_width="0"
+        style_radius="0" style_pad_all="0" style_pad_right="#space_xs" style_pad_row="#space_xs" style_layout="flex"
+        flex_flow="column" scrollable="false">
+
+    <!-- Header: what you are editing, the last result, NEXT BOX with more than one box -->
+    <lv_obj name="lcars_box_header"
+            width="100%" height="28" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_layout="flex"
+            flex_flow="row" style_flex_cross_place="center" style_pad_column="#space_sm" scrollable="false">
+      <lv_obj width="20" height="28" style_bg_opa="255" style_bg_color="#secondary" style_radius="0"
+              style_border_width="0"/>
+      <text_small text="BOX" style_text_color="#secondary"/>
+      <text_small name="lcars_box_title" bind_text="lcars_box_title" style_text_color="#text"/>
+      <text_small name="lcars_box_note"
+                  width="0" flex_grow="1" bind_text="lcars_box_note" long_mode="dots" style_text_color="#warning"/>
+      <lv_obj name="lcars_box_next_btn"
+              width="84" height="28" style_bg_opa="255" style_bg_color="#info" style_radius="14" style_border_width="0"
+              style_pad_all="0" clickable="true" scrollable="false">
+        <bind_flag_if_eq subject="lcars_box_paged" flag="hidden" ref_value="0"/>
+        <text_small text="NEXT BOX" align="center" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+        <event_cb trigger="clicked" callback="lcars_box_next_cb"/>
+      </lv_obj>
+    </lv_obj>
+
+    <!-- The box's four slots; the chosen one is outlined -->
+    <lv_obj name="lcars_box_slots"
+            width="100%" height="48" style_bg_opa="0" style_border_width="0" style_pad_all="0"
+            style_pad_column="#space_xs" style_layout="flex" flex_flow="row" scrollable="false">
+      <lv_obj name="lcars_box_slot_0"
+              width="0" height="48" flex_grow="1" style_bg_opa="255" style_bg_color="#card_bg" style_pad_all="#space_xs"
+              style_pad_row="2" style_layout="flex" flex_flow="column" clickable="true" scrollable="false">
+        <bind_style_if_eq name="selected" subject="lcars_box_slot_0_selected" ref_value="1"/>
+        <bind_style_if_eq name="not_selected" subject="lcars_box_slot_0_selected" ref_value="0"/>
+        <lv_obj width="100%" height="12" style_bg_opa="255" style_radius="6" style_border_width="0" clickable="false"
+                event_bubble="true">
+          <bind_style_prop prop="bg_color" subject="lcars_box_slot_0_color"/>
+          <bind_style_if_eq name="swatch_empty" subject="lcars_box_slot_0_empty" ref_value="1"/>
+        </lv_obj>
+        <text_small width="100%" bind_text="lcars_box_slot_0_text" long_mode="clip" style_text_color="#text"
+                    clickable="false" event_bubble="true"/>
+        <event_cb trigger="clicked" callback="lcars_box_slot_cb" user_data="0"/>
+      </lv_obj>
+      <lv_obj name="lcars_box_slot_1"
+              width="0" height="48" flex_grow="1" style_bg_opa="255" style_bg_color="#card_bg" style_pad_all="#space_xs"
+              style_pad_row="2" style_layout="flex" flex_flow="column" clickable="true" scrollable="false">
+        <bind_style_if_eq name="selected" subject="lcars_box_slot_1_selected" ref_value="1"/>
+        <bind_style_if_eq name="not_selected" subject="lcars_box_slot_1_selected" ref_value="0"/>
+        <lv_obj width="100%" height="12" style_bg_opa="255" style_radius="6" style_border_width="0" clickable="false"
+                event_bubble="true">
+          <bind_style_prop prop="bg_color" subject="lcars_box_slot_1_color"/>
+          <bind_style_if_eq name="swatch_empty" subject="lcars_box_slot_1_empty" ref_value="1"/>
+        </lv_obj>
+        <text_small width="100%" bind_text="lcars_box_slot_1_text" long_mode="clip" style_text_color="#text"
+                    clickable="false" event_bubble="true"/>
+        <event_cb trigger="clicked" callback="lcars_box_slot_cb" user_data="1"/>
+      </lv_obj>
+      <lv_obj name="lcars_box_slot_2"
+              width="0" height="48" flex_grow="1" style_bg_opa="255" style_bg_color="#card_bg" style_pad_all="#space_xs"
+              style_pad_row="2" style_layout="flex" flex_flow="column" clickable="true" scrollable="false">
+        <bind_style_if_eq name="selected" subject="lcars_box_slot_2_selected" ref_value="1"/>
+        <bind_style_if_eq name="not_selected" subject="lcars_box_slot_2_selected" ref_value="0"/>
+        <lv_obj width="100%" height="12" style_bg_opa="255" style_radius="6" style_border_width="0" clickable="false"
+                event_bubble="true">
+          <bind_style_prop prop="bg_color" subject="lcars_box_slot_2_color"/>
+          <bind_style_if_eq name="swatch_empty" subject="lcars_box_slot_2_empty" ref_value="1"/>
+        </lv_obj>
+        <text_small width="100%" bind_text="lcars_box_slot_2_text" long_mode="clip" style_text_color="#text"
+                    clickable="false" event_bubble="true"/>
+        <event_cb trigger="clicked" callback="lcars_box_slot_cb" user_data="2"/>
+      </lv_obj>
+      <lv_obj name="lcars_box_slot_3"
+              width="0" height="48" flex_grow="1" style_bg_opa="255" style_bg_color="#card_bg" style_pad_all="#space_xs"
+              style_pad_row="2" style_layout="flex" flex_flow="column" clickable="true" scrollable="false">
+        <bind_style_if_eq name="selected" subject="lcars_box_slot_3_selected" ref_value="1"/>
+        <bind_style_if_eq name="not_selected" subject="lcars_box_slot_3_selected" ref_value="0"/>
+        <lv_obj width="100%" height="12" style_bg_opa="255" style_radius="6" style_border_width="0" clickable="false"
+                event_bubble="true">
+          <bind_style_prop prop="bg_color" subject="lcars_box_slot_3_color"/>
+          <bind_style_if_eq name="swatch_empty" subject="lcars_box_slot_3_empty" ref_value="1"/>
+        </lv_obj>
+        <text_small width="100%" bind_text="lcars_box_slot_3_text" long_mode="clip" style_text_color="#text"
+                    clickable="false" event_bubble="true"/>
+        <event_cb trigger="clicked" callback="lcars_box_slot_cb" user_data="3"/>
+      </lv_obj>
+    </lv_obj>
+
+    <!-- The slot: its three fields, then LOAD and UNLOAD -->
+    <lv_obj name="lcars_box_detail"
+            width="100%" height="0" flex_grow="1" style_bg_opa="0" style_border_width="0" style_pad_all="0"
+            style_pad_row="#space_xs" style_layout="flex" flex_flow="column" scrollable="false">
+      <bind_flag_if_not_eq subject="lcars_box_mode" flag="hidden" ref_value="0"/>
+        <lv_obj name="lcars_box_material_btn"
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#secondary" style_border_width="0"
+                style_pad_hor="#space_sm" style_pad_ver="0" style_layout="flex" flex_flow="row"
+                style_flex_cross_place="center" style_pad_column="#space_sm" clickable="true" scrollable="false">
+          <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+          <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+          <text_small text="MATERIAL" width="96" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+          <text_small width="0" flex_grow="1" bind_text="lcars_box_material" long_mode="dots" style_text_color="#screen_bg"
+                      clickable="false" event_bubble="true"/>
+          <event_cb trigger="clicked" callback="lcars_box_material_cb"/>
+        </lv_obj>
+        <lv_obj name="lcars_box_color_btn"
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#tertiary" style_border_width="0"
+                style_pad_hor="#space_sm" style_pad_ver="0" style_layout="flex" flex_flow="row"
+                style_flex_cross_place="center" style_pad_column="#space_sm" clickable="true" scrollable="false">
+          <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+          <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+          <text_small text="COLOUR" width="96" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+          <lv_obj width="0" height="26" flex_grow="1" style_bg_opa="255" style_radius="6" style_border_width="2"
+                  style_border_color="#screen_bg" clickable="false" event_bubble="true">
+            <bind_style_prop prop="bg_color" subject="lcars_box_color"/>
+          </lv_obj>
+          <event_cb trigger="clicked" callback="lcars_box_color_cb"/>
+        </lv_obj>
+        <lv_obj name="lcars_box_brand_btn"
+                width="100%" height="40" style_bg_opa="255" style_bg_color="#primary" style_border_width="0"
+                style_pad_hor="#space_sm" style_pad_ver="0" style_layout="flex" flex_flow="row"
+                style_flex_cross_place="center" style_pad_column="#space_sm" clickable="true" scrollable="false">
+          <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
+          <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
+          <text_small text="BRAND" width="96" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+          <text_small width="0" flex_grow="1" bind_text="lcars_box_brand" long_mode="dots" style_text_color="#screen_bg"
+                      clickable="false" event_bubble="true"/>
+          <event_cb trigger="clicked" callback="lcars_box_brand_cb"/>
+        </lv_obj>
+      <lv_obj name="lcars_box_actions"
+              width="100%" height="40" style_bg_opa="0" style_border_width="0" style_pad_all="0"
+              style_pad_column="#space_xs" style_layout="flex" flex_flow="row" scrollable="false">
+        <lv_obj name="lcars_box_load_btn"
+                width="0" height="40" flex_grow="1" style_bg_opa="255" style_bg_color="#info" style_radius="20"
+                style_border_width="0" style_pad_all="0" moves_machine="true" clickable="true" scrollable="false">
+          <text_small text="LOAD" align="center" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+          <event_cb trigger="clicked" callback="lcars_box_load_cb"/>
+        </lv_obj>
+        <lv_obj name="lcars_box_unload_btn"
+                width="0" height="40" flex_grow="1" style_bg_opa="255" style_bg_color="#warning" style_radius="20"
+                style_border_width="0" style_pad_all="0" moves_machine="true" clickable="true" scrollable="false">
+          <text_small text="UNLOAD" align="center" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+          <event_cb trigger="clicked" callback="lcars_box_unload_cb"/>
+        </lv_obj>
+      </lv_obj>
+    </lv_obj>
+
+    <!-- A chooser for one field: what the box keeps, and BACK -->
+    <lv_obj name="lcars_box_chooser"
+            width="100%" height="0" flex_grow="1" style_bg_opa="0" style_border_width="0" style_pad_all="0"
+            style_pad_row="#space_xs" style_layout="flex" flex_flow="column" scrollable="false">
+      <bind_flag_if_eq subject="lcars_box_mode" flag="hidden" ref_value="0"/>
+      <lv_obj width="100%"
+              height="40" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_layout="flex" flex_flow="row"
+              style_flex_cross_place="center" style_pad_column="#space_sm" scrollable="false">
+        <text_small width="0" flex_grow="1" bind_text="lcars_box_chooser_title" style_text_color="#secondary"/>
+        <lv_obj name="lcars_box_back_btn"
+                width="96" height="40" style_bg_opa="255" style_bg_color="#tertiary" style_radius="20"
+                style_border_width="0" style_pad_all="0" clickable="true" scrollable="false">
+          <text_small text="BACK" align="center" style_text_color="#screen_bg" clickable="false" event_bubble="true"/>
+          <event_cb trigger="clicked" callback="lcars_box_back_cb"/>
+        </lv_obj>
+      </lv_obj>
+      <lv_obj name="lcars_box_choices"
+              width="100%" height="0" flex_grow="1" style_bg_opa="0" style_border_width="0" style_pad_all="0"
+              style_pad_row="#space_xs" style_pad_column="#space_xs" style_layout="flex" flex_flow="row_wrap"
+              scrollable="true" scroll_dir="ver"/>
+    </lv_obj>
+  </view>
+</component>

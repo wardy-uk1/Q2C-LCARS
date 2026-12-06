@@ -116,8 +116,9 @@ void ui_set_overlay_geometry(lv_obj_t* obj, bool is_destination) {
     const bool portrait =
         helix::is_portrait_layout(helix::detect_layout_type(screen_width, screen_height));
 
-    // Q2C-LCARS: where the nav bar is hidden (LCARS Home) or replaced (LCARS
-    // Print Status), the overlay takes the whole width.
+    // Q2C-LCARS: with LCARS on, overlays open right of the LCARS sidebar, and
+    // LCARS Print Status (with its own elbow menu) and what opens over it take
+    // the whole width.
     if (!portrait) {
         lv_subject_t* style = lv_xml_get_subject(nullptr, "settings_lcars_style");
         lv_subject_t* active = lv_xml_get_subject(nullptr, "active_panel");
@@ -129,11 +130,18 @@ void ui_set_overlay_geometry(lv_obj_t* obj, bool is_destination) {
                 : nullptr;
         const bool over_print_status =
             print_status != nullptr && print_status != obj && helix::nav::is_in_stack(print_status);
-        if (style && active &&
-            helix::lcars::overlay_fills_screen(
-                static_cast<helix::lcars::LcarsStyle>(lv_subject_get_int(style)),
-                lv_subject_get_int(active), name, over_print_status)) {
+        const helix::lcars::OverlayFit fit =
+            (style && active)
+                ? helix::lcars::overlay_fit(
+                      static_cast<helix::lcars::LcarsStyle>(lv_subject_get_int(style)),
+                      lv_subject_get_int(active), name, over_print_status)
+                : helix::lcars::OverlayFit::Stock;
+        if (fit == helix::lcars::OverlayFit::FullScreen) {
             lv_obj_set_width(obj, screen_width);
+            return;
+        }
+        if (fit == helix::lcars::OverlayFit::BesideSidebar) {
+            lv_obj_set_width(obj, screen_width - helix::lcars::kSidebarWidth);
             return;
         }
     }

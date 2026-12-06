@@ -58,6 +58,9 @@ namespace helix {
 /// returns a sensible no-op / NOT_SUPPORTED error.
 class AmsBackendQidi : public AmsSubscriptionBackend, public helix::IDryer {
   public:
+    /// The filament list's product names, colordict and vendor_list, in id order.
+    [[nodiscard]] SlotIdentityChoices identity_choices() const override;
+
     [[nodiscard]] void* capability(helix::TypeTag tag) override {
         if (tag == helix::type_tag<helix::IDryer>()) {
             return static_cast<helix::IDryer*>(this);

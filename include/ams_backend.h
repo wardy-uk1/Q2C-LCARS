@@ -178,6 +178,15 @@ match_material(const std::string& material, const std::vector<std::string>& list
  * - Thread-safe operations where needed
  * - Clean error handling with user-friendly messages
  */
+/// The identity values a backend's firmware stores for a lane, in its own
+/// order: what an editor can offer that the firmware will keep. An empty list
+/// means the firmware takes any value of that kind (or has none to offer).
+struct SlotIdentityChoices {
+    std::vector<std::string> materials; ///< Names apply_user_edit() resolves
+    std::vector<std::uint32_t> colors;  ///< 0xRRGGBB the firmware can hold
+    std::vector<std::string> brands;    ///< Vendor names it can hold
+};
+
 class AmsBackend : public AmsCapabilityHost {
   public:
     virtual ~AmsBackend() = default;
@@ -3087,6 +3096,16 @@ class AmsBackend : public AmsCapabilityHost {
      */
     [[nodiscard]] virtual std::optional<std::vector<std::string>> get_supported_materials() const {
         return std::nullopt;
+    }
+
+    /**
+     * @brief The material names, colours and vendors this firmware stores
+     *        for a lane, for an editor that offers only what will be kept.
+     *
+     * Default: all empty (the firmware takes free-form values).
+     */
+    [[nodiscard]] virtual SlotIdentityChoices identity_choices() const {
+        return {};
     }
 
     /**

@@ -53,8 +53,9 @@ class LcarsHomeController {
     void attach();
     void detach();
 
-    /// Set the stardate shown (attach() also refreshes it from the clock each minute).
-    void set_date(int year, int month, int day);
+    /// Set the stardate and time shown (attach() also refreshes them from the
+    /// clock each minute).
+    void set_date_time(int year, int month, int day, int hour, int minute);
 
     /// Register lcars_open_*_cb with the XML engine. Idempotent.
     static void register_callbacks();
@@ -63,6 +64,7 @@ class LcarsHomeController {
     void refresh_temps_and_state();
     void refresh_slots();
     void refresh_header();
+    void refresh_message();
     void refresh_date_from_clock();
 
     PrinterState& printer_;
@@ -80,7 +82,9 @@ class LcarsHomeController {
     helix::Subject lcars_state_text_{};
     char lcars_state_text_buf_[24] = {};
     helix::Subject lcars_stardate_text_{};
-    char lcars_stardate_text_buf_[16] = {};
+    char lcars_stardate_text_buf_[40] = {}; // "STARDATE 202605.12 · 15:31"
+    helix::Subject lcars_message_text_{};
+    char lcars_message_text_buf_[128] = {};
     helix::Subject lcars_box_more_text_{};
     char lcars_box_more_text_buf_[8] = {};
     helix::Subject lcars_state_{};
@@ -108,7 +112,7 @@ class LcarsHomeController {
     helix::Subject lcars_slot_2_active_{};
     helix::Subject lcars_slot_3_active_{};
 
-    std::array<ObserverGuard, 14> observers_{};
+    std::array<ObserverGuard, 17> observers_{};
     ui::LvglTimerGuard clock_timer_{};
 };
 

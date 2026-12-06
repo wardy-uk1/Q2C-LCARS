@@ -94,7 +94,9 @@
   <translation tag="03 TEMPS" es="03 TEMP"/>
   <translation tag="04 FILAMENT" es="04 FILAMENTO"/>
   <translation tag="04 TUNE" es="04 AJUSTAR"/>
+  <translation tag="05 BOX" es="05 BOX"/>
   <translation tag="05 CONFIG" es="05 CONFIG"/>
+  <translation tag="06 CONFIG" es="06 CONFIG"/>
   <translation tag="0°" es="0°"/>
   <translation tag="1 Hardware Issue" es="1 problema de hardware"/>
   <translation tag="1 Issue Detected" es="1 problema detectado"/>
@@ -479,6 +481,8 @@
   <translation tag="BLTouch Controls" es="Controles BLTouch"/>
   <translation tag="BLUETOOTH PRINTERS" es="IMPRESORAS BLUETOOTH"/>
   <translation tag="BLUETOOTH SCANNERS" es="ESCÁNERES BLUETOOTH"/>
+  <translation tag="BOX" es="BOX"/>
+  <translation tag="BRAND" es="MARCA"/>
   <translation tag="Back" es="Volver"/>
   <translation tag="Backtrace: {} frames" es="Traza inversa: {} marcos"/>
   <translation tag="Backup Feeder" es="Alimentador de reserva"/>
@@ -638,6 +642,7 @@
   <translation tag="CHM" es="CÁM"/>
   <translation tag="CLOG" es="OBSTRUCCIÓN"/>
   <translation tag="COLOR SENSORS" es="SENSORES DE COLOR"/>
+  <translation tag="COLOUR" es="COLOR"/>
   <translation tag="CONFIGURATION" es="CONFIGURACIÓN"/>
   <translation tag="CONNECTION TYPE" es="TIPO DE CONEXIÓN"/>
   <translation tag="CONTROLLABLE FANS" es="VENTILADORES CONTROLABLES"/>
@@ -2307,6 +2312,7 @@
   <translation tag="LED strip available for lighting control" es="Tira LED disponible para control de iluminación"/>
   <translation tag="LED strip available. Add to config for lighting control?" es="Tira LED disponible. ¿Añadirla a la configuración para controlar la iluminación?"/>
   <translation tag="LEDs" es="LEDs"/>
+  <translation tag="LOAD" es="CARGAR"/>
   <translation tag="LOAD CELLS" es="CELDAS DE CARGA"/>
   <translation tag="LOADED" es="CARGADO"/>
   <translation tag="LOCKED" es="BLOQUEADO"/>
@@ -2469,6 +2475,7 @@
   <translation tag="MACRO DEVICES" es="DISPOSITIVOS DE MACRO"/>
   <translation tag="MAIN POWER BUTTON" es="BOTÓN DE ENCENDIDO PRINCIPAL"/>
   <translation tag="MANUAL" es="MANUAL"/>
+  <translation tag="MATERIAL" es="MATERIAL"/>
   <translation tag="MB RAM" es="MB de RAM"/>
   <translation tag="MCU" es="MCU"/>
   <translation tag="MCU bridge daemon is shut down" es="El servicio puente del MCU está detenido"/>
@@ -2676,6 +2683,7 @@
   <translation tag="My Printer" es="Mi Impresora"/>
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" es="¡NUEVO RÉCORD!&#10;{}&#10;Toca para jugar de nuevo"/>
   <translation tag="NEWLY DISCOVERED" es="RECIÉN DESCUBIERTO"/>
+  <translation tag="NEXT BOX" es="SIGUIENTE BOX"/>
   <translation tag="NOT AVAILABLE HERE" es="NO DISPONIBLE AQUÍ"/>
   <translation tag="NOZ" es="BOQ"/>
   <translation tag="Name" es="Nombre"/>
@@ -4897,6 +4905,8 @@
   <translation tag="UI Scale" es="Escala de interfaz"/>
   <translation tag="UI Sounds" es="Sonidos de interfaz"/>
   <translation tag="UI scale applies after restart" es="La escala de interfaz se aplica tras reiniciar"/>
+  <translation tag="UNLOAD" es="DESCARGAR"/>
+  <translation tag="UPDATE" es="ACTUALIZAR"/>
   <translation tag="USB" es="USB"/>
   <translation tag="USB DEVICES" es="DISPOSITIVOS USB"/>
   <translation tag="USB drive connected" es="Unidad USB conectada"/>

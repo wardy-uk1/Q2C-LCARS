@@ -31,6 +31,7 @@
 #include "core/static_panel_registry.h"
 #include "core/update_queue.h"
 #include "display_settings_manager.h"
+#include "lcars/lcars_format.h"
 #include "src/ui/filament/ui_filament_path_internal.h"
 #include "src/ui/filament/ui_system_path_plan.h"
 #include "theme_manager.h"
@@ -146,6 +147,7 @@ class PagedFleet : public AmsBackendMock {
 
 class PagingFixture : public LVGLUITestFixture {
   public:
+    helix::lcars::LcarsStyle lcars_was_ = helix::lcars::LcarsStyle::Off;
     auto cards() {
         return AmsPanelTestAccess::unit_cards(panel());
     }
@@ -159,6 +161,10 @@ class PagingFixture : public LVGLUITestFixture {
     PagingFixture() {
         animations_were_enabled_ = DisplaySettingsManager::instance().get_animations_enabled();
         DisplaySettingsManager::instance().set_animations_enabled(false);
+        // Q2C-LCARS narrows overlays beside its sidebar; these cases pin the
+        // stock geometry beside the nav bar, so they run with LCARS Off.
+        lcars_was_ = DisplaySettingsManager::instance().get_lcars_style();
+        DisplaySettingsManager::instance().set_lcars_style(helix::lcars::LcarsStyle::Off);
         helix::ui::destroy_static_panels();
 
         lv_obj_t* panels[kUiPanelCount] = {nullptr};
@@ -175,6 +181,7 @@ class PagingFixture : public LVGLUITestFixture {
         drain();
         AmsState::instance().set_backend(nullptr);
         DisplaySettingsManager::instance().set_animations_enabled(animations_were_enabled_);
+        DisplaySettingsManager::instance().set_lcars_style(lcars_was_);
     }
 
     /// A fresh fleet; @p tweak edits it before the first sync.

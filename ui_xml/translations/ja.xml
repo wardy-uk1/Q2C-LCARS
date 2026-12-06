@@ -94,7 +94,9 @@
   <translation tag="03 TEMPS" ja="03 温度"/>
   <translation tag="04 FILAMENT" ja="04 フィラメント"/>
   <translation tag="04 TUNE" ja="04 チューニング"/>
+  <translation tag="05 BOX" ja="05 ボックス"/>
   <translation tag="05 CONFIG" ja="05 設定"/>
+  <translation tag="06 CONFIG" ja="06 設定"/>
   <translation tag="0°" ja="0°"/>
   <translation tag="1 Hardware Issue" ja="ハードウェアの問題 1 件"/>
   <translation tag="1 Issue Detected" ja="問題を 1 件検出"/>
@@ -479,6 +481,8 @@
   <translation tag="BLTouch Controls" ja="BLTouchコントロール"/>
   <translation tag="BLUETOOTH PRINTERS" ja="Bluetooth プリンター"/>
   <translation tag="BLUETOOTH SCANNERS" ja="Bluetooth スキャナー"/>
+  <translation tag="BOX" ja="ボックス"/>
+  <translation tag="BRAND" ja="ブランド"/>
   <translation tag="Back" ja="戻る"/>
   <translation tag="Backtrace: {} frames" ja="バックトレース: {} フレーム"/>
   <translation tag="Backup Feeder" ja="予備フィーダー"/>
@@ -638,6 +642,7 @@
   <translation tag="CHM" ja="チャンバー"/>
   <translation tag="CLOG" ja="詰まり"/>
   <translation tag="COLOR SENSORS" ja="カラーセンサー"/>
+  <translation tag="COLOUR" ja="色"/>
   <translation tag="CONFIGURATION" ja="設定"/>
   <translation tag="CONNECTION TYPE" ja="接続タイプ"/>
   <translation tag="CONTROLLABLE FANS" ja="制御可能なファン"/>
@@ -2307,6 +2312,7 @@
   <translation tag="LED strip available for lighting control" ja="照明制御用の LED ストリップが利用可能です"/>
   <translation tag="LED strip available. Add to config for lighting control?" ja="LEDストリップが使用可能です。照明制御のために設定に追加しますか？"/>
   <translation tag="LEDs" ja="LED"/>
+  <translation tag="LOAD" ja="ロード"/>
   <translation tag="LOAD CELLS" ja="ロードセル"/>
   <translation tag="LOADED" ja="装填済み"/>
   <translation tag="LOCKED" ja="ロック中"/>
@@ -2469,6 +2475,7 @@
   <translation tag="MACRO DEVICES" ja="マクロデバイス"/>
   <translation tag="MAIN POWER BUTTON" ja="メイン電源ボタン"/>
   <translation tag="MANUAL" ja="手動"/>
+  <translation tag="MATERIAL" ja="材料"/>
   <translation tag="MB RAM" ja="MB RAM"/>
   <translation tag="MCU" ja="MCU"/>
   <translation tag="MCU bridge daemon is shut down" ja="MCU ブリッジのデーモンが停止しています"/>
@@ -2676,6 +2683,7 @@
   <translation tag="My Printer" ja="マイプリンター"/>
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" ja="ハイスコア更新！&#10;{}&#10;タップでもう一度"/>
   <translation tag="NEWLY DISCOVERED" ja="新規検出"/>
+  <translation tag="NEXT BOX" ja="次のボックス"/>
   <translation tag="NOT AVAILABLE HERE" ja="この環境では利用不可"/>
   <translation tag="NOZ" ja="ノズル"/>
   <translation tag="Name" ja="名前"/>
@@ -4897,6 +4905,8 @@
   <translation tag="UI Scale" ja="UI スケール"/>
   <translation tag="UI Sounds" ja="UIサウンド"/>
   <translation tag="UI scale applies after restart" ja="UI スケールは再起動後に適用されます"/>
+  <translation tag="UNLOAD" ja="アンロード"/>
+  <translation tag="UPDATE" ja="更新"/>
   <translation tag="USB" ja="USB"/>
   <translation tag="USB DEVICES" ja="USBデバイス"/>
   <translation tag="USB drive connected" ja="USB ドライブが接続されました"/>

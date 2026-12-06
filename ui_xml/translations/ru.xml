@@ -130,7 +130,9 @@
   <translation tag="03 TEMPS" ru="03 ТЕМП"/>
   <translation tag="04 FILAMENT" ru="04 ФИЛАМЕНТ"/>
   <translation tag="04 TUNE" ru="04 НАСТРОЙКА"/>
+  <translation tag="05 BOX" ru="05 БОКС"/>
   <translation tag="05 CONFIG" ru="05 НАСТР"/>
+  <translation tag="06 CONFIG" ru="06 НАСТР"/>
   <translation tag="0°" ru="0°"/>
   <translation tag="1 Hardware Issue" ru="1 проблема с оборудованием"/>
   <translation tag="1 Issue Detected" ru="Обнаружена 1 проблема"/>
@@ -518,6 +520,8 @@
   <translation tag="BLTouch Controls" ru="Управление BLTouch"/>
   <translation tag="BLUETOOTH PRINTERS" ru="BLUETOOTH-ПРИНТЕРЫ"/>
   <translation tag="BLUETOOTH SCANNERS" ru="BLUETOOTH-СКАНЕРЫ"/>
+  <translation tag="BOX" ru="БОКС"/>
+  <translation tag="BRAND" ru="БРЕНД"/>
   <translation tag="Back" ru="Назад"/>
   <translation tag="Backtrace: {} frames" ru="Трассировка: {} кадра"/>
   <translation tag="Backtrace: {} frames_few" ru="Трассировка: {} кадра"/>
@@ -680,6 +684,7 @@
   <translation tag="CHM" ru="КАМ"/>
   <translation tag="CLOG" ru="ЗАСОР"/>
   <translation tag="COLOR SENSORS" ru="ДАТЧИКИ ЦВЕТА"/>
+  <translation tag="COLOUR" ru="ЦВЕТ"/>
   <translation tag="CONFIGURATION" ru="КОНФИГУРАЦИЯ"/>
   <translation tag="CONNECTION TYPE" ru="ТИП ПОДКЛЮЧЕНИЯ"/>
   <translation tag="CONTROLLABLE FANS" ru="УПРАВЛЯЕМЫЕ ВЕНТИЛЯТОРЫ"/>
@@ -2355,6 +2360,7 @@
   <translation tag="LED strip available for lighting control" ru="Светодиодная лента доступна для управления освещением"/>
   <translation tag="LED strip available. Add to config for lighting control?" ru="Доступна LED-лента. Добавить в конфигурацию для управления подсветкой?"/>
   <translation tag="LEDs" ru="LED"/>
+  <translation tag="LOAD" ru="ЗАГРУЗИТЬ"/>
   <translation tag="LOAD CELLS" ru="ТЕНЗОДАТЧИКИ"/>
   <translation tag="LOADED" ru="ЗАГРУЖЕН"/>
   <translation tag="LOCKED" ru="ЗАБЛОКИРОВАНО"/>
@@ -2517,6 +2523,7 @@
   <translation tag="MACRO DEVICES" ru="МАКРО-УСТРОЙСТВА"/>
   <translation tag="MAIN POWER BUTTON" ru="ГЛАВНАЯ КНОПКА ПИТАНИЯ"/>
   <translation tag="MANUAL" ru="ВРУЧНУЮ"/>
+  <translation tag="MATERIAL" ru="МАТЕРИАЛ"/>
   <translation tag="MB RAM" ru="МБ ОЗУ"/>
   <translation tag="MCU" ru="MCU"/>
   <translation tag="MCU bridge daemon is shut down" ru="Служба моста MCU остановлена"/>
@@ -2724,6 +2731,7 @@
   <translation tag="My Printer" ru="Мой принтер"/>
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" ru="НОВЫЙ РЕКОРД!&#10;{}&#10;Нажмите, чтобы сыграть снова"/>
   <translation tag="NEWLY DISCOVERED" ru="НЕДАВНО ОБНАРУЖЕНО"/>
+  <translation tag="NEXT BOX" ru="СЛЕД. БОКС"/>
   <translation tag="NOT AVAILABLE HERE" ru="ЗДЕСЬ НЕДОСТУПНО"/>
   <translation tag="NOZ" ru="СОПЛО"/>
   <translation tag="Name" ru="Название"/>
@@ -4963,6 +4971,8 @@
   <translation tag="UI Scale" ru="Масштаб интерфейса"/>
   <translation tag="UI Sounds" ru="Звуки интерфейса"/>
   <translation tag="UI scale applies after restart" ru="Масштаб интерфейса применяется после перезапуска"/>
+  <translation tag="UNLOAD" ru="ВЫГРУЗИТЬ"/>
+  <translation tag="UPDATE" ru="ОБНОВИТЬ"/>
   <translation tag="USB" ru="USB"/>
   <translation tag="USB DEVICES" ru="USB-УСТРОЙСТВА"/>
   <translation tag="USB drive connected" ru="USB-накопитель подключён"/>
