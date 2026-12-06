@@ -105,7 +105,9 @@ translations:
   03 TEMPS: 03 温度
   04 FILAMENT: 04 フィラメント
   04 TUNE: 04 チューニング
+  05 BOX: 05 ボックス
   05 CONFIG: 05 設定
+  06 CONFIG: 06 設定
   '0°': '0°'
   1 Hardware Issue: 'ハードウェアの問題 1 件'
   1 Issue Detected: '問題を 1 件検出'
@@ -495,6 +497,8 @@ translations:
   BLTouch Controls: BLTouchコントロール
   BLUETOOTH PRINTERS: Bluetooth プリンター
   BLUETOOTH SCANNERS: Bluetooth スキャナー
+  BOX: ボックス
+  BRAND: ブランド
   Back: 戻る
   'Backtrace: {} frames': 'バックトレース: {} フレーム'
   Backup Feeder: 予備フィーダー
@@ -655,6 +659,7 @@ translations:
   COLOR SENSORS: カラーセンサー
   Clipboard: "クリップボード"
   'Completed: {}': '完了: {}'
+  COLOUR: 色
   CONFIGURATION: 設定
   CONNECTION TYPE: 接続タイプ
   CONTROLLABLE FANS: 制御可能なファン
@@ -2390,6 +2395,7 @@ translations:
   LED strip available for lighting control: 照明制御用の LED ストリップが利用可能です
   LED strip available. Add to config for lighting control?: 'LEDストリップが使用可能です。照明制御のために設定に追加しますか？'
   LEDs: LED
+  LOAD: ロード
   LOAD CELLS: 'ロードセル'
   LOADED: 装填済み
   LOCKED: ロック中
@@ -2546,6 +2552,7 @@ translations:
   MACRO DEVICES: マクロデバイス
   MAIN POWER BUTTON: メイン電源ボタン
   MANUAL: 手動
+  MATERIAL: 材料
   MB RAM: MB RAM
   MCU: MCU
   MCU bridge daemon is shut down: MCU ブリッジのデーモンが停止しています
@@ -5048,6 +5055,7 @@ translations:
   UI Sounds: UIサウンド
   UI scale applies after restart: UI スケールは再起動後に適用されます
   Unload all stopped: 'すべてのアンロードを停止しました'
+  UNLOAD: アンロード
   USB: USB
   USB DEVICES: USBデバイス
   USB drive connected: USB ドライブが接続されました
@@ -5703,5 +5711,6 @@ translations:
   'Browse catalog...': 'カタログを見る...'
   ~{:.1f} Hz / turn: "約{:.1f} Hz / 回転"
   RUNNING: "動作中"
+  NEXT BOX: 次のボックス
   NOT AVAILABLE HERE: "この環境では利用不可"
   The plugin didn't say why.: "プラグインは理由を示していません。"

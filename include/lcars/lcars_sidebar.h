@@ -8,6 +8,8 @@
 /// be tapped. Which block is lit, and whether it shows at all, follow the
 /// navigation subjects (lcars_format.h: sidebar_block_for, sidebar_visible).
 
+#include "ui_widget_ref.h"
+
 #include "core/observer_guard.h"
 #include "lvgl.h"
 #include "subject_managed_panel.h"
@@ -20,7 +22,7 @@ class LcarsSidebar {
   public:
     static LcarsSidebar& instance();
 
-    /// lcars_sidebar_visible and lcars_sidebar_block (0 none, 2..5 a menu block).
+    /// lcars_sidebar_visible and lcars_sidebar_block (0 none, 2..6 a menu block).
     /// Before the sidebar's XML is created: a binding to a missing subject is
     /// skipped for good.
     void init_subjects();
@@ -42,7 +44,7 @@ class LcarsSidebar {
     SubjectManager subjects_;
     helix::Subject lcars_sidebar_visible_{};
     helix::Subject lcars_sidebar_block_{};
-    lv_obj_t* widget_ = nullptr;
+    helix::ui::WidgetRef widget_;
     std::array<ObserverGuard, 3> observers_{};
 };
 

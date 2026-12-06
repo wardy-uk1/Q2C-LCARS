@@ -130,7 +130,9 @@
   <translation tag="03 TEMPS" de="03 TEMP" en="03 TEMPS" es="03 TEMP" fr="03 TEMP" it="03 TEMP" ja="03 温度" pt="03 TEMP" ru="03 ТЕМП" zh="03 温度"/>
   <translation tag="04 FILAMENT" de="04 FILAMENT" en="04 FILAMENT" es="04 FILAMENTO" fr="04 FILAMENT" it="04 FILAMENTO" ja="04 フィラメント" pt="04 FILAMENTO" ru="04 ФИЛАМЕНТ" zh="04 耗材"/>
   <translation tag="04 TUNE" de="04 ABSTIMMEN" en="04 TUNE" es="04 AJUSTAR" fr="04 RÉGLER" it="04 REGOLA" ja="04 チューニング" pt="04 AJUSTAR" ru="04 НАСТРОЙКА" zh="04 调优"/>
+  <translation tag="05 BOX" de="05 BOX" en="05 BOX" es="05 BOX" fr="05 BOX" it="05 BOX" ja="05 ボックス" pt="05 BOX" ru="05 БОКС" zh="05 料盒"/>
   <translation tag="05 CONFIG" de="05 KONFIG" en="05 CONFIG" es="05 CONFIG" fr="05 CONFIG" it="05 CONFIG" ja="05 設定" pt="05 CONFIG" ru="05 НАСТР" zh="05 设置"/>
+  <translation tag="06 CONFIG" de="06 KONFIG" en="06 CONFIG" es="06 CONFIG" fr="06 CONFIG" it="06 CONFIG" ja="06 設定" pt="06 CONFIG" ru="06 НАСТР" zh="06 设置"/>
   <translation tag="0°" de="0°" en="0°" es="0°" fr="0°" it="0°" ja="0°" pt="0°" ru="0°" zh="0°"/>
   <translation tag="1 Hardware Issue" de="1 Hardware-Problem" en="1 Hardware Issue" es="1 problema de hardware" fr="1 problème matériel" it="1 problema hardware" ja="ハードウェアの問題 1 件" pt="1 problema de hardware" ru="1 проблема с оборудованием" zh="1 个硬件问题"/>
   <translation tag="1 Issue Detected" de="1 Problem erkannt" en="1 Issue Detected" es="1 problema detectado" fr="1 problème détecté" it="1 problema rilevato" ja="問題を 1 件検出" pt="1 problema detectado" ru="Обнаружена 1 проблема" zh="检测到 1 个问题"/>
@@ -518,6 +520,8 @@
   <translation tag="BLTouch Controls" de="BLTouch-Steuerung" en="BLTouch Controls" es="Controles BLTouch" fr="Commandes BLTouch" it="Controlli BLTouch" ja="BLTouchコントロール" pt="Controles BLTouch" ru="Управление BLTouch" zh="BLTouch 控制"/>
   <translation tag="BLUETOOTH PRINTERS" de="BLUETOOTH-DRUCKER" en="BLUETOOTH PRINTERS" es="IMPRESORAS BLUETOOTH" fr="IMPRIMANTES BLUETOOTH" it="STAMPANTI BLUETOOTH" ja="Bluetooth プリンター" pt="IMPRESSORAS BLUETOOTH" ru="BLUETOOTH-ПРИНТЕРЫ" zh="蓝牙打印机"/>
   <translation tag="BLUETOOTH SCANNERS" de="BLUETOOTH-SCANNER" en="BLUETOOTH SCANNERS" es="ESCÁNERES BLUETOOTH" fr="SCANNERS BLUETOOTH" it="SCANNER BLUETOOTH" ja="Bluetooth スキャナー" pt="LEITORES BLUETOOTH" ru="BLUETOOTH-СКАНЕРЫ" zh="蓝牙扫描器"/>
+  <translation tag="BOX" de="BOX" en="BOX" es="BOX" fr="BOX" it="BOX" ja="ボックス" pt="BOX" ru="БОКС" zh="料盒"/>
+  <translation tag="BRAND" de="MARKE" en="BRAND" es="MARCA" fr="MARQUE" it="MARCA" ja="ブランド" pt="MARCA" ru="БРЕНД" zh="品牌"/>
   <translation tag="Back" de="Zurück" en="Back" es="Volver" fr="Retour" it="Indietro" ja="戻る" pt="Voltar" ru="Назад" zh="返回"/>
   <translation tag="Backtrace: {} frames" de="Backtrace: {} Frames" en="Backtrace: {} frames" es="Traza inversa: {} marcos" fr="Trace : {} frames" it="Backtrace: {} frame" ja="バックトレース: {} フレーム" pt="Backtrace: {} quadros" ru="Трассировка: {} кадра" zh="回溯: {} 帧"/>
   <translation tag="Backtrace: {} frames_few" ru="Трассировка: {} кадра"/>
@@ -680,6 +684,7 @@
   <translation tag="CHM" de="KAM" en="CHM" es="CÁM" fr="CAIS" it="CAM" ja="チャンバー" pt="CÂM" ru="КАМ" zh="腔体"/>
   <translation tag="CLOG" de="VERSTOPFUNG" en="CLOG" es="OBSTRUCCIÓN" fr="BOUCHON" it="INTASAMENTO" ja="詰まり" pt="OBSTRUÇÃO" ru="ЗАСОР" zh="堵料"/>
   <translation tag="COLOR SENSORS" de="FARBSENSOREN" en="COLOR SENSORS" en-GB="COLOUR SENSORS" es="SENSORES DE COLOR" fr="CAPTEURS DE COULEUR" it="SENSORI DI COLORE" ja="カラーセンサー" pt="SENSORES DE COR" ru="ДАТЧИКИ ЦВЕТА" zh="颜色传感器"/>
+  <translation tag="COLOUR" de="FARBE" en="COLOUR" es="COLOR" fr="COULEUR" it="COLORE" ja="色" pt="COR" ru="ЦВЕТ" zh="颜色"/>
   <translation tag="CONFIGURATION" de="KONFIGURATION" en="CONFIGURATION" es="CONFIGURACIÓN" fr="CONFIGURATION" it="CONFIGURAZIONE" ja="設定" pt="CONFIGURAÇÃO" ru="КОНФИГУРАЦИЯ" zh="配置"/>
   <translation tag="CONNECTION TYPE" de="VERBINDUNGSTYP" en="CONNECTION TYPE" es="TIPO DE CONEXIÓN" fr="TYPE DE CONNEXION" it="TIPO DI CONNESSIONE" ja="接続タイプ" pt="TIPO DE CONEXÃO" ru="ТИП ПОДКЛЮЧЕНИЯ" zh="连接类型"/>
   <translation tag="CONTROLLABLE FANS" de="STEUERBARE LÜFTER" en="CONTROLLABLE FANS" es="VENTILADORES CONTROLABLES" fr="VENTILATEURS CONTRÔLABLES" it="VENTOLE CONTROLLABILI" ja="制御可能なファン" pt="VENTOINHAS CONTROLÁVEIS" ru="УПРАВЛЯЕМЫЕ ВЕНТИЛЯТОРЫ" zh="可控风扇"/>
@@ -2355,6 +2360,7 @@
   <translation tag="LED strip available for lighting control" de="LED-Streifen zur Beleuchtungssteuerung verfügbar" en="LED strip available for lighting control" es="Tira LED disponible para control de iluminación" fr="Bandeau LED disponible pour le contrôle de l&apos;éclairage" it="Striscia LED disponibile per il controllo dell&apos;illuminazione" ja="照明制御用の LED ストリップが利用可能です" pt="Fita de LED disponível para controle de iluminação" ru="Светодиодная лента доступна для управления освещением" zh="LED 灯带可用于照明控制"/>
   <translation tag="LED strip available. Add to config for lighting control?" de="LED-Streifen verfügbar. Zur Konfiguration hinzufügen, um die Beleuchtung zu steuern?" en="LED strip available. Add to config for lighting control?" es="Tira LED disponible. ¿Añadirla a la configuración para controlar la iluminación?" fr="Bandeau LED disponible. L&apos;ajouter à la configuration pour contrôler l&apos;éclairage ?" it="Striscia LED disponibile. Aggiungerla alla configurazione per controllare l&apos;illuminazione?" ja="LEDストリップが使用可能です。照明制御のために設定に追加しますか？" pt="Fita de LED disponível. Adicionar à configuração para controlar a iluminação?" ru="Доступна LED-лента. Добавить в конфигурацию для управления подсветкой?" zh="检测到 LED 灯带。添加到配置中以控制照明？"/>
   <translation tag="LEDs" de="LEDs" en="LEDs" es="LEDs" fr="LEDs" it="LEDs" ja="LED" pt="LEDs" ru="LED" zh="LED"/>
+  <translation tag="LOAD" de="LADEN" en="LOAD" es="CARGAR" fr="CHARGER" it="CARICA" ja="ロード" pt="CARREGAR" ru="ЗАГРУЗИТЬ" zh="加载"/>
   <translation tag="LOAD CELLS" de="WÄGEZELLEN" en="LOAD CELLS" es="CELDAS DE CARGA" fr="CELLULES DE CHARGE" it="CELLE DI CARICO" ja="ロードセル" pt="CÉLULAS DE CARGA" ru="ТЕНЗОДАТЧИКИ" zh="称重传感器"/>
   <translation tag="LOADED" de="GELADEN" en="LOADED" es="CARGADO" fr="CHARGÉ" it="CARICATO" ja="装填済み" pt="CARREGADO" ru="ЗАГРУЖЕН" zh="已加载"/>
   <translation tag="LOCKED" de="GESPERRT" en="LOCKED" es="BLOQUEADO" fr="VERROUILLÉ" it="BLOCCATO" ja="ロック中" pt="BLOQUEADO" ru="ЗАБЛОКИРОВАНО" zh="已锁定"/>
@@ -2517,6 +2523,7 @@
   <translation tag="MACRO DEVICES" de="MAKRO-GERÄTE" en="MACRO DEVICES" es="DISPOSITIVOS DE MACRO" fr="APPAREILS MACRO" it="DISPOSITIVI MACRO" ja="マクロデバイス" pt="DISPOSITIVOS DE MACRO" ru="МАКРО-УСТРОЙСТВА" zh="宏设备"/>
   <translation tag="MAIN POWER BUTTON" de="HAUPTSCHALTER" en="MAIN POWER BUTTON" es="BOTÓN DE ENCENDIDO PRINCIPAL" fr="BOUTON D&apos;ALIMENTATION PRINCIPAL" it="PULSANTE DI ACCENSIONE PRINCIPALE" ja="メイン電源ボタン" pt="BOTÃO DE ENERGIA PRINCIPAL" ru="ГЛАВНАЯ КНОПКА ПИТАНИЯ" zh="主电源按钮"/>
   <translation tag="MANUAL" de="MANUELL" en="MANUAL" es="MANUAL" fr="MANUEL" it="MANUALE" ja="手動" pt="MANUAL" ru="ВРУЧНУЮ" zh="手动"/>
+  <translation tag="MATERIAL" de="MATERIAL" en="MATERIAL" es="MATERIAL" fr="MATÉRIAU" it="MATERIALE" ja="材料" pt="MATERIAL" ru="МАТЕРИАЛ" zh="材料"/>
   <translation tag="MB RAM" de="MB RAM" en="MB RAM" es="MB de RAM" fr="Mo de RAM" it="MB RAM" ja="MB RAM" pt="MB RAM" ru="МБ ОЗУ" zh="MB 内存"/>
   <translation tag="MCU" de="MCU" en="MCU" es="MCU" fr="MCU" it="MCU" ja="MCU" pt="MCU" ru="MCU" zh="MCU"/>
   <translation tag="MCU bridge daemon is shut down" de="Der MCU-Bridge-Dienst ist beendet" en="MCU bridge daemon is shut down" es="El servicio puente del MCU está detenido" fr="Le démon de pont MCU est arrêté" it="Il servizio bridge MCU è arrestato" ja="MCU ブリッジのデーモンが停止しています" pt="O serviço de ponte do MCU está parado" ru="Служба моста MCU остановлена" zh="MCU 桥接守护进程已关闭"/>
@@ -2724,6 +2731,7 @@
   <translation tag="My Printer" de="Mein Drucker" en="My Printer" es="Mi Impresora" fr="Mon imprimante" it="La mia stampante" ja="マイプリンター" pt="Minha Impressora" ru="Мой принтер" zh="我的打印机"/>
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" de="NEUER BESTWERT!&#10;{}&#10;Zum erneuten Spielen tippen" en="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" es="¡NUEVO RÉCORD!&#10;{}&#10;Toca para jugar de nuevo" fr="NOUVEAU RECORD !&#10;{}&#10;Touchez pour rejouer" it="NUOVO RECORD!&#10;{}&#10;Tocca per rigiocare" ja="ハイスコア更新！&#10;{}&#10;タップでもう一度" pt="NOVO RECORDE!&#10;{}&#10;Toque para jogar de novo" ru="НОВЫЙ РЕКОРД!&#10;{}&#10;Нажмите, чтобы сыграть снова" zh="新纪录！&#10;{}&#10;点按再玩一次"/>
   <translation tag="NEWLY DISCOVERED" de="NEU ENTDECKT" en="NEWLY DISCOVERED" es="RECIÉN DESCUBIERTO" fr="NOUVELLEMENT DÉCOUVERT" it="APPENA RILEVATO" ja="新規検出" pt="RECÉM DESCOBERTO" ru="НЕДАВНО ОБНАРУЖЕНО" zh="新发现"/>
+  <translation tag="NEXT BOX" de="NÄCHSTE BOX" en="NEXT BOX" es="SIGUIENTE BOX" fr="BOX SUIVANTE" it="BOX SUCCESSIVO" ja="次のボックス" pt="PRÓXIMA BOX" ru="СЛЕД. БОКС" zh="下一个料盒"/>
   <translation tag="NOT AVAILABLE HERE" de="HIER NICHT VERFÜGBAR" en="NOT AVAILABLE HERE" es="NO DISPONIBLE AQUÍ" fr="NON DISPONIBLE ICI" it="NON DISPONIBILE QUI" ja="この環境では利用不可" pt="NÃO DISPONÍVEL AQUI" ru="ЗДЕСЬ НЕДОСТУПНО" zh="此处不可用"/>
   <translation tag="NOZ" de="DÜSE" en="NOZ" es="BOQ" fr="BUSE" it="UGELLO" ja="ノズル" pt="BICO" ru="СОПЛО" zh="喷嘴"/>
   <translation tag="Name" de="Name" en="Name" es="Nombre" fr="Nom" it="Nome" ja="名前" pt="Nome" ru="Название" zh="名称"/>
@@ -4963,6 +4971,7 @@
   <translation tag="UI Scale" de="UI-Skalierung" en="UI Scale" es="Escala de interfaz" fr="Échelle de l&apos;interface" it="Scala dell&apos;interfaccia" ja="UI スケール" pt="Escala da interface" ru="Масштаб интерфейса" zh="界面缩放"/>
   <translation tag="UI Sounds" de="UI-Töne" en="UI Sounds" es="Sonidos de interfaz" fr="Sons de l&apos;interface" it="Suoni interfaccia" ja="UIサウンド" pt="Sons da Interface" ru="Звуки интерфейса" zh="界面声音"/>
   <translation tag="UI scale applies after restart" de="UI-Skalierung gilt nach Neustart" en="UI scale applies after restart" es="La escala de interfaz se aplica tras reiniciar" fr="L&apos;échelle de l&apos;interface sera effective après redémarrage" it="La scala dell&apos;interfaccia è attiva dopo il riavvio" ja="UI スケールは再起動後に適用されます" pt="A escala da interface aplica-se após reiniciar" ru="Масштаб интерфейса применяется после перезапуска" zh="界面缩放将在重启后生效"/>
+  <translation tag="UNLOAD" de="ENTLADEN" en="UNLOAD" es="DESCARGAR" fr="DÉCHARGER" it="SCARICA" ja="アンロード" pt="DESCARREGAR" ru="ВЫГРУЗИТЬ" zh="卸载"/>
   <translation tag="USB" de="USB" en="USB" es="USB" fr="USB" it="USB" ja="USB" pt="USB" ru="USB" zh="USB"/>
   <translation tag="USB DEVICES" de="USB-GERÄTE" en="USB DEVICES" es="DISPOSITIVOS USB" fr="APPAREILS USB" it="DISPOSITIVI USB" ja="USBデバイス" pt="DISPOSITIVOS USB" ru="USB-УСТРОЙСТВА" zh="USB 设备"/>
   <translation tag="USB drive connected" de="USB-Laufwerk verbunden" en="USB drive connected" es="Unidad USB conectada" fr="Clé USB connectée" it="Unità USB connessa" ja="USB ドライブが接続されました" pt="Unidade USB conectada" ru="USB-накопитель подключён" zh="U 盘已连接"/>

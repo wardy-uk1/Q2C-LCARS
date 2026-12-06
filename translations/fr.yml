@@ -117,7 +117,9 @@ translations:
   03 TEMPS: 03 TEMP
   04 FILAMENT: 04 FILAMENT
   04 TUNE: 04 RÉGLER
+  05 BOX: 05 BOX
   05 CONFIG: 05 CONFIG
+  06 CONFIG: 06 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problème matériel'
   1 Issue Detected: '1 problème détecté'
@@ -507,6 +509,8 @@ translations:
   BLTouch Controls: Commandes BLTouch
   BLUETOOTH PRINTERS: IMPRIMANTES BLUETOOTH
   BLUETOOTH SCANNERS: SCANNERS BLUETOOTH
+  BOX: BOX
+  BRAND: MARQUE
   Back: Retour
   'Backtrace: {} frames': 'Trace : {} frames'
   Backup Feeder: Alimentateur de secours
@@ -667,6 +671,7 @@ translations:
   COLOR SENSORS: CAPTEURS DE COULEUR
   Clipboard: "Presse-papiers"
   'Completed: {}': 'Terminé : {}'
+  COLOUR: COULEUR
   CONFIGURATION: CONFIGURATION
   CONNECTION TYPE: TYPE DE CONNEXION
   CONTROLLABLE FANS: VENTILATEURS CONTRÔLABLES
@@ -2402,6 +2407,7 @@ translations:
   LED strip available for lighting control: Bandeau LED disponible pour le contrôle de l'éclairage
   LED strip available. Add to config for lighting control?: 'Bandeau LED disponible. L''ajouter à la configuration pour contrôler l''éclairage ?'
   LEDs: LEDs
+  LOAD: CHARGER
   LOAD CELLS: 'CELLULES DE CHARGE'
   LOADED: CHARGÉ
   LOCKED: VERROUILLÉ
@@ -2558,6 +2564,7 @@ translations:
   MACRO DEVICES: APPAREILS MACRO
   MAIN POWER BUTTON: BOUTON D'ALIMENTATION PRINCIPAL
   MANUAL: MANUEL
+  MATERIAL: MATÉRIAU
   MB RAM: Mo de RAM
   MCU: MCU
   MCU bridge daemon is shut down: Le démon de pont MCU est arrêté
@@ -5060,6 +5067,7 @@ translations:
   UI Sounds: Sons de l'interface
   UI scale applies after restart: L'échelle de l'interface sera effective après redémarrage
   Unload all stopped: 'Déchargement global arrêté'
+  UNLOAD: DÉCHARGER
   USB: USB
   USB DEVICES: APPAREILS USB
   USB drive connected: Clé USB connectée
@@ -5715,5 +5723,6 @@ translations:
   'Browse catalog...': 'Parcourir le catalogue...'
   ~{:.1f} Hz / turn: "~{:.1f} Hz / tour"
   RUNNING: "ACTIF"
+  NEXT BOX: BOX SUIVANTE
   NOT AVAILABLE HERE: "NON DISPONIBLE ICI"
   The plugin didn't say why.: "Le plugin n'a pas donné de raison."

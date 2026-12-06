@@ -1,6 +1,8 @@
 // Copyright (C) 2025-2026 356C LLC
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "ui_obj_flags.h"
+
 #include "../../include/theme_manager.h"
 #include "../../include/ui_nav_manager.h"
 #include "../lvgl_test_fixture.h"
@@ -595,18 +597,18 @@ TEST_CASE_METHOD(AppShellTestFixture,
     // LCARS Home: its own menu, no nav bar and no gap.
     lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
     dsm.set_lcars_style(helix::lcars::LcarsStyle::Century24);
-    CHECK(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
-    CHECK(lv_obj_has_flag(gap, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(gap, LV_OBJ_FLAG_HIDDEN));
 
     // Any other panel: still no nav bar; the gap leaves room for the LCARS sidebar.
     lv_subject_set_int(active, static_cast<int>(helix::PanelId::Settings));
-    CHECK(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
-    CHECK_FALSE(lv_obj_has_flag(gap, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK_FALSE(helix::ui::obj_has_flags(gap, LV_OBJ_FLAG_HIDDEN));
 
     // LCARS Off: the stock nav bar, no gap.
     dsm.set_lcars_style(helix::lcars::LcarsStyle::Off);
-    CHECK_FALSE(lv_obj_has_flag(navbar, LV_OBJ_FLAG_HIDDEN));
-    CHECK(lv_obj_has_flag(gap, LV_OBJ_FLAG_HIDDEN));
+    CHECK_FALSE(helix::ui::obj_has_flags(navbar, LV_OBJ_FLAG_HIDDEN));
+    CHECK(helix::ui::obj_has_flags(gap, LV_OBJ_FLAG_HIDDEN));
     lv_subject_set_int(active, static_cast<int>(helix::PanelId::Home));
 }
 

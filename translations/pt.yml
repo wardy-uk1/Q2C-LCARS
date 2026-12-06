@@ -105,7 +105,9 @@ translations:
   03 TEMPS: 03 TEMP
   04 FILAMENT: 04 FILAMENTO
   04 TUNE: 04 AJUSTAR
+  05 BOX: 05 BOX
   05 CONFIG: 05 CONFIG
+  06 CONFIG: 06 CONFIG
   '0°': '0°'
   1 Hardware Issue: '1 problema de hardware'
   1 Issue Detected: '1 problema detectado'
@@ -495,6 +497,8 @@ translations:
   BLTouch Controls: Controles BLTouch
   BLUETOOTH PRINTERS: IMPRESSORAS BLUETOOTH
   BLUETOOTH SCANNERS: LEITORES BLUETOOTH
+  BOX: BOX
+  BRAND: MARCA
   Back: Voltar
   'Backtrace: {} frames': 'Backtrace: {} quadros'
   Backup Feeder: Alimentador de reserva
@@ -655,6 +659,7 @@ translations:
   COLOR SENSORS: SENSORES DE COR
   Clipboard: "Área de transferência"
   'Completed: {}': 'Concluído: {}'
+  COLOUR: COR
   CONFIGURATION: CONFIGURAÇÃO
   CONNECTION TYPE: TIPO DE CONEXÃO
   CONTROLLABLE FANS: VENTOINHAS CONTROLÁVEIS
@@ -2390,6 +2395,7 @@ translations:
   LED strip available for lighting control: Fita de LED disponível para controle de iluminação
   LED strip available. Add to config for lighting control?: 'Fita de LED disponível. Adicionar à configuração para controlar a iluminação?'
   LEDs: LEDs
+  LOAD: CARREGAR
   LOAD CELLS: 'CÉLULAS DE CARGA'
   LOADED: CARREGADO
   LOCKED: BLOQUEADO
@@ -2546,6 +2552,7 @@ translations:
   MACRO DEVICES: DISPOSITIVOS DE MACRO
   MAIN POWER BUTTON: BOTÃO DE ENERGIA PRINCIPAL
   MANUAL: MANUAL
+  MATERIAL: MATERIAL
   MB RAM: MB RAM
   MCU: MCU
   MCU bridge daemon is shut down: O serviço de ponte do MCU está parado
@@ -5048,6 +5055,7 @@ translations:
   UI Sounds: Sons da Interface
   UI scale applies after restart: A escala da interface aplica-se após reiniciar
   Unload all stopped: Descarregamento de todos interrompido
+  UNLOAD: DESCARREGAR
   USB: USB
   USB DEVICES: DISPOSITIVOS USB
   USB drive connected: Unidade USB conectada
@@ -5703,5 +5711,6 @@ translations:
   'Browse catalog...': 'Procurar no catálogo...'
   ~{:.1f} Hz / turn: "~{:.1f} Hz / volta"
   RUNNING: "EM EXECUÇÃO"
+  NEXT BOX: PRÓXIMA BOX
   NOT AVAILABLE HERE: "NÃO DISPONÍVEL AQUI"
   The plugin didn't say why.: "O plugin não informou o motivo."

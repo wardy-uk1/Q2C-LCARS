@@ -4,6 +4,7 @@
 
 #include "ui_nav.h"
 
+#include "display_numbering.h"
 #include "klippy_state.h"
 
 #include <cmath>
@@ -81,6 +82,9 @@ int sidebar_block_for(int active_panel, const char* top_overlay) {
     if (top == "temp_graph_overlay") {
         return 3;
     }
+    if (top == "lcars_box_overlay") {
+        return 5;
+    }
     if (!top.empty()) {
         return 0;
     }
@@ -88,7 +92,7 @@ int sidebar_block_for(int active_panel, const char* top_overlay) {
         return 4;
     }
     if (active_panel == static_cast<int>(PanelId::Settings)) {
-        return 5;
+        return 6;
     }
     return 0;
 }
@@ -100,6 +104,22 @@ bool sidebar_visible(LcarsStyle style, bool portrait, int active_panel, const ch
     }
     const bool overlay_open = top_overlay != nullptr && top_overlay[0] != '\0';
     return active_panel != static_cast<int>(PanelId::Home) || overlay_open;
+}
+
+std::string box_slot_title(int slot) {
+    return "SLOT " + std::to_string(ui::lane_number(slot));
+}
+
+int box_page_first(int slot) {
+    return slot < 0 ? 0 : (slot / kBoxSlotsPerPage) * kBoxSlotsPerPage;
+}
+
+int box_next_page_slot(int slot, int slot_count) {
+    if (slot_count <= kBoxSlotsPerPage) {
+        return slot;
+    }
+    const int next = box_page_first(slot) + kBoxSlotsPerPage;
+    return next < slot_count ? next : 0;
 }
 
 const char* state_label(LcarsState s) {

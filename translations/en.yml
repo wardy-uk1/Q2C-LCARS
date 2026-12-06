@@ -105,7 +105,9 @@ translations:
   03 TEMPS: 03 TEMPS
   04 FILAMENT: 04 FILAMENT
   04 TUNE: 04 TUNE
+  05 BOX: 05 BOX
   05 CONFIG: 05 CONFIG
+  06 CONFIG: 06 CONFIG
   '0°': '0°'
   1 Hardware Issue: 1 Hardware Issue
   1 Issue Detected: 1 Issue Detected
@@ -497,6 +499,8 @@ translations:
   BLTouch Controls: BLTouch Controls
   BLUETOOTH PRINTERS: BLUETOOTH PRINTERS
   BLUETOOTH SCANNERS: BLUETOOTH SCANNERS
+  BOX: BOX
+  BRAND: BRAND
   Back: Back
   'Backtrace: {} frames': 'Backtrace: {} frames'
   Backup Feeder: Backup Feeder
@@ -657,6 +661,7 @@ translations:
   COLOR SENSORS: COLOR SENSORS
   Clipboard: Clipboard
   'Completed: {}': 'Completed: {}'
+  COLOUR: COLOUR
   CONFIGURATION: CONFIGURATION
   CONNECTION TYPE: CONNECTION TYPE
   CONTROLLABLE FANS: CONTROLLABLE FANS
@@ -2374,6 +2379,7 @@ translations:
   LED strip available for lighting control: LED strip available for lighting control
   LED strip available. Add to config for lighting control?: LED strip available. Add to config for lighting control?
   LEDs: LEDs
+  LOAD: LOAD
   LOAD CELLS: LOAD CELLS
   LOADED: LOADED
   LOCKED: LOCKED
@@ -2529,6 +2535,7 @@ translations:
   MACRO DEVICES: MACRO DEVICES
   MAIN POWER BUTTON: MAIN POWER BUTTON
   MANUAL: MANUAL
+  MATERIAL: MATERIAL
   MB RAM: MB RAM
   MCU: MCU
   MCU bridge daemon is shut down: MCU bridge daemon is shut down
@@ -5020,6 +5027,7 @@ translations:
   UI Sounds: UI Sounds
   UI scale applies after restart: UI scale applies after restart
   Unload all stopped: Unload all stopped
+  UNLOAD: UNLOAD
   USB: USB
   USB DEVICES: USB DEVICES
   USB drive connected: USB drive connected
@@ -5656,5 +5664,6 @@ translations:
   'Recycled': 'Recycled'
   ~{:.1f} Hz / turn: ~{:.1f} Hz / turn
   RUNNING: "RUNNING"
+  NEXT BOX: NEXT BOX
   NOT AVAILABLE HERE: "NOT AVAILABLE HERE"
   The plugin didn't say why.: "The plugin didn't say why."

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Q2C-LCARS BOX screen: one colour to pick, from the palette the box's
+     firmware keeps. -->
+<component>
+  <api>
+    <prop name="index" type="string" default="0"/>
+    <prop name="swatch" type="color" default="0x404040"/>
+  </api>
+  <view extends="lv_obj"
+        width="48" height="40" style_bg_opa="255" style_bg_color="$swatch" style_radius="8" style_border_width="2"
+        style_border_color="#text_muted" style_pad_all="0" clickable="true" scrollable="false">
+    <event_cb trigger="clicked" callback="lcars_box_pick_cb" user_data="$index"/>
+  </view>
+</component>

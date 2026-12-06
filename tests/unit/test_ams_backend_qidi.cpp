@@ -1225,6 +1225,20 @@ type                           = PETG-CF
 2                              = eSUN
 )INI";
 
+TEST_CASE("QIDI Box offers its filament list's names, colours and vendors for editing",
+          "[ams][qidi_box]") {
+    AmsBackendQidi backend(nullptr, nullptr);
+    // Before the list loads there is nothing the Box would accept.
+    REQUIRE(backend.identity_choices().materials.empty());
+
+    QidiBoxTestAccess::apply_filas_list(backend, kStockFilasExcerpt);
+    const helix::SlotIdentityChoices c = backend.identity_choices();
+    // In list order: the names pick a row, the type alone would pick the first of its type.
+    CHECK(c.materials == std::vector<std::string>{"PLA Rapido", "ABS Rapido", "PETG-CF"});
+    CHECK(c.colors == std::vector<std::uint32_t>{0xFAFAFA, 0x060606, 0xFF362D, 0xB87F2B});
+    CHECK(c.brands == std::vector<std::string>{"Generic", "QIDI", "eSUN"});
+}
+
 TEST_CASE("QIDI Box apply_filas_list ignores bad sections and atomically swaps",
           "[ams][qidi_box]") {
     AmsBackendQidi backend(nullptr, nullptr);

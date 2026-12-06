@@ -9,6 +9,7 @@
 #include "core/static_subject_registry.h"
 #include "core/update_queue.h"
 #include "display_settings_manager.h"
+#include "lcars/lcars_box_screen.h"
 #include "lcars/lcars_format.h"
 #include "src/ui/panel_widgets/motion_widget.h"
 #include "state/subject_macros.h"
@@ -62,9 +63,9 @@ void LcarsSidebar::deinit_subjects() {
 
 void LcarsSidebar::attach() {
     init_subjects();
-    if (widget_ == nullptr) {
+    if (widget_.get() == nullptr) {
         widget_ = static_cast<lv_obj_t*>(lv_xml_create(lv_layer_top(), "lcars_sidebar", nullptr));
-        if (widget_ == nullptr) {
+        if (widget_.get() == nullptr) {
             spdlog::error("[LcarsSidebar] Could not create the sidebar");
             return;
         }
@@ -123,6 +124,8 @@ void LcarsSidebar::register_callbacks() {
                                                  lv_screen_active());
         });
     });
+    lv_xml_register_event_cb(nullptr, "lcars_sb_box_cb",
+                             [](lv_event_t*) { go_home_then([]() { open_lcars_box(); }); });
     lv_xml_register_event_cb(nullptr, "lcars_sb_filament_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::Filament); });
     lv_xml_register_event_cb(nullptr, "lcars_sb_config_cb",

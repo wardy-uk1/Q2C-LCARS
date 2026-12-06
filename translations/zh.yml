@@ -105,7 +105,9 @@ translations:
   03 TEMPS: 03 温度
   04 FILAMENT: 04 耗材
   04 TUNE: 04 调优
+  05 BOX: 05 料盒
   05 CONFIG: 05 设置
+  06 CONFIG: 06 设置
   '0°': '0°'
   1 Hardware Issue: '1 个硬件问题'
   1 Issue Detected: '检测到 1 个问题'
@@ -495,6 +497,8 @@ translations:
   BLTouch Controls: BLTouch 控制
   BLUETOOTH PRINTERS: 蓝牙打印机
   BLUETOOTH SCANNERS: 蓝牙扫描器
+  BOX: 料盒
+  BRAND: 品牌
   Back: 返回
   'Backtrace: {} frames': '回溯: {} 帧'
   Backup Feeder: 备用送料器
@@ -655,6 +659,7 @@ translations:
   COLOR SENSORS: 颜色传感器
   Clipboard: "剪贴板"
   'Completed: {}': '已完成：{}'
+  COLOUR: 颜色
   CONFIGURATION: 配置
   CONNECTION TYPE: 连接类型
   CONTROLLABLE FANS: 可控风扇
@@ -2390,6 +2395,7 @@ translations:
   LED strip available for lighting control: LED 灯带可用于照明控制
   LED strip available. Add to config for lighting control?: '检测到 LED 灯带。添加到配置中以控制照明？'
   LEDs: LED
+  LOAD: 加载
   LOAD CELLS: '称重传感器'
   LOADED: 已加载
   LOCKED: 已锁定
@@ -2546,6 +2552,7 @@ translations:
   MACRO DEVICES: 宏设备
   MAIN POWER BUTTON: 主电源按钮
   MANUAL: 手动
+  MATERIAL: 材料
   MB RAM: MB 内存
   MCU: MCU
   MCU bridge daemon is shut down: MCU 桥接守护进程已关闭
@@ -5048,6 +5055,7 @@ translations:
   UI Sounds: 界面声音
   UI scale applies after restart: 界面缩放将在重启后生效
   Unload all stopped: '全部卸载已停止'
+  UNLOAD: 卸载
   USB: USB
   USB DEVICES: USB 设备
   USB drive connected: U 盘已连接
@@ -5703,5 +5711,6 @@ translations:
   'Browse catalog...': '浏览目录...'
   ~{:.1f} Hz / turn: "约 {:.1f} Hz / 圈"
   RUNNING: "运行中"
+  NEXT BOX: 下一个料盒
   NOT AVAILABLE HERE: "此处不可用"
   The plugin didn't say why.: "插件未说明原因。"

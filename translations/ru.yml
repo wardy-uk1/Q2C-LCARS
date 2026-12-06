@@ -153,7 +153,9 @@ translations:
   03 TEMPS: 03 ТЕМП
   04 FILAMENT: 04 ФИЛАМЕНТ
   04 TUNE: 04 НАСТРОЙКА
+  05 BOX: 05 БОКС
   05 CONFIG: 05 НАСТР
+  06 CONFIG: 06 НАСТР
   '0°': '0°'
   1 Hardware Issue: '1 проблема с оборудованием'
   1 Issue Detected: 'Обнаружена 1 проблема'
@@ -547,6 +549,8 @@ translations:
   BLTouch Controls: Управление BLTouch
   BLUETOOTH PRINTERS: BLUETOOTH-ПРИНТЕРЫ
   BLUETOOTH SCANNERS: BLUETOOTH-СКАНЕРЫ
+  BOX: БОКС
+  BRAND: БРЕНД
   Back: Назад
   'Backtrace: {} frames':
     one: 'Трассировка: {} кадр'
@@ -711,6 +715,7 @@ translations:
   COLOR SENSORS: ДАТЧИКИ ЦВЕТА
   Clipboard: "Буфер обмена"
   'Completed: {}': 'Завершено: {}'
+  COLOUR: ЦВЕТ
   CONFIGURATION: КОНФИГУРАЦИЯ
   CONNECTION TYPE: ТИП ПОДКЛЮЧЕНИЯ
   CONTROLLABLE FANS: УПРАВЛЯЕМЫЕ ВЕНТИЛЯТОРЫ
@@ -2454,6 +2459,7 @@ translations:
   LED strip available for lighting control: Светодиодная лента доступна для управления освещением
   LED strip available. Add to config for lighting control?: 'Доступна LED-лента. Добавить в конфигурацию для управления подсветкой?'
   LEDs: LED
+  LOAD: ЗАГРУЗИТЬ
   LOAD CELLS: 'ТЕНЗОДАТЧИКИ'
   LOADED: ЗАГРУЖЕН
   LOCKED: ЗАБЛОКИРОВАНО
@@ -2610,6 +2616,7 @@ translations:
   MACRO DEVICES: МАКРО-УСТРОЙСТВА
   MAIN POWER BUTTON: ГЛАВНАЯ КНОПКА ПИТАНИЯ
   MANUAL: ВРУЧНУЮ
+  MATERIAL: МАТЕРИАЛ
   MB RAM: МБ ОЗУ
   MCU: MCU
   MCU bridge daemon is shut down: Служба моста MCU остановлена
@@ -5136,6 +5143,7 @@ translations:
   UI Sounds: Звуки интерфейса
   UI scale applies after restart: Масштаб интерфейса применяется после перезапуска
   Unload all stopped: 'Выгрузка всех остановлена'
+  UNLOAD: ВЫГРУЗИТЬ
   USB: USB
   USB DEVICES: USB-УСТРОЙСТВА
   USB drive connected: USB-накопитель подключён
@@ -5819,5 +5827,6 @@ translations:
   'Browse catalog...': 'Обзор каталога...'
   ~{:.1f} Hz / turn: "~{:.1f} Гц / оборот"
   RUNNING: "РАБОТАЕТ"
+  NEXT BOX: СЛЕД. БОКС
   NOT AVAILABLE HERE: "ЗДЕСЬ НЕДОСТУПНО"
   The plugin didn't say why.: "Плагин не указал причину."

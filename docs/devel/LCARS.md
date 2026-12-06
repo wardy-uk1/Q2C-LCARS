@@ -60,6 +60,21 @@ Status, and outlines the block of the screen you are on (`sidebar_block_for`, fr
 publishes). A block jumps straight to its screen: overlays close first, so screens
 never stack.
 
+The menu reads 01 STATUS (top elbow), 02 MOTION, 03 TEMPS, 04 FILAMENT, 05 BOX (only
+with a filament box, `ams_slot_count` above 0) and 06 CONFIG (bottom elbow).
+
+## The BOX screen
+
+`lcars_box_overlay.xml` (`LcarsBoxScreen`, `include/lcars/lcars_box_screen.h`) opens from
+05 BOX beside the sidebar: the four slots of one box (NEXT BOX pages through more), the
+chosen slot's MATERIAL, COLOUR and BRAND, and LOAD / UNLOAD. Tapping a field swaps the
+view for a chooser filled from `AmsBackend::identity_choices()`, the values the box's
+firmware keeps (the QIDI Box: its filament list's names, colordict and vendor_list), or
+general lists where a backend has none (`box_choices_or_defaults`). A pick saves at once
+through `AmsState::commit_slot_edit`. LOAD and UNLOAD go through `execute_filament_load`
+and `execute_filament_unload` (nozzle preheat included) and are disabled while a job holds
+the machine.
+
 The stardate follows Replicator Ops: year, two-digit day, dot, two-digit month
 (2 Dec 2026 is `202602.12`).
 

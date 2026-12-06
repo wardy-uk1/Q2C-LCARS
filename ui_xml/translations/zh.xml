@@ -94,7 +94,9 @@
   <translation tag="03 TEMPS" zh="03 温度"/>
   <translation tag="04 FILAMENT" zh="04 耗材"/>
   <translation tag="04 TUNE" zh="04 调优"/>
+  <translation tag="05 BOX" zh="05 料盒"/>
   <translation tag="05 CONFIG" zh="05 设置"/>
+  <translation tag="06 CONFIG" zh="06 设置"/>
   <translation tag="0°" zh="0°"/>
   <translation tag="1 Hardware Issue" zh="1 个硬件问题"/>
   <translation tag="1 Issue Detected" zh="检测到 1 个问题"/>
@@ -479,6 +481,8 @@
   <translation tag="BLTouch Controls" zh="BLTouch 控制"/>
   <translation tag="BLUETOOTH PRINTERS" zh="蓝牙打印机"/>
   <translation tag="BLUETOOTH SCANNERS" zh="蓝牙扫描器"/>
+  <translation tag="BOX" zh="料盒"/>
+  <translation tag="BRAND" zh="品牌"/>
   <translation tag="Back" zh="返回"/>
   <translation tag="Backtrace: {} frames" zh="回溯: {} 帧"/>
   <translation tag="Backup Feeder" zh="备用送料器"/>
@@ -638,6 +642,7 @@
   <translation tag="CHM" zh="腔体"/>
   <translation tag="CLOG" zh="堵料"/>
   <translation tag="COLOR SENSORS" zh="颜色传感器"/>
+  <translation tag="COLOUR" zh="颜色"/>
   <translation tag="CONFIGURATION" zh="配置"/>
   <translation tag="CONNECTION TYPE" zh="连接类型"/>
   <translation tag="CONTROLLABLE FANS" zh="可控风扇"/>
@@ -2307,6 +2312,7 @@
   <translation tag="LED strip available for lighting control" zh="LED 灯带可用于照明控制"/>
   <translation tag="LED strip available. Add to config for lighting control?" zh="检测到 LED 灯带。添加到配置中以控制照明？"/>
   <translation tag="LEDs" zh="LED"/>
+  <translation tag="LOAD" zh="加载"/>
   <translation tag="LOAD CELLS" zh="称重传感器"/>
   <translation tag="LOADED" zh="已加载"/>
   <translation tag="LOCKED" zh="已锁定"/>
@@ -2469,6 +2475,7 @@
   <translation tag="MACRO DEVICES" zh="宏设备"/>
   <translation tag="MAIN POWER BUTTON" zh="主电源按钮"/>
   <translation tag="MANUAL" zh="手动"/>
+  <translation tag="MATERIAL" zh="材料"/>
   <translation tag="MB RAM" zh="MB 内存"/>
   <translation tag="MCU" zh="MCU"/>
   <translation tag="MCU bridge daemon is shut down" zh="MCU 桥接守护进程已关闭"/>
@@ -2676,6 +2683,7 @@
   <translation tag="My Printer" zh="我的打印机"/>
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" zh="新纪录！&#10;{}&#10;点按再玩一次"/>
   <translation tag="NEWLY DISCOVERED" zh="新发现"/>
+  <translation tag="NEXT BOX" zh="下一个料盒"/>
   <translation tag="NOT AVAILABLE HERE" zh="此处不可用"/>
   <translation tag="NOZ" zh="喷嘴"/>
   <translation tag="Name" zh="名称"/>
@@ -4897,6 +4905,7 @@
   <translation tag="UI Scale" zh="界面缩放"/>
   <translation tag="UI Sounds" zh="界面声音"/>
   <translation tag="UI scale applies after restart" zh="界面缩放将在重启后生效"/>
+  <translation tag="UNLOAD" zh="卸载"/>
   <translation tag="USB" zh="USB"/>
   <translation tag="USB DEVICES" zh="USB 设备"/>
   <translation tag="USB drive connected" zh="U 盘已连接"/>

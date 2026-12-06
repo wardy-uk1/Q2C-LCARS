@@ -9,6 +9,7 @@
 #include "ams_state.h"
 #include "core/observer_factory.h"
 #include "display_numbering.h"
+#include "lcars/lcars_box_screen.h"
 #include "printer_state.h"
 #include "src/ui/panel_widgets/motion_widget.h"
 #include "state/subject_macros.h"
@@ -257,6 +258,7 @@ void LcarsHomeController::register_callbacks() {
     lv_xml_register_event_cb(nullptr, "lcars_open_temps_cb", [](lv_event_t*) {
         get_global_temp_graph_overlay().open(TempGraphOverlay::Mode::Nozzle, lv_screen_active());
     });
+    lv_xml_register_event_cb(nullptr, "lcars_open_box_cb", [](lv_event_t*) { open_lcars_box(); });
     lv_xml_register_event_cb(nullptr, "lcars_open_filament_cb",
                              [](lv_event_t*) { nav::request_panel(PanelId::Filament); });
     lv_xml_register_event_cb(nullptr, "lcars_open_settings_cb",

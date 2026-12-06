@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Q2C-LCARS BOX screen: one material or brand to pick. LcarsBoxScreen creates
+     one per name the box's firmware keeps and sets its label. -->
+<component>
+  <api>
+    <prop name="index" type="string" default="0"/>
+  </api>
+  <view extends="lv_obj"
+        width="31%" height="40" style_bg_opa="255" style_bg_color="#info" style_radius="20" style_border_width="0"
+        style_pad_hor="#space_xs" style_pad_ver="0" clickable="true" scrollable="false">
+    <text_small name="choice_label"
+                width="100%" align="center" style_text_align="center" long_mode="dots" style_text_color="#screen_bg"
+                clickable="false" event_bubble="true"/>
+    <event_cb trigger="clicked" callback="lcars_box_pick_cb" user_data="$index"/>
+  </view>
+</component>

@@ -47,7 +47,7 @@ OverlayFit overlay_fit(LcarsStyle style, int active_panel, const char* overlay_n
                        bool over_print_status = false);
 
 /// The LCARS menu block of the screen showing (2 MOTION, 3 TEMPS, 4 FILAMENT,
-/// 5 CONFIG), or 0 for a screen with none. The top overlay wins over the panel.
+/// 5 BOX, 6 CONFIG), or 0 for a screen with none. The top overlay wins over the panel.
 /// @param active_panel a PanelId value; @param top_overlay its widget name, or ""
 int sidebar_block_for(int active_panel, const char* top_overlay);
 
@@ -55,6 +55,19 @@ int sidebar_block_for(int active_panel, const char* top_overlay);
 /// Home (which has its own menu) and Print Status (which brings its own).
 bool sidebar_visible(LcarsStyle style, bool portrait, int active_panel, const char* top_overlay,
                      bool print_status_open);
+
+/// Slots the LCARS Box screen shows at once: one QIDI Box.
+inline constexpr int kBoxSlotsPerPage = 4;
+
+/// "SLOT 3" for storage index 2 (lane numbering as everywhere else).
+std::string box_slot_title(int slot);
+
+/// The first slot of the page (box) that holds @p slot.
+int box_page_first(int slot);
+
+/// The slot NEXT BOX selects: the next box's first slot, wrapping to the
+/// first box; @p slot itself when there is only one box.
+int box_next_page_slot(int slot, int slot_count);
 
 /// The footer word for @p s: "READY", "HEATING", ... (a translation key).
 const char* state_label(LcarsState s);

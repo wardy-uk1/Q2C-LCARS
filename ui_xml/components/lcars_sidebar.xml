@@ -63,15 +63,16 @@
         <text_small text="04 FILAMENT" align="bottom_right" style_text_color="#screen_bg"/>
         <event_cb trigger="clicked" callback="lcars_sb_filament_cb"/>
       </lv_obj>
-      <lv_obj name="lcars_sb_config"
+      <lv_obj name="lcars_sb_box"
               width="100%" height="40" style_bg_opa="255" style_bg_color="#info" style_pad_all="#space_xs"
               clickable="true" scrollable="false">
+        <bind_flag_if_eq subject="ams_slot_count" flag="hidden" ref_value="0"/>
         <bind_style_if_eq name="block_24" subject="settings_lcars_style" ref_value="0"/>
         <bind_style_if_eq name="block_25" subject="settings_lcars_style" ref_value="1"/>
         <bind_style_if_eq name="current" subject="lcars_sidebar_block" ref_value="5"/>
         <bind_style_if_not_eq name="not_current" subject="lcars_sidebar_block" ref_value="5"/>
-        <text_small text="05 CONFIG" align="bottom_right" style_text_color="#screen_bg"/>
-        <event_cb trigger="clicked" callback="lcars_sb_config_cb"/>
+        <text_small text="05 BOX" align="bottom_right" style_text_color="#screen_bg"/>
+        <event_cb trigger="clicked" callback="lcars_sb_box_cb"/>
       </lv_obj>
     </lv_obj>
     <lv_image x="0" y="224" src="lcars_24th_elbow_bottom">
@@ -80,5 +81,14 @@
     <lv_image x="0" y="224" src="lcars_25th_elbow_bottom">
       <bind_flag_if_eq subject="settings_lcars_style" flag="hidden" ref_value="0"/>
     </lv_image>
+    <!-- 06 CONFIG, inside the bottom elbow -->
+    <lv_obj name="lcars_sb_config"
+            width="140" height="48" x="0" y="224" style_pad_all="0" style_bg_opa="0" clickable="true"
+            scrollable="false">
+      <bind_style_if_eq name="current" subject="lcars_sidebar_block" ref_value="6"/>
+      <bind_style_if_not_eq name="not_current" subject="lcars_sidebar_block" ref_value="6"/>
+      <text_small text="06 CONFIG" x="8" y="4" style_text_color="#screen_bg"/>
+      <event_cb trigger="clicked" callback="lcars_sb_config_cb"/>
+    </lv_obj>
   </view>
 </component>

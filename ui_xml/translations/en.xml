@@ -94,7 +94,9 @@
   <translation tag="03 TEMPS" en="03 TEMPS"/>
   <translation tag="04 FILAMENT" en="04 FILAMENT"/>
   <translation tag="04 TUNE" en="04 TUNE"/>
+  <translation tag="05 BOX" en="05 BOX"/>
   <translation tag="05 CONFIG" en="05 CONFIG"/>
+  <translation tag="06 CONFIG" en="06 CONFIG"/>
   <translation tag="0°" en="0°"/>
   <translation tag="1 Hardware Issue" en="1 Hardware Issue"/>
   <translation tag="1 Issue Detected" en="1 Issue Detected"/>
@@ -479,6 +481,8 @@
   <translation tag="BLTouch Controls" en="BLTouch Controls"/>
   <translation tag="BLUETOOTH PRINTERS" en="BLUETOOTH PRINTERS"/>
   <translation tag="BLUETOOTH SCANNERS" en="BLUETOOTH SCANNERS"/>
+  <translation tag="BOX" en="BOX"/>
+  <translation tag="BRAND" en="BRAND"/>
   <translation tag="Back" en="Back"/>
   <translation tag="Backtrace: {} frames" en="Backtrace: {} frames"/>
   <translation tag="Backup Feeder" en="Backup Feeder"/>
@@ -638,6 +642,7 @@
   <translation tag="CHM" en="CHM"/>
   <translation tag="CLOG" en="CLOG"/>
   <translation tag="COLOR SENSORS" en="COLOR SENSORS"/>
+  <translation tag="COLOUR" en="COLOUR"/>
   <translation tag="CONFIGURATION" en="CONFIGURATION"/>
   <translation tag="CONNECTION TYPE" en="CONNECTION TYPE"/>
   <translation tag="CONTROLLABLE FANS" en="CONTROLLABLE FANS"/>
@@ -2307,6 +2312,7 @@
   <translation tag="LED strip available for lighting control" en="LED strip available for lighting control"/>
   <translation tag="LED strip available. Add to config for lighting control?" en="LED strip available. Add to config for lighting control?"/>
   <translation tag="LEDs" en="LEDs"/>
+  <translation tag="LOAD" en="LOAD"/>
   <translation tag="LOAD CELLS" en="LOAD CELLS"/>
   <translation tag="LOADED" en="LOADED"/>
   <translation tag="LOCKED" en="LOCKED"/>
@@ -2469,6 +2475,7 @@
   <translation tag="MACRO DEVICES" en="MACRO DEVICES"/>
   <translation tag="MAIN POWER BUTTON" en="MAIN POWER BUTTON"/>
   <translation tag="MANUAL" en="MANUAL"/>
+  <translation tag="MATERIAL" en="MATERIAL"/>
   <translation tag="MB RAM" en="MB RAM"/>
   <translation tag="MCU" en="MCU"/>
   <translation tag="MCU bridge daemon is shut down" en="MCU bridge daemon is shut down"/>
@@ -2676,6 +2683,7 @@
   <translation tag="My Printer" en="My Printer"/>
   <translation tag="NEW HIGH SCORE!&#10;{}&#10;Tap to play again" en="NEW HIGH SCORE!&#10;{}&#10;Tap to play again"/>
   <translation tag="NEWLY DISCOVERED" en="NEWLY DISCOVERED"/>
+  <translation tag="NEXT BOX" en="NEXT BOX"/>
   <translation tag="NOT AVAILABLE HERE" en="NOT AVAILABLE HERE"/>
   <translation tag="NOZ" en="NOZ"/>
   <translation tag="Name" en="Name"/>
@@ -4897,6 +4905,7 @@
   <translation tag="UI Scale" en="UI Scale"/>
   <translation tag="UI Sounds" en="UI Sounds"/>
   <translation tag="UI scale applies after restart" en="UI scale applies after restart"/>
+  <translation tag="UNLOAD" en="UNLOAD"/>
   <translation tag="USB" en="USB"/>
   <translation tag="USB DEVICES" en="USB DEVICES"/>
   <translation tag="USB drive connected" en="USB drive connected"/>
